@@ -149,7 +149,11 @@ test('Video filter handlers open/close, count conditions, clear, search and sort
   assert.equal(app.nodes().filter(n => n.type === 'article').length, 1);
   app.nodes().find(n => n.type === 'button' && text(n) === 'すべて解除').props.onClick(); app.render(); assert.equal(app.nodes().filter(n => n.type === 'article').length, 2);
   app.nodes().find(n => n.type === 'input' && n.props.placeholder).props.onChange({ target: { value: 'JP' } }); app.render(); assert.equal(app.nodes().filter(n => n.type === 'article').length, 1);
-  app.nodes().find(n => n.type === 'button' && text(n) === '条件をクリア').props.onClick(); app.render();
+  // One clear control: the keyword alone also shows 「すべて解除」, and no second 「条件をクリア」 button exists.
+  assert.equal(app.nodes().filter(n => n.type === 'button' && /^(すべて解除|条件をクリア)$/.test(text(n))).length, 1);
+  app.nodes().find(n => n.type === 'button' && text(n) === 'すべて解除').props.onClick(); app.render();
+  assert.equal(app.nodes().filter(n => n.type === 'article').length, 2);
+  assert.ok(!app.nodes().some(n => n.type === 'button' && text(n) === 'すべて解除'));
   app.nodes().find(n => n.type === 'select').props.onChange({ target: { value: 'newest' } }); app.render();
   assert.deepEqual(app.nodes().filter(n => n.type === 'article').map(n => n.props['data-id']), ['b','a']);
   assert.ok(app.nodes().some(n => text(n).includes('2件中 2件を表示')));

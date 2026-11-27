@@ -218,7 +218,7 @@ export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialP
         </div>
         <div className={styles.summary}>
           <span role="status" aria-live="polite">{preferenceWaiting ? preferences.message : `${results.length}件中 ${Math.min(visible, results.length)}件を表示`}</span>
-          <button className={styles.clear} type="button" onClick={clearFilters}>条件をクリア</button>
+          {/* Clearing lives in the selected-conditions bar above (「すべて解除」); no second clear button here. */}
         </div>
       </div>
 
