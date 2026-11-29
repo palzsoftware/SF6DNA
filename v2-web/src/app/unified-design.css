@@ -109,6 +109,15 @@ body[data-ui="unified-20261030"] .lab-home .home-learn-action {
 body[data-ui="unified-20261030"] .lab-home .experience-explore .home-public-nav {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+/* 動画リスト上部のページ内リンク：既定の黒丸リストをやめ、横並びの小さなリンクにする。 */
+.video-jump-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.video-jump-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.video-jump-nav a:hover, .video-jump-nav a:focus-visible { border-color: var(--accent); }
+
+/* 「続きから」は4項目（15分練習＋3リンク）。PC幅で3列だと1項目だけ折り返すため4列にそろえる。 */
+@media (min-width: 900px) {
+  body[data-ui="unified-20261030"] .lab-home .experience-continue .home-public-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 @media (max-width: 720px) {
   body[data-ui="unified-20261030"] .lab-home .experience-explore .home-public-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

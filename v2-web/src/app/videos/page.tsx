@@ -51,7 +51,7 @@ export default async function VideosPage({ searchParams }: {
         <p>攻略・対戦・大会などの動画を探せます。</p><p className="experience-video-note">お気に入りは「また見たい動画」、視聴済みは「見終えた動画」の目印です。</p>
       </section>
 
-      <nav aria-label="動画リスト内の移動">
+      <nav aria-label="動画リスト内の移動" className="video-jump-nav">
         <ul>
           <li><a href="#listed-videos">掲載動画から探す</a></li>
           <li><a href="#youtube-search">YouTube全体から探す</a></li>
