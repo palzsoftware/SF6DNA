@@ -36,6 +36,8 @@ test("existing approved data projects as before: one category, no length", () =>
   // Rows without the V50 fields keep the previous projection; tagged rows only add tags after the card type.
   const rows = JSON.parse(readFileSync(new URL("../src/data/character-videos/registered.json", import.meta.url), "utf8"));
   const tagged = new Set(rows.filter(r => r.contentCategories || r.durationSeconds).map(r => `youtube:${r.youtubeId}`));
+  // V55: official tournament rows (video list 大会) carry the tournament tag and a length too.
+  for (const r of JSON.parse(readFileSync(new URL("../src/data/tournament-videos/registered.json", import.meta.url), "utf8"))) tagged.add(`youtube:${r.youtubeId}`);
   for (const c of cards) {
     assert.equal(c.categories[0], c.videoType);
     if (!tagged.has(c.id)) { assert.deepEqual(c.categories, [c.videoType]); assert.equal(c.durationSeconds, null); }

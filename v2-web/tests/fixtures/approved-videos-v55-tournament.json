@@ -1,0 +1,7 @@
+{
+ "_note": "V56 公式大会動画（動画リスト「大会」のみ）。現在は全行PENDINGのため空。承認時は src/data/tournament-videos/registered.json の承認と同時に承認IDをここへ追加する。",
+ "readyRowKeys": [],
+ "readyYoutubeIds": [],
+ "holdYoutubeIds": [],
+ "excludedYoutubeIds": []
+}

@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from "node:fs";
 // Tests derive the expected approval state from this list instead of assuming "everything is PENDING".
 const read = name => JSON.parse(readFileSync(new URL(`../fixtures/${name}`, import.meta.url), "utf8"));
 // V51: additional approval lists are merged when their fixture exists (applied together with their data rows).
-const lists = [read("approved-videos-v47.json"), ...["approved-videos-v51.json"].filter(n => existsSync(new URL(`../fixtures/${n}`, import.meta.url))).map(read)];
+const lists = [read("approved-videos-v47.json"), ...["approved-videos-v51.json", "approved-videos-v55-tournament.json"].filter(n => existsSync(new URL(`../fixtures/${n}`, import.meta.url))).map(read)];
 const fx = Object.fromEntries(["readyRowKeys", "readyYoutubeIds", "holdYoutubeIds", "excludedYoutubeIds"].map(k => [k, lists.flatMap(l => l[k])]));
 /** Row keys added after V47 (kept apart for tests that pin the original V47 rows). */
 export const laterRowKeys = new Set(lists.slice(1).flatMap(l => l.readyRowKeys));
