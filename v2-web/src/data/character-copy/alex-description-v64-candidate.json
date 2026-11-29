@@ -1,0 +1,672 @@
+{
+  "slug": "alex",
+  "name": "アレックス",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/alex/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "長い打撃で接近し、エアニースマッシュ（623+K）、ブレイカー・スタンス（2+LPMPHP）、コマンド投げなどで近距離の読み合いに持ち込むキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "alex:web:304",
+              "field": "command",
+              "value": "623",
+              "mode": "includes"
+            },
+            {
+              "key": "alex:web:200",
+              "field": "command",
+              "value": "2",
+              "mode": "includes"
+            },
+            {
+              "key": "alex:web:203",
+              "field": "command",
+              "value": "ブレイカー・スタンス",
+              "mode": "includes"
+            },
+            {
+              "key": "alex:web:214",
+              "field": "command",
+              "value": "近距離で",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "地上のヒットから必殺技につなぎ、近距離では打撃と投げの二択を迫ります。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "エアニースマッシュ（623+K）は弱が発生6F、中が発生8F、強が発生14F・ガード-42で、OD版は発生10F・ガード-46です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:304",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:305",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:306",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:306",
+              "field": "block_frame",
+              "value": "-42",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:307",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:307",
+              "field": "block_frame",
+              "value": "-46",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:306",
+              "field": "note",
+              "value": "1-21F　空中判定の打撃・空弾属性に対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "対空に使える技で、弱は5-6F投げ無敵、強は1-21F空中判定の打撃・空弾属性に対して無敵です。ガードされると大きな不利があります。"
+        },
+        {
+          "text": "立ち強P・立ち強Kはホールドすると性能が変わり、ブレイカー・スタンスに派生できます。ホールド版は立ち強Pが発生23F・ガード+2、立ち強Kが発生25F・ガード+2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:105",
+              "field": "startup_frame",
+              "value": "23",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:105",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:107",
+              "field": "startup_frame",
+              "value": "25",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:107",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:105",
+              "field": "note",
+              "value": "ブレイカー・スタンスに派生可能",
+              "mode": "includes"
+            },
+            {
+              "key": "alex:web:107",
+              "field": "note",
+              "value": "ブレイカー・スタンスに派生可能",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ホールドして出すとガード後に有利が取れ、構えへ移れます。"
+        },
+        {
+          "text": "ブレイカー・スタンス中は、LPがガード+1・発生4F、HPがガード+3・発生12Fで、MKは発生30F・ガード+2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:206",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:206",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:208",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:208",
+              "field": "block_frame",
+              "value": "3",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:211",
+              "field": "startup_frame",
+              "value": "30",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:211",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "構え中の技は有利が取れるものが多く、攻めを続けられます。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（近距離）",
+      "items": [
+        {
+          "text": "立ち弱Pは発生4F・ガード-1で連打キャンセルに対応し、立ち弱Kは発生6F・ガード-5です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:100",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:100",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:101",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:101",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:100",
+              "field": "note",
+              "value": "連打キャンセル対応",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "弱Pは近距離の起点になります。"
+        },
+        {
+          "text": "立ち中Pは発生7F・ガード0、しゃがみ中Pは発生8F・ガード-2、しゃがみ中Kは発生8F・ガード-2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:102",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:102",
+              "field": "block_frame",
+              "value": "0",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:110",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:110",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:111",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:111",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後の不利が小さい技が揃っています。"
+        },
+        {
+          "text": "後ろ中Kは発生7F・ガード+2で、背面ヒット時にコラプス・ドライバーに派生します。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:217",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:217",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:217",
+              "field": "note",
+              "value": "背面ヒット時コラプス・ドライバーに派生",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ガードされても有利が取れる技です。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "コマンド投げ（ブレイカー・スタンス中に近距離でLP+LK）は発生5Fで、ダメージは1200です。パニッシュカウンター時はデスバレーボムに変化します。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:214",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:214",
+              "field": "damage",
+              "value": "1200",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:214",
+              "field": "note",
+              "value": "パニッシュカウンター時デスバレーボムに変化",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "近距離で打撃と投げの二択を迫れます。"
+        },
+        {
+          "text": "SA3は発生12F・1-16F完全無敵・ダメージ4000で、体力25%以下のCAは4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:403",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:403",
+              "field": "note",
+              "value": "1-16F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "alex:web:403",
+              "field": "damage",
+              "value": "4000",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:404",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のある大技です。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "しゃがみ強Kはガード-11、しゃがみ強Pはガード-6、構え中のHKはガード-17です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:113",
+              "field": "block_frame",
+              "value": "-11",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:112",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:212",
+              "field": "block_frame",
+              "value": "-17",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされた時の不利が大きい技があります。"
+        },
+        {
+          "text": "エアニースマッシュは強G-42・OD G-46で、SA1・SA3はG-38です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:306",
+              "field": "block_frame",
+              "value": "-42",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:307",
+              "field": "block_frame",
+              "value": "-46",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:400",
+              "field": "block_frame",
+              "value": "-38",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:403",
+              "field": "block_frame",
+              "value": "-38",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "出す場面を絞らないと、ガードされた時に大きな反撃を受けます。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "236+Pの技は弱が発生13F・ガード-4、中が発生17F・ガード-6、強が発生26F・ガード+2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:300",
+              "field": "startup_frame",
+              "value": "13",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:300",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:301",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:301",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:302",
+              "field": "startup_frame",
+              "value": "26",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:302",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:301",
+              "field": "note",
+              "value": "ヒット時のみブレイカー・スタンスに派生",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ヒット時のみブレイカー・スタンスへ派生できる技があります。"
+        },
+        {
+          "text": "構え中の6+Pの技は発生12F・15F・18Fで、ガードはどれも-1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:203",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:203",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:204",
+              "field": "startup_frame",
+              "value": "15",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:204",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:205",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:205",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "強度ごとに発生が異なります。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "SA2は発生13F・1-16F完全無敵・ダメージ3000・ガード-29です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:401",
+              "field": "startup_frame",
+              "value": "13",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:401",
+              "field": "block_frame",
+              "value": "-29",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:401",
+              "field": "note",
+              "value": "1-16F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "alex:web:401",
+              "field": "damage",
+              "value": "3000",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のある切り返しに使えます。"
+        },
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "alex:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生9F・1-8F打撃・投げに対して無敵・ダメージ2000です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "alex:web:400",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:400",
+              "field": "note",
+              "value": "1-8F　打撃・投げに対して無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "alex:web:400",
+              "field": "damage",
+              "value": "2000",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "投げ無敵のあるSAです。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "長い打撃で接近し、地上のヒットからエアニースマッシュにつなぎ、近距離で打撃とコマンド投げの二択を迫ります。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "alex:web:304",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "alex:web:214",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "動きの大きい技が多いため、遠距離から無理に近づくと反撃を受けます。構え中の操作ミスにも注意します。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "しゃがみ弱K→しゃがみ弱P→弱 236+Pの基本ルートを確認する",
+    "立ち弱Pから強 エアニースマッシュにつなぐルートを練習する",
+    "立ち強P・強Kのホールドからブレイカー・スタンスへの派生を確認する",
+    "投げ（発生5F）を狙う前に、相手との距離を確認する",
+    "エアニースマッシュ（強G-42）を出す場面を限定する",
+    "SA3（1-16F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃からエアニースマッシュにつなぎ、近距離で投げを狙う。",
+    "intermediate": "ホールド技とブレイカー・スタンスの派生を使い分ける。",
+    "advanced": "構え中の技とSAを含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

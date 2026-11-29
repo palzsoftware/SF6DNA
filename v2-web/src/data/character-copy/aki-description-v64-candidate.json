@@ -1,0 +1,649 @@
+{
+  "slug": "aki",
+  "name": "A.K.I.",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/aki/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "紫煙砲（214+P）や蛇頭鞭（236+P）、蛇軽功（236+K）などの必殺技で相手に毒を付け、毒状態の相手に毒破裂でダメージを伸ばして戦うキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "aki:web:300",
+              "field": "command",
+              "value": "214",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:308",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:316",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:300",
+              "field": "note",
+              "value": "毒状態",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "毒を付けるところから攻めを組み立てます。毒が付いているかどうかで、後の選択が変わります。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "紫煙砲（214+P）は発生17F・ガード-10で、ヒット時に毒状態になります。OD版は発生16F・ガード+1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:300",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:300",
+              "field": "block_frame",
+              "value": "-10",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:302",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:302",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:300",
+              "field": "note",
+              "value": "ヒット時毒状態",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "毒を付ける起点の技です。OD版はガード後に有利を取れます。"
+        },
+        {
+          "text": "蛇頭鞭（236+P）は弱が発生14F・ガード-8、中が発生14F・ガード-12、強が発生11F・ガード-20で、毒状態中にヒットすると毒破裂が起こります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:308",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:308",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:309",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:309",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:310",
+              "field": "startup_frame",
+              "value": "11",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:310",
+              "field": "block_frame",
+              "value": "-20",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:308",
+              "field": "note",
+              "value": "毒状態中にヒット時毒破裂",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:310",
+              "field": "note",
+              "value": "6-16F　空中判定の打撃・空弾属性に対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "毒状態の相手に当てるとリターンが伸びる技です。強は6-16F空中判定の打撃・空弾属性に対して無敵です。"
+        },
+        {
+          "text": "毒溜まり（214+中P）は発生26Fで設置でき、160F持続し、接触した相手は毒状態になります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:306",
+              "field": "startup_frame",
+              "value": "26",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:306",
+              "field": "note",
+              "value": "設置した毒溜まりは160F持続",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:306",
+              "field": "note",
+              "value": "毒溜まり接触時毒状態",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "設置する技のため、使う場面を選びます。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（中距離〜近距離）",
+      "items": [
+        {
+          "text": "立ち弱Kは発生4F・ガード-3、立ち弱Pは発生5F・ガード-1、しゃがみ弱Pは発生4F・ガード-1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:101",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:101",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:100",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:100",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:106",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:106",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "発生が速く、近距離で使いやすい弱攻撃です。"
+        },
+        {
+          "text": "立ち中Kは発生8F・ガード-2、立ち中Pは発生6F・ガード-3、しゃがみ中Kは発生7F・ガード+1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:103",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:103",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:102",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:102",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:109",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:109",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "しゃがみ中Kはガードされても有利が残る牽制です。"
+        },
+        {
+          "text": "後ろ強Kは発生14F・ガード+2で、空振り時の硬直が8F増加します。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:202",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:202",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:202",
+              "field": "note",
+              "value": "空振り時硬直8F増加",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ガードされても有利が取れる前進用の技です。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "毒状態の相手に当てると毒破裂が起こり、ダメージを伸ばせます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:206",
+              "field": "note",
+              "value": "ヒット時毒状態",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:206",
+              "field": "note",
+              "value": "毒状態中にヒット時毒破裂",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:300",
+              "field": "note",
+              "value": "ヒット時毒状態",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "毒を付けてから攻めを続けることで、リターンが大きくなります。"
+        },
+        {
+          "text": "悪鬼蛇行（2+LPMPHP）は11-179Fの間、専用技へ派生できます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:320",
+              "field": "command",
+              "value": "2",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:320",
+              "field": "note",
+              "value": "11-179F 専用技へ派生可",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:321",
+              "field": "startup_frame",
+              "value": "19",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:322",
+              "field": "startup_frame",
+              "value": "11",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "派生技は技ごとに性能が異なります。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "立ち強P2段目はガード-15、しゃがみ強Pはガード-8、悪鬼蛇行中のPはガード-25です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:206",
+              "field": "block_frame",
+              "value": "-15",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:110",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:321",
+              "field": "block_frame",
+              "value": "-25",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされると不利が大きくなる技があり、近距離の守りでも注意が必要です。"
+        },
+        {
+          "text": "紫煙砲はガード-10、蛇頭鞭は弱G-8・中G-12・強G-20です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:300",
+              "field": "block_frame",
+              "value": "-10",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:308",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:309",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:310",
+              "field": "block_frame",
+              "value": "-20",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "毒を付けるための技は、ガードされた時の不利に注意します。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "立ち強Pは発生12F・ガード-4、前強Pは発生16F・ガード-3で、前強Pはヒット・ガード時硬直が1F減少します。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:104",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:104",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:201",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:201",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:201",
+              "field": "note",
+              "value": "ヒット、ガード時硬直1F減少",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "リーチのある通常技で相手を触ります。"
+        },
+        {
+          "text": "蛇軽功（236+K）は移動する技で、移動中に相手の後方へ抜けると裏回り動作へ移行します。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:318",
+              "field": "note",
+              "value": "移動中に相手の後方へ抜けると裏回り動作へ移行",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:319",
+              "field": "note",
+              "value": "移動中に相手の後方へ抜けると裏回り動作へ移行",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "位置を入れ替える動きで、相手の反応を揺さぶります。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "SA3は発生10F・1-12F完全無敵・ガード-36で、ダメージは4000です。CAは4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:403",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:403",
+              "field": "block_frame",
+              "value": "-36",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:403",
+              "field": "note",
+              "value": "1-12F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:403",
+              "field": "damage",
+              "value": "4000",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:404",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のある切り返しに使える大技です。"
+        },
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "aki:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生10F・1-12F打撃・投げに対して無敵・ガード-46で、ヒット時に毒状態になります。SA2は発生7F・ガード-19・ダメージ2500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "aki:web:400",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:400",
+              "field": "block_frame",
+              "value": "-46",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:400",
+              "field": "damage",
+              "value": "1800",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:401",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:401",
+              "field": "block_frame",
+              "value": "-19",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:401",
+              "field": "damage",
+              "value": "2500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "毒を付けるSAがあり、毒状態と組み合わせて使います。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "紫煙砲や長い通常技で接近を準備し、毒を付けてから攻めを続け、毒状態の相手に毒破裂を絡めてダメージを取ります。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "aki:web:300",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "aki:web:206",
+              "field": "note",
+              "value": "毒状態中にヒット時毒破裂",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "毒の状態でルートが変わるため、毒が付いているかを確認してから延長を選ぶことが大切です。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "しゃがみ弱P（発生4F）→立ち弱K→蛇頭鞭の基本ルートを固める",
+    "立ち中K→立ち中Pのルートを追加する",
+    "紫煙砲（発生17F）を出して毒を付ける練習をする",
+    "毒が付いているかを確認してから毒破裂を使う延長を選ぶ",
+    "蛇軽功（236+K）の移動を使う場面を決める",
+    "SA3（1-12F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃から蛇頭鞭につなぎ、毒を付ける。",
+    "intermediate": "毒状態を見て、毒破裂を含めた延長を使い分ける。",
+    "advanced": "悪鬼蛇行の派生とOD技を含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "毒の持続時間・毒破裂のダメージ量の詳細（実機未確認）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

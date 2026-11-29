@@ -1,0 +1,548 @@
+{
+ "slug": "luke",
+ "name": "ルーク",
+ "version": "2026-11-28-v64-candidate",
+ "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+ "basis": {
+  "frameData": {
+   "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+   "capture": "2026-10-23",
+   "source": "https://www.streetfighter.com/6/ja-jp/character/luke/frame",
+   "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+  },
+  "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+  "style": "事実(text)＋分析(analysis)。facts は内部データ"
+ },
+ "sections": [
+  {
+   "id": "overview",
+   "title": "キャラクター概要",
+   "items": [
+    {
+     "text": "サンドブラスト（飛び道具）とフラッシュナックル（前進する突進技）で距離を管理し、確認できたヒットから大きなダメージを取りにいくキャラクターです。",
+     "basis": "existing-copy",
+     "facts": [],
+     "analysis": "飛び道具で相手の動きを制限しつつ、フラッシュナックルで距離を詰めるのが基本の流れです。近づいたあとは通常技を当ててリターンを取ります。"
+    }
+   ]
+  },
+  {
+   "id": "unique",
+   "title": "固有性能",
+   "items": [
+    {
+     "text": "サンドブラスト（236+P）は弱G-8・中G-5・強G-2で、OD版はG-2です。強にするほどガード後の不利が小さくなります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:300",
+       "field": "block_frame",
+       "value": "-8",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:301",
+       "field": "block_frame",
+       "value": "-5",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:302",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:303",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "飛び道具で相手を止める技です。距離に応じて強度を使い分けます。"
+    },
+    {
+     "text": "フラッシュナックル（214+P）は18F以上ボタンを押し続けると性能が変わります。ホールド版の強はガード+4です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:305",
+       "field": "note",
+       "value": "18F以上ボタンホールドすると性能変化",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:312",
+       "field": "block_frame",
+       "value": "4",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:313",
+       "field": "block_frame",
+       "value": "4",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:305",
+       "field": "block_frame",
+       "value": "-12",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:311",
+       "field": "block_frame",
+       "value": "-4",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ホールドするほど遅くなりますが、ガード後に有利を取れる場合があります。距離と相手の反応で選びます。"
+    },
+    {
+     "text": "ライジングアッパー（626+P）は弱で発生5F、1-14Fが空中判定の打撃・空弾属性に無敵です。OD版は発生6Fで1-10Fが完全無敵です。ガードされると弱-27・中-29・強-33・OD-40です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:326",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:326",
+       "field": "note",
+       "value": "1-14F　空中判定の打撃・空弾属性に対して無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:329",
+       "field": "startup_frame",
+       "value": "6",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:329",
+       "field": "note",
+       "value": "1-10F　完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:326",
+       "field": "block_frame",
+       "value": "-27",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:327",
+       "field": "block_frame",
+       "value": "-29",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:328",
+       "field": "block_frame",
+       "value": "-33",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:329",
+       "field": "block_frame",
+       "value": "-40",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "対空と切り返しの手段です。外すと大きな反撃を受けるため、確認してから出します。"
+    },
+    {
+     "text": "アベンジャー（236+K）は構えに移る技で、13-31Fの間に専用技へ派生できます。OD版は3-35Fがアーマー判定です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:320",
+       "field": "note",
+       "value": "13-31F　専用技に派生可",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:321",
+       "field": "note",
+       "value": "3-35F　アーマー判定（1回）",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "構えから派生するため、択が増えます。ただし構え中の隙を突かれないよう、相手の動きを見ます。"
+    }
+   ]
+  },
+  {
+   "id": "range",
+   "title": "得意距離（中距離）",
+   "items": [
+    {
+     "text": "しゃがみ中Pは発生6F・ガード+1で、空振り時は硬直が3F増えます。立ち中Pは発生9F・ガード-3です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:109",
+       "field": "startup_frame",
+       "value": "6",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:109",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:109",
+       "field": "note",
+       "value": "空振り時硬直3F増加",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:103",
+       "field": "startup_frame",
+       "value": "9",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:103",
+       "field": "block_frame",
+       "value": "-3",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "しゃがみ中Pはガードさせて有利が残る中距離の通常技です。置き技として使えますが、届かない距離での空振りに注意します。"
+    },
+    {
+     "text": "立ち強Pは発生10F・ガード-4（ガード時硬直1F減少）で必殺技キャンセルができます。立ち強Kは発生10F・ガード-5です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:105",
+       "field": "startup_frame",
+       "value": "10",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:105",
+       "field": "block_frame",
+       "value": "-4",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:105",
+       "field": "cancel",
+       "value": "SPECIAL_MOVE",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:106",
+       "field": "startup_frame",
+       "value": "10",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:106",
+       "field": "block_frame",
+       "value": "-5",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "リターンの大きな通常技です。キャンセルから必殺技につなげられます。"
+    }
+   ]
+  },
+  {
+   "id": "strong",
+   "title": "強みとその理由",
+   "items": [
+    {
+     "text": "立ち弱P・しゃがみ弱Pは発生7F／4Fで、しゃがみ弱Pは連打キャンセルができます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:101",
+       "field": "startup_frame",
+       "value": "7",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:107",
+       "field": "startup_frame",
+       "value": "4",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:107",
+       "field": "note",
+       "value": "連打キャンセル対応",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "しゃがみ弱Pを近距離の刻みに使えます。立ち弱Pは発生が遅いため、近距離の割り込みにはしゃがみ弱Pを使います。"
+    },
+    {
+     "text": "SA3は発生10Fでダメージ4000（体力25%以下のCAは4500）、SA2は発生5Fで1-7Fが完全無敵、SA1は発生6Fで1-6Fが打撃・投げに無敵です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:402",
+       "field": "startup_frame",
+       "value": "10",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:402",
+       "field": "damage",
+       "value": "4000",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:403",
+       "field": "damage",
+       "value": "4500",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:401",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:401",
+       "field": "note",
+       "value": "1-7F　完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:400",
+       "field": "startup_frame",
+       "value": "6",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:400",
+       "field": "note",
+       "value": "1-6F　打撃・投げに対して無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:402",
+       "field": "block_frame",
+       "value": "-42",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "SA2は発生が非常に速く、切り返しや確認からの反撃に使えます。SA3はリターンが大きい反面、ガード時は-42と不利が大きいです。"
+    }
+   ]
+  },
+  {
+   "id": "weak",
+   "title": "弱みと注意点",
+   "items": [
+    {
+     "text": "しゃがみ強Pは発生7F・ガード-13、しゃがみ強Kは発生10F・ガード-9、しゃがみ中Kは発生8F・ガード-6です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:111",
+       "field": "startup_frame",
+       "value": "7",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:111",
+       "field": "block_frame",
+       "value": "-13",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:112",
+       "field": "startup_frame",
+       "value": "10",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:112",
+       "field": "block_frame",
+       "value": "-9",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:110",
+       "field": "block_frame",
+       "value": "-6",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ガード不利が大きい技が多く、ガードされると反撃されます。見られている距離では使い方を選びます。"
+    },
+    {
+     "text": "立ち弱Pと立ち中Kは空振り時の硬直が3F増えます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:101",
+       "field": "note",
+       "value": "空振り時硬直3F増加",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:104",
+       "field": "note",
+       "value": "空振り時硬直3F増加",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "届かない距離で振ると隙が増えるので、距離を確認してから使います。"
+    }
+   ]
+  },
+  {
+   "id": "offense",
+   "title": "攻め方",
+   "items": [
+    {
+     "text": "近距離の投げは発生5Fです。しゃがみ中P（G+1）をガードさせて有利を保ち、弱攻撃や投げで択をかけます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:500",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:109",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:312",
+       "field": "block_frame",
+       "value": "4",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "フラッシュナックルのホールド版（強G+4）も、ガード後に有利が続く攻めの手段です。"
+    }
+   ]
+  },
+  {
+   "id": "defense",
+   "title": "守り方",
+   "items": [
+    {
+     "text": "対空には弱ライジングアッパー（発生5F）を使います。ドライブリバーサルはガード中から発生20F・起き上がり時は発生18Fで、完全無敵（1-22F／1-20F）があります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:326",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:603",
+       "field": "startup_frame",
+       "value": "20",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:603",
+       "field": "note",
+       "value": "1-22F 完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:604",
+       "field": "startup_frame",
+       "value": "18",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:604",
+       "field": "note",
+       "value": "1-20F 完全無敵",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "主な切り返しの手段はライジングアッパー、ドライブリバーサル、SA2です。使う前にゲージ残量を確認します。"
+    }
+   ]
+  },
+  {
+   "id": "gauge",
+   "title": "ゲージ管理",
+   "items": [
+    {
+     "text": "OD ライジングアッパーは発生6Fで1-10F完全無敵、ODアベンジャーは3-35Fがアーマー判定、ODサンドブラストはガード-2です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "luke:web:329",
+       "field": "startup_frame",
+       "value": "6",
+       "mode": "eq"
+      },
+      {
+       "key": "luke:web:329",
+       "field": "note",
+       "value": "1-10F　完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:321",
+       "field": "note",
+       "value": "3-35F　アーマー判定（1回）",
+       "mode": "includes"
+      },
+      {
+       "key": "luke:web:303",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ドライブゲージはOD ライジングアッパーでの切り返しや、ODアベンジャーでの攻めに使えます。SAゲージはSA2を切り返しに、SA3を大ダメージを狙う場面に使い分けます。"
+    }
+   ]
+  },
+  {
+   "id": "win",
+   "title": "どう勝つか",
+   "items": [
+    {
+     "text": "サンドブラストで相手の動きを止め、しゃがみ中Pなどで中距離を押さえて、触れたらコンボで大きなダメージを取ります。ガード不利の大きい技はヒット確認後に使います。",
+     "basis": "existing-copy",
+     "facts": [],
+     "analysis": "飛び道具とフラッシュナックルの距離管理が勝ち筋の中心です。"
+    }
+   ]
+  }
+ ],
+ "firstSteps": [
+  "サンドブラストの弱・中・強でガード後の不利（-8/-5/-2）の違いを確認する",
+  "しゃがみ中P（発生6F・ガード+1）を、届く距離だけで置く練習をする",
+  "弱ライジングアッパー（発生5F）で対空する練習をトレモで行う",
+  "フラッシュナックルのホールド有無（ガード-12／+4）を見比べる",
+  "アベンジャーの構えから派生できるフレーム（13-31F）を確認する",
+  "SA2（発生5F・1-7F完全無敵）を、切り返しで出す練習をする"
+ ],
+ "levels": {
+  "beginner": "サンドブラストで距離を取り、しゃがみ中Pで触る。対空は弱ライジングアッパー。",
+  "intermediate": "フラッシュナックルのホールドを使い分け、アベンジャーの派生を組み込む。",
+  "advanced": "OD技とSAの使いどころ、ガード不利の大きい技を止める判断を試合の流れに組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+ },
+ "unverified": [
+  "対応Patch番号（フレーム表は2026-10-23取得）",
+  "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+  "アベンジャー各派生の実戦的な優劣",
+  "「強い・弱い」の評価語は出典が無いため使っていない"
+ ]
+}

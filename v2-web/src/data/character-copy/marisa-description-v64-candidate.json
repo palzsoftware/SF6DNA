@@ -1,0 +1,678 @@
+{
+  "slug": "marisa",
+  "name": "マリーザ",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/marisa/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "グラディウス（236+P）、ディマカイルス（214+P）、スクトゥム（214+K）を軸に、リーチと威力のある打撃で戦うキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "marisa:web:300",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "marisa:web:308",
+              "field": "command",
+              "value": "214",
+              "mode": "includes"
+            },
+            {
+              "key": "marisa:web:324",
+              "field": "command",
+              "value": "214",
+              "mode": "includes"
+            },
+            {
+              "key": "marisa:web:300",
+              "field": "note",
+              "value": "26F以上ホールドすると性能変化",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "多くの通常技・必殺技はボタンのホールドで性能が変わります。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "グラディウス（236+P）は弱が発生17F・ガード-5、中が発生19F・ガード-5、強が発生22F・ガード-5で、ホールドするとガード+4になります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:300",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:300",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:302",
+              "field": "startup_frame",
+              "value": "19",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:302",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:304",
+              "field": "startup_frame",
+              "value": "22",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:304",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:301",
+              "field": "block_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:301",
+              "field": "damage",
+              "value": "2400",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:301",
+              "field": "note",
+              "value": "5-26F　上半身アーマー判定(1回)",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ホールド版は上半身アーマー判定があり、ダメージも大きくなります。"
+        },
+        {
+          "text": "スクトゥム（214+K）は動作中に3-28F上半身アーマー判定（1回）があり、動作中は常に被パニッシュカウンター判定になります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:324",
+              "field": "note",
+              "value": "動作中常に被パニッシュカウンター判定",
+              "mode": "includes"
+            },
+            {
+              "key": "marisa:web:324",
+              "field": "note",
+              "value": "3-28　上半身アーマー判定(1回)",
+              "mode": "includes"
+            },
+            {
+              "key": "marisa:web:325",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:325",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "相手の攻撃に割り込めますが、アーマーで受け止められなかった時の不利に注意します。"
+        },
+        {
+          "text": "ディマカイルス（214+P）は弱が発生12F・ガード-16、中が発生16F・ガード-16、強が発生22F・ガード-16です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:308",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:308",
+              "field": "block_frame",
+              "value": "-16",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:310",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:310",
+              "field": "block_frame",
+              "value": "-16",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:312",
+              "field": "startup_frame",
+              "value": "22",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:312",
+              "field": "block_frame",
+              "value": "-16",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:310",
+              "field": "note",
+              "value": "27-36F　ヒット時専用技に派生可",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ガードされると不利が大きい技ですが、ヒット時は専用技に派生できます。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（中距離〜近距離）",
+      "items": [
+        {
+          "text": "立ち弱P・立ち弱Kは発生6F・ガード-2、しゃがみ弱Pは発生4F・ガード-1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:100",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:100",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:101",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:101",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:108",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:108",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "しゃがみ弱Pは近距離の暴れに使えます。"
+        },
+        {
+          "text": "立ち中Pは発生7F・ガード-1、しゃがみ中Pは発生8F・ガード-2、しゃがみ中Kは発生9F・ガード-2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:102",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:102",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:110",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:110",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:111",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:111",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後の不利が小さい中攻撃です。"
+        },
+        {
+          "text": "立ち強Pは発生12F・ガード-3で、18F以上ホールドすると発生23F・ガード+5になります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:104",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:104",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:105",
+              "field": "startup_frame",
+              "value": "23",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:105",
+              "field": "block_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:104",
+              "field": "note",
+              "value": "18F以上ホールドすると性能変化",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ホールドすると有利を取れますが、発生が遅くなります。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "グラディウスのホールド版は上半身アーマー判定があり、強は発生41F・ガード+4・ダメージ2800です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:305",
+              "field": "startup_frame",
+              "value": "41",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:305",
+              "field": "block_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:305",
+              "field": "damage",
+              "value": "2800",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:305",
+              "field": "note",
+              "value": "5-35F　上半身アーマー判定(1回)",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "アーマーで相手の攻撃に割り込み、大きなダメージを取れます。"
+        },
+        {
+          "text": "SA3は発生13F・1-19F完全無敵・ダメージ4000で、体力25%以下のCAは4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:404",
+              "field": "startup_frame",
+              "value": "13",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:404",
+              "field": "note",
+              "value": "1-19F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "marisa:web:404",
+              "field": "damage",
+              "value": "4000",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:405",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のある切り返しに使える大技です。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "ディマカイルスはガード-16、しゃがみ強Kはガード-11、しゃがみ強Pはガード-6です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:308",
+              "field": "block_frame",
+              "value": "-16",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:114",
+              "field": "block_frame",
+              "value": "-11",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:112",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "空振りやガード後に反撃されやすい技があります。"
+        },
+        {
+          "text": "通常技の連係（LP>LP、MP>MP）の2段目はガード-6〜-8です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:200",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:201",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "連係をガードされると反撃を受けやすくなります。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "前中Pは発生9F・ガード-3で、ヒット時にHP・HKへ派生できます。派生の2段目はガード-12・-10です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:210",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:210",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:211",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:212",
+              "field": "block_frame",
+              "value": "-10",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ヒット時に派生を使うと、攻めを続けられます。"
+        },
+        {
+          "text": "前強Kは発生14F・ガード-2で、ホールドすると発生27F・ガード+3になります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:217",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:217",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:218",
+              "field": "startup_frame",
+              "value": "27",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:218",
+              "field": "block_frame",
+              "value": "3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ホールドすると有利が取れます。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "SA2は発生9F・1-16F完全無敵・ダメージ3000・ガード-44です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:403",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:403",
+              "field": "block_frame",
+              "value": "-44",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:403",
+              "field": "note",
+              "value": "1-16F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "marisa:web:403",
+              "field": "damage",
+              "value": "3000",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のある切り返しに使えますが、ガードされると不利が大きくなります。"
+        },
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "marisa:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生19F・1-23F全身アーマー判定（2回）・ダメージ2200で、27F以上ホールドすると発生42F・ダメージ2900になります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "marisa:web:400",
+              "field": "startup_frame",
+              "value": "19",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:400",
+              "field": "block_frame",
+              "value": "-43",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:400",
+              "field": "damage",
+              "value": "2200",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:400",
+              "field": "note",
+              "value": "1-23F　全身アーマー判定(2回)",
+              "mode": "includes"
+            },
+            {
+              "key": "marisa:web:401",
+              "field": "startup_frame",
+              "value": "42",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:401",
+              "field": "damage",
+              "value": "2900",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "アーマーと当身の性質を持つSAです。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "リーチと威力のある打撃で相手を押し込み、アーマーのあるグラディウスやスクトゥムで割り込み、一度のコンボで大きなダメージを取ります。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "marisa:web:301",
+              "field": "block_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "marisa:web:324",
+              "field": "note",
+              "value": "動作中常に被パニッシュカウンター判定",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "技の動きが大きいため、空振りやガード後の反撃と、対空への対応に注意します。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "立ち中P・中Pの連係から中 グラディウスで締める基本ルートを練習する",
+    "同じ始動から中 ディマカイルスへ変えて、その後の起き攻めにつなぐ",
+    "相手のジャンプへの対応（対空）をトレモの録画機能で練習する",
+    "グラディウスをホールドして発生・ガード後の違いを確認する",
+    "スクトゥム（アーマー判定）で割り込む場面を決める",
+    "SA3（1-19F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃・中攻撃から必殺技につなぎ、グラディウスで締める。",
+    "intermediate": "ホールド版を使い分け、スクトゥムで割り込む。",
+    "advanced": "アーマー技とSAを含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

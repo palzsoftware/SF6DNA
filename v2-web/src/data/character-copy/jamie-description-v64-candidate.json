@@ -1,0 +1,685 @@
+{
+  "slug": "jamie",
+  "name": "ジェイミー",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/jamie/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "流酔拳（236+P）などの必殺技と、酔いレベル（Lv1〜Lv4）で使える技が増えるシステムを持つキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "jamie:web:301",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:207",
+              "field": "command",
+              "value": "酔いLv1以上",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:341",
+              "field": "command",
+              "value": "酔いLv2以上",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:345",
+              "field": "command",
+              "value": "酔いLv3以上",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:347",
+              "field": "command",
+              "value": "酔いLv4以上",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "酔いレベルが上がるほど通常技の派生や必殺技が増え、コンボと崩しの選択肢が広がります。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "5252+P同時押しの技は49F目で酔いLvが1上がる技です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:300",
+              "field": "command",
+              "value": "5252",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:300",
+              "field": "note",
+              "value": "49F目で酔いLv1上昇",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "酔いレベルを上げる手段で、使う場面を選びます。"
+        },
+        {
+          "text": "流酔拳（236+P）は弱が発生13F・ガード-6、中が発生16F・ガード-6、強が発生19F・ガード-6で、酔いLv4では弱・中・強ともガード-3に変わります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:301",
+              "field": "startup_frame",
+              "value": "13",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:301",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:303",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:303",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:305",
+              "field": "startup_frame",
+              "value": "19",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:305",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:302",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:304",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:306",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "酔いLvが高いほどガード後の不利が小さくなります。"
+        },
+        {
+          "text": "流酔拳は2段目・3段目へ派生でき、3段目はガード-17（弱）・-15（中）・-13（強）です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:309",
+              "field": "block_frame",
+              "value": "-13",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:315",
+              "field": "block_frame",
+              "value": "-17",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:316",
+              "field": "block_frame",
+              "value": "-15",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:317",
+              "field": "block_frame",
+              "value": "-13",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "派生を最後まで出すと不利が大きくなります。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（近距離）",
+      "items": [
+        {
+          "text": "立ち弱P・立ち弱Kは発生5F、しゃがみ弱Pは発生4Fで、ガードは0・-1・-1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:100",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:100",
+              "field": "block_frame",
+              "value": "0",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:101",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:101",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:106",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:106",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後の不利が小さい弱攻撃です。"
+        },
+        {
+          "text": "立ち中Pは発生8F・ガード+2、しゃがみ中Pは発生6F・ガード-1、しゃがみ中Kは発生7F・ガード-6です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:102",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:102",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:108",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:108",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:109",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:109",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "立ち中Pはガードされても有利が残ります。"
+        },
+        {
+          "text": "立ち強Pは発生5F・ガード-3で、持続の1F目までキャンセルできます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:104",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:104",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:104",
+              "field": "note",
+              "value": "持続の1F目までキャンセル可",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "発生が速い強攻撃で、近距離で使えます。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "酔いLv2以上では6+MK>MK、Lv3以上では4+HP>HP>HK、Lv4以上では6+HK>4+HKからの派生が使えます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:210",
+              "field": "command",
+              "value": "酔いLv2以上",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:212",
+              "field": "command",
+              "value": "酔いLv3以上",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:215",
+              "field": "command",
+              "value": "酔いLv4以上",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:216",
+              "field": "command",
+              "value": "酔いLv4以上",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "酔いレベルが高いほどコンボと崩しの選択肢が増えます。"
+        },
+        {
+          "text": "SA3は発生10F・1-12F完全無敵・ガード-27・ダメージ2600で、体力25%以下のCAは4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:402",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:402",
+              "field": "block_frame",
+              "value": "-27",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:402",
+              "field": "note",
+              "value": "1-12F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:402",
+              "field": "damage",
+              "value": "2600",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:403",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のあるSAです。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "酔いLvが低い間は使える技が限られ、流酔拳もガード-6です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:301",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:341",
+              "field": "command",
+              "value": "酔いLv2以上",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "開幕は酔いレベルが低いため、選択肢が少なくなります。"
+        },
+        {
+          "text": "しゃがみ強Kはガード-11、2+HK>HKはガード-28、しゃがみ強Pはガード-8です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:111",
+              "field": "block_frame",
+              "value": "-11",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:202",
+              "field": "block_frame",
+              "value": "-28",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:110",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされた時の不利が大きい技があります。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "酔いLv2以上の236+Kの技は弱が発生18F・ガード-12、中が発生22F・ガード-16、強が発生25F・ガード-17です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:341",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:341",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:342",
+              "field": "startup_frame",
+              "value": "22",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:342",
+              "field": "block_frame",
+              "value": "-16",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:343",
+              "field": "startup_frame",
+              "value": "25",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:343",
+              "field": "block_frame",
+              "value": "-17",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:341",
+              "field": "damage",
+              "value": "1400",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:343",
+              "field": "damage",
+              "value": "1800",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "酔いLv2以上で使える技で、ダメージは1400〜1800です。"
+        },
+        {
+          "text": "酔疾歩（214+P）の技は弱が発生17F・ガード-6、中が発生20F・ガード-6、強が発生25F・ガード-3です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:329",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:329",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:330",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:330",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:331",
+              "field": "startup_frame",
+              "value": "25",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:331",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後の不利が小さい必殺技です。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "張弓腿（626+K）の技は弱が発生5F・ガード-45、中が発生8F・ガード-43、強が発生10F・ガード-43で、OD版は1-9F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:333",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:333",
+              "field": "block_frame",
+              "value": "-45",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:334",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:334",
+              "field": "block_frame",
+              "value": "-43",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:335",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:335",
+              "field": "block_frame",
+              "value": "-43",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:336",
+              "field": "note",
+              "value": "1-9F　完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "対空や切り返しに使えますが、ガードされると不利が大きくなります。"
+        },
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:603",
+              "field": "note",
+              "value": "1-22F完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生8F・1-12F打撃・投げに対して無敵、SA2は発動後に一定時間酔いLv4状態になります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "jamie:web:400",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "jamie:web:401",
+              "field": "note",
+              "value": "発動後、一定時間酔いLv4状態となる",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:400",
+              "field": "damage",
+              "value": "2200※1850",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "SA2で酔いLv4にして、攻めの選択肢を増やせます。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "地上でヒットを取ってダウンさせ、その後に酔いレベルを上げるか攻めを続けるかを選んで戦います。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "jamie:web:300",
+              "field": "note",
+              "value": "49F目で酔いLv1上昇",
+              "mode": "includes"
+            },
+            {
+              "key": "jamie:web:207",
+              "field": "command",
+              "value": "酔いLv1以上",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "酔いレベルを確認してからルートを選ぶことが大切です。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "地上の始動からダウンを取るルートを1つ決める",
+    "ダウン後に「酔いレベルを上げる（5252+P）」か「攻めを続ける」かを選ぶ練習をする",
+    "トレモで酔いレベルを開幕と同じ状態にして練習する",
+    "酔いレベルを確認してからルートを選ぶ癖をつける",
+    "流酔拳の2段目・3段目派生のガード後の不利（G-17など）を確認する",
+    "SA3（1-12F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃からダウンを取り、酔いレベルを上げる。",
+    "intermediate": "酔いレベルごとの派生と必殺技を使い分ける。",
+    "advanced": "SA2と酔いLv4を含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "酔いレベルの上昇条件・減少条件の詳細（実機未確認）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

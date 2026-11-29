@@ -1,0 +1,481 @@
+{
+ "slug": "jp",
+ "name": "JP",
+ "version": "2026-11-28-v64-candidate",
+ "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+ "basis": {
+  "frameData": {
+   "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+   "capture": "2026-10-23",
+   "source": "https://www.streetfighter.com/6/ja-jp/character/jp/frame",
+   "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+  },
+  "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+  "style": "事実(text)＋分析(analysis)。facts は内部データ",
+  "officialNames": "技名は公式コマンドリスト（Classic、2026-11-24確認）に基づく"
+ },
+ "sections": [
+  {
+   "id": "overview",
+   "title": "キャラクター概要",
+   "items": [
+    {
+     "text": "トリグラフ・ストリボーグ・ヴィーハト・トルバラン・アブニマーチなど、独自の必殺技を多く持ち、それらを使い分けて相手の動きを操作するキャラクターです。",
+     "basis": "existing-copy",
+     "facts": [],
+     "analysis": "通常技の距離管理に加えて、必殺技ごとの役割（設置、飛び道具、突進）を把握することが、他のキャラ以上に重要になります。"
+    }
+   ]
+  },
+  {
+   "id": "unique",
+   "title": "固有性能",
+   "items": [
+    {
+     "text": "ヴィーハト（214+P）は発生150Fの設置技で、設置中に214+弱P／中P（ヴィーハト・アクノ）を入力すると6-25Fが完全無敵の移動技に派生します。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:310",
+       "field": "startup_frame",
+       "value": "150",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:316",
+       "field": "note",
+       "value": "6-25F　完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "jp:web:316",
+       "field": "command",
+       "value": "ヴィーハト設置中に",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "設置を先に済ませておくことで、後の攻防で択が増えます。設置の隙を突かれないよう、相手が遠い時に行います。"
+    },
+    {
+     "text": "ストリボーグ（236+P）は弱G-10・中G-8・強G+4で、ジャストパリィ時にはドライブゲージが増加します。強はガード後に有利が残ります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:306",
+       "field": "block_frame",
+       "value": "-10",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:307",
+       "field": "block_frame",
+       "value": "-8",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:308",
+       "field": "block_frame",
+       "value": "4",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:308",
+       "field": "startup_frame",
+       "value": "28",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:306",
+       "field": "note",
+       "value": "ジャストパリィ時はドライブゲージを10000",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "強は発生が遅い（28F）ものの、ガード後に有利なため、距離が離れている場面で使えます。"
+    },
+    {
+     "text": "トリグラフ（22+P）は強度に関わらずG-2、OD版（トリグラフのOD）はG+3です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:300",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:301",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:302",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:303",
+       "field": "block_frame",
+       "value": "3",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:300",
+       "field": "startup_frame",
+       "value": "22",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ガードされても不利が小さく、OD版は有利を取れるため、攻めの継続に使えます。"
+    }
+   ]
+  },
+  {
+   "id": "range",
+   "title": "得意距離（近〜中距離）",
+   "items": [
+    {
+     "text": "しゃがみ中Pは発生7F・ガード-2、立ち中Kは発生8F・ガード-3、立ち強Kは発生12F・ガード+2で、強Kは連携技に移行できます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:108",
+       "field": "startup_frame",
+       "value": "7",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:108",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:103",
+       "field": "startup_frame",
+       "value": "8",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:103",
+       "field": "block_frame",
+       "value": "-3",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:105",
+       "field": "startup_frame",
+       "value": "12",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:105",
+       "field": "block_frame",
+       "value": "2",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:105",
+       "field": "cancel",
+       "value": "TC2_HK>HP",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "立ち強Kはガードさせて有利が残るため、近〜中距離で起点にできます。"
+    }
+   ]
+  },
+  {
+   "id": "strong",
+   "title": "強みとその理由",
+   "items": [
+    {
+     "text": "立ち弱P・しゃがみ弱Pは発生6F／4F、立ち弱Kは発生5Fです。しゃがみ弱Pは連打キャンセルができます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:100",
+       "field": "startup_frame",
+       "value": "6",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:106",
+       "field": "startup_frame",
+       "value": "4",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:101",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:106",
+       "field": "note",
+       "value": "連打キャンセル対応",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "近距離で先に手を出せ、暴れや割り込みに使えます。"
+    },
+    {
+     "text": "SA3は発生18Fで1-23Fが完全無敵、ダメージ4000です（体力25%以下のCAは4500）。SA1は発生8Fで1-10Fが打撃・投げに無敵です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:402",
+       "field": "startup_frame",
+       "value": "18",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:402",
+       "field": "note",
+       "value": "1-23F　完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "jp:web:402",
+       "field": "damage",
+       "value": "4000",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:403",
+       "field": "damage",
+       "value": "4500",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:400",
+       "field": "startup_frame",
+       "value": "8",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:400",
+       "field": "note",
+       "value": "1-10F　打撃・投げに対して無",
+       "mode": "includes"
+      },
+      {
+       "key": "jp:web:402",
+       "field": "block_frame",
+       "value": "-50",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "SA3は無敵が長く、切り返しや読み合いの勝負どころで使えます。ただしガード時は-50と非常に不利なので、確認してから使います。"
+    }
+   ]
+  },
+  {
+   "id": "weak",
+   "title": "弱みと注意点",
+   "items": [
+    {
+     "text": "立ち中Pは発生12F・ガード-6です。必殺技キャンセルの条件は、現行Patchで確認が必要です。立ち強Pも発生12F・ガード-3です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:102",
+       "field": "startup_frame",
+       "value": "12",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:102",
+       "field": "block_frame",
+       "value": "-6",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:102",
+       "field": "note",
+       "value": "ヴィーハト・チェーニのみキャンセル可能",
+       "mode": "includes"
+      },
+      {
+       "key": "jp:web:104",
+       "field": "startup_frame",
+       "value": "12",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "発生が遅く、キャンセルの条件も限られる技があります。使いどころを選びます。"
+    },
+    {
+     "text": "シャーロスチ（3+強P）は発生16F・ガード-14、しゃがみ強P・強Kはガード-6です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:201",
+       "field": "startup_frame",
+       "value": "16",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:201",
+       "field": "block_frame",
+       "value": "-14",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:110",
+       "field": "block_frame",
+       "value": "-6",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:111",
+       "field": "block_frame",
+       "value": "-6",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ガードされると反撃を受ける技が多いため、当たる距離で出します。"
+    }
+   ]
+  },
+  {
+   "id": "offense",
+   "title": "攻め方",
+   "items": [
+    {
+     "text": "立ち強K（G+2）やトリグラフのOD版（G+3）、ストリボーグ強（G+4）など、ガード後に有利が残る技を起点に攻めを継続できます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:105",
+       "field": "block_frame",
+       "value": "2",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:303",
+       "field": "block_frame",
+       "value": "3",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:308",
+       "field": "block_frame",
+       "value": "4",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "有利が残る技を使い分けて、相手の暴れを受けない形で近距離の選択を迫ります。"
+    }
+   ]
+  },
+  {
+   "id": "defense",
+   "title": "守り方",
+   "items": [
+    {
+     "text": "ドライブリバーサルはガード中から発生20F・起き上がり時は発生18Fで、完全無敵（1-22F／1-20F）があります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:603",
+       "field": "startup_frame",
+       "value": "20",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:603",
+       "field": "note",
+       "value": "1-22F 完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "jp:web:604",
+       "field": "startup_frame",
+       "value": "18",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:604",
+       "field": "note",
+       "value": "1-20F 完全無敵",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "主な切り返しの手段はドライブリバーサルとSAです。SA3の無敵が長いため、読み合いで有効です。"
+    }
+   ]
+  },
+  {
+   "id": "gauge",
+   "title": "ゲージ管理",
+   "items": [
+    {
+     "text": "OD技はトリグラフのODがG+3、ストリボーグのODがG+2、トルバランのODがG+25です。ジャストパリィ成功時はストリボーグでドライブゲージが増えます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "jp:web:303",
+       "field": "block_frame",
+       "value": "3",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:309",
+       "field": "block_frame",
+       "value": "2",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:323",
+       "field": "block_frame",
+       "value": "25",
+       "mode": "eq"
+      },
+      {
+       "key": "jp:web:306",
+       "field": "note",
+       "value": "ジャストパリィ時はドライブゲージを10000",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "ドライブゲージは攻めの継続（ODで有利を取る）に使え、SAゲージはSA3を勝負どころに取っておく運用が考えられます。"
+    }
+   ]
+  },
+  {
+   "id": "win",
+   "title": "どう勝つか",
+   "items": [
+    {
+     "text": "設置技や飛び道具で相手の動きを制限しつつ、立ち強Kなどガード後に有利が残る技で攻めを継続します。ガード不利の大きい技はヒット確認後に使います。",
+     "basis": "existing-copy",
+     "facts": [],
+     "analysis": "必殺技ごとの役割を使い分け、同じ攻めを繰り返さないことが勝ち筋です。"
+    }
+   ]
+  }
+ ],
+ "firstSteps": [
+  "立ち強K（発生12F・ガード+2）をガードさせた後の行動を決める",
+  "トリグラフとストリボーグの強度ごとのガード後フレームを確認する",
+  "ヴィーハトの設置を行える距離とタイミングをトレモで確認する",
+  "しゃがみ弱P（発生4F）の連打キャンセルを練習する",
+  "SA3（発生18F・1-23F完全無敵）を出す場面を決める",
+  "ガード不利の大きい技（シャーロスチ：-14）を出す距離を限定する"
+ ],
+ "levels": {
+  "beginner": "しゃがみ弱Pと立ち強Kで触り、必殺技は当たった時だけ出す。",
+  "intermediate": "ヴィーハトやトリグラフ・ストリボーグを状況で使い分ける。",
+  "advanced": "OD技とSAの使いどころ、ガード後の有利を活かした攻めの継続を試合の流れに組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+ },
+ "unverified": [
+  "対応Patch番号（フレーム表は2026-10-23取得）",
+  "ヴィーハト・アクノのキャンセル可否（公式備考が2026.08.03の調整履歴と食い違うため保留）",
+  "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+  "「強い・弱い」の評価語は出典が無いため使っていない"
+ ]
+}

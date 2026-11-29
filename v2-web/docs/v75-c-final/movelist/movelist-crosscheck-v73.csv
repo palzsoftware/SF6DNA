@@ -1,0 +1,30 @@
+﻿character,scope,result,checked,note
+yasmine,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+ingrid,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+alex,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+c-viper,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+sagat,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+terry,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+m-bison,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+akuma,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+ed,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+aki,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+rashid,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+cammy,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+lily,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+zangief,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+jp,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+marisa,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+manon,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+e-honda,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+dhalsim,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+blanka,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+juri,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+guile,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+chun-li,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+jamie,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+luke,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+deejay,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+arjun,必殺技・SAの掲載順,一致,2026-11-28,CAPCOM公式movelist(Chrome読取)とMOVE_FILL順(技名単位)を照合
+ken,必殺技・SAの掲載順,差異(表示順の判断要),2026-11-28,公式: 風鎌蹴り→轟雷落とし→閃火脚→火砕蹴(OD後派生)の1項目。表データ: 火砕蹴が風鎌蹴り/轟雷落とし/閃火脚の各直後に3回(key 327/330/333)。派生の配置差で技ID・フレームは不変
+mai,必殺技・SAの掲載順,差異(表示順の判断要),2026-11-28,公式: 花蝶扇→乱れ花蝶扇→龍炎舞→必殺忍蜂→飛翔龍炎陣→ムササビの舞。表データ: 飛翔龍炎陣(key318-325)が龍炎舞(326-)・必殺忍蜂(334-)より前。技ID・フレームは不変

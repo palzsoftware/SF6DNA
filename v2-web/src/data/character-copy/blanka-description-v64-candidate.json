@@ -1,0 +1,662 @@
+{
+  "slug": "blanka",
+  "name": "ブランカ",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/blanka/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "エレクトリックサンダー（214+P）、4溜め6+Pのローリング、2溜め8+K、ワイルドハント、ブランカちゃん爆弾（5252+P）など、動きに特徴のある必殺技を使い分けるキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "blanka:web:300",
+              "field": "command",
+              "value": "214",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:304",
+              "field": "command",
+              "value": "4溜め6",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:312",
+              "field": "command",
+              "value": "2溜め8",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:336",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:340",
+              "field": "command",
+              "value": "5252",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "速い小技から電撃（エレクトリックサンダー）につなぎ、ローリングやバックステップローリングなどの移動技で相手の反応を揺さぶります。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "エレクトリックサンダー（214+P）は発生10F・ガード-3で、ボタンをホールドして延長でき、OD版はガード+4です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:300",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:300",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:300",
+              "field": "note",
+              "value": "ボタンホールドで延長可能",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:302",
+              "field": "block_frame",
+              "value": "4",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされても不利が小さく、OD版はガード後に有利を取れる技です。"
+        },
+        {
+          "text": "ローリング（4溜め6+P）は弱が発生10F・ガード-23、中が発生12F・ガード-23、強が発生22F・ガード-15で、OD版は発生18F・ガード-7です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:304",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:304",
+              "field": "block_frame",
+              "value": "-23",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:306",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:306",
+              "field": "block_frame",
+              "value": "-23",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:308",
+              "field": "startup_frame",
+              "value": "22",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:308",
+              "field": "block_frame",
+              "value": "-15",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:310",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:310",
+              "field": "block_frame",
+              "value": "-7",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "飛び込みの軌道が独特で、ガードされると不利が大きくなる技です。"
+        },
+        {
+          "text": "ブランカちゃん爆弾（5252+P）は接地後1000F経過で消滅し、その間に電撃を発します。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:340",
+              "field": "command",
+              "value": "5252",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:340",
+              "field": "note",
+              "value": "人形の接地後1000F経過で消滅",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "人形を置いた後の攻めが持ち味です。人形の効果は現行Patchで実機確認が必要です。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（近距離〜中距離）",
+      "items": [
+        {
+          "text": "立ち弱Kは発生4F・ガード-2、立ち弱Pは発生5F・ガード-3、しゃがみ弱Kは発生5F・ガード-3です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:101",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:101",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:100",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:100",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:107",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:107",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "発生が速い弱攻撃で、近距離の攻めの起点になります。"
+        },
+        {
+          "text": "立ち強Kは発生7F・ガード-4、後ろ強Pは発生10F・ガード-3、しゃがみ中Kは発生8F・ガード-5です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:105",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:105",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:104",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:104",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:109",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:109",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "近距離から中距離の牽制になる技です。"
+        },
+        {
+          "text": "後ろ中Kは発生9F・ガード+2で、必殺技キャンセルに対応しています。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:202",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:202",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:202",
+              "field": "cancel",
+              "value": "SPECIAL_MOVE",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ガードされても有利が取れる技です。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "2溜め8+Kは発生8F（OD版は7F）で、8-26F空中判定の打撃・空弾属性に対して無敵があり、OD版は1-10F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:312",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:312",
+              "field": "note",
+              "value": "8-26F 空中判定の打撃・空弾属性に対して無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:318",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:318",
+              "field": "note",
+              "value": "1-10F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "対空や切り返しに使える技です。"
+        },
+        {
+          "text": "バックステップローリング（6314+K）はガード後に+2〜+4で、OD版は発生8F・ガード+6です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:320",
+              "field": "block_frame",
+              "value": "3",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:322",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:324",
+              "field": "block_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:326",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:326",
+              "field": "block_frame",
+              "value": "6",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後に有利が残る移動技です。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "2溜め8+Kはガードされると-27（OD版-40）で、ローリング（4溜め6+P）の弱・中は-23です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:312",
+              "field": "block_frame",
+              "value": "-27",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:318",
+              "field": "block_frame",
+              "value": "-40",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:304",
+              "field": "block_frame",
+              "value": "-23",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:306",
+              "field": "block_frame",
+              "value": "-23",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされると大きな反撃を受けるため、出す場面を絞ります。"
+        },
+        {
+          "text": "後ろ強Kは発生14F・ガード-18、前強Pは発生18F・ガード-15です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:204",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:204",
+              "field": "block_frame",
+              "value": "-18",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:203",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:203",
+              "field": "block_frame",
+              "value": "-15",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード不利が大きい技は、ガードされにくい場面で使います。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "ワイルドハント（近距離で236+K）は弱が発生34F、中が39F、強が43Fで、ダメージは弱1600・強1800です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:336",
+              "field": "startup_frame",
+              "value": "34",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:337",
+              "field": "startup_frame",
+              "value": "39",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:338",
+              "field": "startup_frame",
+              "value": "43",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:336",
+              "field": "damage",
+              "value": "1600",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:338",
+              "field": "damage",
+              "value": "1800",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "近距離で使う技で、発生が遅いため読みで使います。"
+        },
+        {
+          "text": "ジャンプ中の4溜め6+P（エリアルローリング）は発生13Fで、めくり性能があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:328",
+              "field": "startup_frame",
+              "value": "13",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:328",
+              "field": "note",
+              "value": "めくり性能",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "空中から攻める技で、めくり性能があります。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "SA1は発生8F・1-9F打撃・投げに対して無敵、SA3は発生10F・1-12F完全無敵・ガード-46です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:400",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:400",
+              "field": "note",
+              "value": "1-9F 打撃・投げに対して無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:403",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:403",
+              "field": "block_frame",
+              "value": "-46",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:403",
+              "field": "note",
+              "value": "1-12F  完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "SA3は完全無敵で切り返せますが、ガードされると大きな不利があります。"
+        },
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA2は発動後にSA2タイマー1500の間、ワイルドハント以外の必殺技が強化されます。強化された技はSA2タイマー100を消費します。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:402",
+              "field": "note",
+              "value": "SA2タイマー1500",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:305",
+              "field": "note",
+              "value": "SA2タイマー100消費",
+              "mode": "includes"
+            },
+            {
+              "key": "blanka:web:313",
+              "field": "note",
+              "value": "ローリングキャノン",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "SA2中はローリングキャノンなどの派生が使えます。詳細は現行Patchで確認が必要です。"
+        },
+        {
+          "text": "SA3は発生10F・ダメージ4000で、体力25%以下のCAは4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "blanka:web:403",
+              "field": "damage",
+              "value": "4000",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:404",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "コンボや読み勝ちから大きなダメージを取れます。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "速い小技から電撃（エレクトリックサンダー）につなぎ、ローリングやバックステップローリング、ブランカちゃん爆弾で相手の反応を揺さぶりながら攻めます。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "blanka:web:101",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "blanka:web:300",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "奇襲を同じ順番で繰り返すと対応されます。ガードされた時の不利が大きい技の使い方を絞ることが大切です。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "立ち弱K（発生4F）→しゃがみ弱P→エレクトリックサンダーの基本ルートを固める",
+    "エレクトリックサンダー（G-3・OD G+4）のホールド延長を確認する",
+    "ローリング（弱・中G-23）を出す場面を限定する",
+    "2溜め8+K（8-26F空中無敵）を対空で使う練習をする",
+    "ブランカちゃん爆弾を置ける場面を決める",
+    "SA3（1-12F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃からエレクトリックサンダーにつなぎ、ローリングは当たる場面で使う。",
+    "intermediate": "6314+Kの移動技とワイルドハントを使い分け、人形込みの攻めを作る。",
+    "advanced": "SA2のタイマー管理とOD技を含めたゲージ運用を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "ブランカちゃん爆弾・SA2強化の詳細な効果（実機未確認）",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

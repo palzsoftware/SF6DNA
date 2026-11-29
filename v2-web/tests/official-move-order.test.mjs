@@ -54,7 +54,15 @@ test("an official row key wins over the name", () => {
 test("order data covers all 32 characters and matches the official frame tables row for row", () => {
   const fill = JSON.parse(readFileSync(new URL("../src/data/SF6DNA_ALL32_OFFICIAL_MOVE_FILL_20261125.json", import.meta.url), "utf8"));
   assert.equal(Object.keys(data.byCharacter).length, 32);
-  for (const [slug, rows] of Object.entries(fill.byCharacter)) assert.deepEqual(data.byCharacter[slug], rows.map(row => [row.k ?? null, row.n]), slug);
+  // C's V74 override (ken / mai) only permutes rows of the same table; every other character stays row for row.
+  const override = JSON.parse(readFileSync(new URL("../src/data/movelist-order-override-v74.json", import.meta.url), "utf8")).characters;
+  for (const [slug, rows] of Object.entries(fill.byCharacter)) {
+    const expected = rows.map(row => [row.k ?? null, row.n]);
+    if (!override[slug]) { assert.deepEqual(data.byCharacter[slug], expected, slug); continue; }
+    const sortRows = list => list.map(row => JSON.stringify(row)).sort();
+    assert.deepEqual(sortRows(data.byCharacter[slug]), sortRows(expected), `${slug}: same rows, only reordered`);
+    assert.deepEqual(data.byCharacter[slug].map(row => row[0]).filter(key => override[slug].orderedKeys.includes(key)), override[slug].orderedKeys, `${slug}: follows the V74 override order`);
+  }
 });
 
 test("V54: common system rows (web 6xx) are detected by key or exact name only", () => {

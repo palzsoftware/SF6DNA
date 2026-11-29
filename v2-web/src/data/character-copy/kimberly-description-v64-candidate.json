@@ -1,0 +1,667 @@
+{
+  "slug": "kimberly",
+  "name": "キンバリー",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/kimberly/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "疾駆け（236+K）で距離を詰め、通常技のターゲットコンボと細工手裏剣（5252+K/P）を使って攻めるキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "kimberly:web:306",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:310",
+              "field": "command",
+              "value": "疾駆け中に",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:328",
+              "field": "command",
+              "value": "5252",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:330",
+              "field": "command",
+              "value": "5252",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "疾駆けからの派生（下段・中段・急停止など）で相手の意識を散らし、細工手裏剣を設置して攻めを続けます。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "疾駆け（236+K）は8Fから専用技に派生できます。疾駆け中のLKは発生21F・ガード+1、MKは発生10F・ガード-12、HKは発生19F・ガード-3です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:310",
+              "field": "startup_frame",
+              "value": "21",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:310",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:312",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:312",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:314",
+              "field": "startup_frame",
+              "value": "19",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:314",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:306",
+              "field": "note",
+              "value": "8Fから専用技に派生可",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "派生ごとに有利不利が異なるため、出し分けが必要です。"
+        },
+        {
+          "text": "OD疾駆け中のLKは発生17F・ガード+3、MKは発生8F・ガード-10、HKは発生15F・ガード-1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:311",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:311",
+              "field": "block_frame",
+              "value": "3",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:313",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:313",
+              "field": "block_frame",
+              "value": "-10",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:315",
+              "field": "startup_frame",
+              "value": "15",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:315",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "OD版は発生が速く、ガード後の不利も小さくなります。"
+        },
+        {
+          "text": "細工手裏剣（5252+K）はストックが2以下の時にストックを補充でき、ストックが1以上あると5252+Pで飛び道具として使えます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:328",
+              "field": "command",
+              "value": "細工手裏剣ストックが2以下で",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:330",
+              "field": "command",
+              "value": "細工手裏剣ストックが1以上で",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:333",
+              "field": "command",
+              "value": "細工手裏剣ストックが2以上で",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "細工手裏剣は補充に時間がかかるため、残りの数を確認して使います。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（近距離〜中距離）",
+      "items": [
+        {
+          "text": "立ち弱P・立ち弱Kは発生5F、しゃがみ弱Pは発生4Fです。ガードはそれぞれ-2・-3・-1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:100",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:100",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:101",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:101",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:106",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:106",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "発生が速く、近距離の起点になります。"
+        },
+        {
+          "text": "立ち中Pは発生6F・ガード-2、しゃがみ中Pは発生6F・ガード-1、しゃがみ中Kは発生7F・ガード+1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:102",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:102",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:108",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:108",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:109",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:109",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "しゃがみ中Kはガードされても有利が残る牽制です。"
+        },
+        {
+          "text": "立ち強Kは発生12F・ガード+2、立ち強Pはパニッシュカウンター時+23Fです。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:105",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:105",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:104",
+              "field": "note",
+              "value": "パニッシュカウンター時+23F",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "立ち強Kはガードされても有利が取れます。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "通常技のターゲットコンボ（LP>MP>HP>HK、MP>HPなど）が用意されています。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:211",
+              "field": "command",
+              "value": "LP>MP>HP>HK",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:208",
+              "field": "command",
+              "value": "MP>HP",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:209",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:210",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ボタンを順に押す連係で、コンボの起点になります。"
+        },
+        {
+          "text": "SA3は発生8F・1-13F完全無敵・ダメージ4000で、体力25%以下のCAは4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:404",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:404",
+              "field": "note",
+              "value": "1-13F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:404",
+              "field": "damage",
+              "value": "4000",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:405",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のある切り返しに使える大技です。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "武神旋風脚（214+K）の技は弱G-30・中G-32・強G-35・OD G-40で、ガードされると大きな反撃を受けます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:300",
+              "field": "block_frame",
+              "value": "-30",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:301",
+              "field": "block_frame",
+              "value": "-32",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:302",
+              "field": "block_frame",
+              "value": "-35",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:303",
+              "field": "block_frame",
+              "value": "-40",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:300",
+              "field": "note",
+              "value": "5-11F　空中判定の打撃・空弾属性に対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "5-13F空中判定の打撃・空弾属性に対して無敵があり、対空に使えますが、ガードされた時の不利に注意します。"
+        },
+        {
+          "text": "しゃがみ強Kはガード-10、強Pの連係の最終段はガード-12です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:111",
+              "field": "block_frame",
+              "value": "-10",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:211",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "不利が大きい技は、使う場面を選びます。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "流転一文字（236+P）の技は弱が発生10F・ガード-4、中が発生17F・ガード-12、強が発生24F・ガード-12で、中・強はヒット時のみ2段目へ派生します。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:322",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:322",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:323",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:323",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:324",
+              "field": "startup_frame",
+              "value": "24",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:324",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:323",
+              "field": "note",
+              "value": "ヒット時のみ2段目派生",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "派生技を使い分けて攻めを続けます。"
+        },
+        {
+          "text": "後ろ強Kは発生22F・ガード-3、前強Kは発生27F・ガード-3で、前強Kは18-32F空中判定があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:201",
+              "field": "startup_frame",
+              "value": "22",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:201",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:202",
+              "field": "startup_frame",
+              "value": "27",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:202",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:202",
+              "field": "note",
+              "value": "18-32F　空中判定",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "リーチのある通常技で、ジャンプへの派生もあります。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        },
+        {
+          "text": "SA2は発生13F・1F完全無敵・1-20F空中判定・ガード-25・ダメージ2800です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:402",
+              "field": "startup_frame",
+              "value": "13",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:402",
+              "field": "block_frame",
+              "value": "-25",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:402",
+              "field": "damage",
+              "value": "2800",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされると不利が大きいSAです。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生10F・1-14F打撃・投げに対して無敵・ガード-25・ダメージ1800です。細工手裏剣ストックが1以上の時のSA1.5は2200です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "kimberly:web:400",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:400",
+              "field": "block_frame",
+              "value": "-25",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:400",
+              "field": "damage",
+              "value": "1800",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:401",
+              "field": "damage",
+              "value": "2200",
+              "mode": "eq"
+            },
+            {
+              "key": "kimberly:web:401",
+              "field": "command",
+              "value": "細工手裏剣ストックが1以上で",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "細工手裏剣のストックがあるとダメージが増えるSAです。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "疾駆けで距離を詰め、ヒットを取ったら細工手裏剣を使った攻めへ移ります。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "kimberly:web:306",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "kimberly:web:330",
+              "field": "command",
+              "value": "5252",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "細工手裏剣は補充に時間がかかるため、残りと画面位置を確認してから使います。接近を止められた後や画面端を背負った時の守りには注意が必要です。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "しゃがみ中P（発生6F）始動のコンボと、LP>MP>HPのターゲットコンボを先に覚える",
+    "疾駆け（236+K）からの派生（LK・MK・HK）を出し分ける",
+    "細工手裏剣のストックを確認してから設置を始める",
+    "214+K（G-30以下）を対空以外で出さない",
+    "236+Pの2段目派生（ヒット時のみ）を確認する",
+    "SA3（1-13F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃・中攻撃とターゲットコンボを覚え、疾駆けで近づく。",
+    "intermediate": "疾駆けの派生を出し分け、細工手裏剣のストックを管理する。",
+    "advanced": "OD疾駆けとSAを含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "細工手裏剣の設置効果・補充時間の詳細（実機未確認）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

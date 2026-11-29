@@ -1,0 +1,661 @@
+{
+  "slug": "rashid",
+  "name": "ラシード",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/rashid/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "ラン（5656+6溜め）やフリップで機動力を活かし、スピニング・ミキサー（236+P）、イーグル・スパイク（214+K）、ワールウインド・ショット（236+K）、アラビアン・サイクロン（214+P）などで攻めるキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "rashid:web:300",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "rashid:web:308",
+              "field": "command",
+              "value": "214",
+              "mode": "includes"
+            },
+            {
+              "key": "rashid:web:316",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "rashid:web:327",
+              "field": "command",
+              "value": "214",
+              "mode": "includes"
+            },
+            {
+              "key": "rashid:web:301",
+              "field": "command",
+              "value": "気流接触中に",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "気流（ワールウインド・ショットで発生）に触れると必殺技の性能が変わるため、気流の有無で使う技を分けます。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "ワールウインド・ショット（236+K）は発生17F・ガード-9で、ホールド版の2段目はガード+8、動作後60F間気流が発生します。OD版は発生17F・ガード-2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:316",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:316",
+              "field": "block_frame",
+              "value": "-9",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:318",
+              "field": "block_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:318",
+              "field": "note",
+              "value": "動作後、60F間気流が発生",
+              "mode": "includes"
+            },
+            {
+              "key": "rashid:web:325",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "気流を作る技です。気流がある間は、必殺技の性能が変わり、攻めの選択肢が増えます。"
+        },
+        {
+          "text": "スピニング・ミキサー（236+P）は弱が発生8F・ガード-3、中が発生8F・ガード-45、強が発生6F・ガード-55です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:300",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:300",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:302",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:302",
+              "field": "block_frame",
+              "value": "-45",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:304",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:304",
+              "field": "block_frame",
+              "value": "-55",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:301",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:301",
+              "field": "command",
+              "value": "気流接触中に",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "弱はガード後の不利が小さく、中・強はガードされると大きな不利があります。気流接触中は弱がガード+2になります。"
+        },
+        {
+          "text": "イーグル・スパイク（214+K）はガード-36で、気流接触中は弱G-24・中G-15・強G-15になります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:308",
+              "field": "block_frame",
+              "value": "-36",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:309",
+              "field": "block_frame",
+              "value": "-24",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:311",
+              "field": "block_frame",
+              "value": "-15",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:313",
+              "field": "block_frame",
+              "value": "-15",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "気流を利用するとガード後の不利が小さくなります。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（近距離〜中距離）",
+      "items": [
+        {
+          "text": "立ち弱P・立ち弱Kは発生4F・ガード-1、しゃがみ弱Pは発生5F・ガード-1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:100",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:100",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:101",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:101",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:106",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:106",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "発生が速く、近距離の起点になります。"
+        },
+        {
+          "text": "立ち中Pは発生6F・ガード+1、しゃがみ中Pは発生6F・ガード+1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:102",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:102",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:108",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:108",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされても有利が残る中攻撃です。"
+        },
+        {
+          "text": "立ち強Kは発生13F・ガード-5、前強Kは発生16F・ガード-3で、気流干渉が可能です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:105",
+              "field": "startup_frame",
+              "value": "13",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:105",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:205",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:205",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:205",
+              "field": "note",
+              "value": "6-19F 気流干渉可",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "リーチのある通常技で、気流に触れることもできます。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "ドライブインパクトは発生26F・ガード-3で、アーマー判定（2回）があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:602",
+              "field": "startup_frame",
+              "value": "26",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:602",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:602",
+              "field": "note",
+              "value": "アーマー判定（2回）",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "アーマーで相手の攻撃を受けながら攻撃できます。"
+        },
+        {
+          "text": "SA3は発生11F・1-16F完全無敵・ダメージ4000で、体力25%以下のCAは4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:402",
+              "field": "startup_frame",
+              "value": "11",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:402",
+              "field": "note",
+              "value": "1-16F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "rashid:web:402",
+              "field": "damage",
+              "value": "4000",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:402",
+              "field": "block_frame",
+              "value": "-75",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:403",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のある切り返しに使える大技です。ガードされるとG-75と大きな不利があります。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "スピニング・ミキサーの中・強、イーグル・スパイクはガード-36〜-55で、ガードされると大きな反撃を受けます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:302",
+              "field": "block_frame",
+              "value": "-45",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:304",
+              "field": "block_frame",
+              "value": "-55",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:308",
+              "field": "block_frame",
+              "value": "-36",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:310",
+              "field": "block_frame",
+              "value": "-36",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "出す場面を絞ります。気流中は不利が小さくなる技もあります。"
+        },
+        {
+          "text": "しゃがみ強Kはガード-11、しゃがみ中Kはガード-5です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:111",
+              "field": "block_frame",
+              "value": "-11",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:109",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後の不利が大きい技は、使う場面を選びます。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "アラビアン・サイクロン（214+P）は弱が発生15F・ガード-6、中が発生20F・ガード-4、強が発生27F・ガード-2で、専用技へ派生できます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:327",
+              "field": "startup_frame",
+              "value": "15",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:327",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:328",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:328",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:329",
+              "field": "startup_frame",
+              "value": "27",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:329",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:331",
+              "field": "command",
+              "value": "アラビアン・サイクロン中に",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "飛び道具相殺判定があり、アラビアン・サイクロン中に4+K・6+Kで派生します。"
+        },
+        {
+          "text": "ラン中のPは発生8F・ガード-10で、1-17F気流干渉が可能です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:201",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:201",
+              "field": "block_frame",
+              "value": "-10",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:201",
+              "field": "note",
+              "value": "1F-17F 気流干渉可",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ランから攻撃につなげられます。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:603",
+              "field": "note",
+              "value": "1-22F完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "rashid:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        },
+        {
+          "text": "OD スピニング・ミキサーは発生6F・1-8F完全無敵・ガード-42です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:306",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:306",
+              "field": "block_frame",
+              "value": "-42",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:306",
+              "field": "note",
+              "value": "1-8F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "完全無敵で切り返せますが、ガードされると不利が大きい技です。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生9F・1-16F打撃・投げに対して無敵・ダメージ2100で、SA2は発生11Fです。SA2は気流に関わる効果があります（詳細は現行Patchで確認が必要です）。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "rashid:web:400",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:400",
+              "field": "note",
+              "value": "1-16F　打撃・投げに対して無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "rashid:web:400",
+              "field": "damage",
+              "value": "2100",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:401",
+              "field": "startup_frame",
+              "value": "11",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:401",
+              "field": "note",
+              "value": "気流",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "SA2（イウサール）中は攻めの選択肢が増えます。詳細は現行Patchで確認が必要です。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "高い機動力で接近し、気流を作って技の性能を変えながら攻めます。気流の有無でルートを分けることが大切です。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "rashid:web:316",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "rashid:web:301",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "技と派生の数が多いため、技のリーチを確認し、届かない距離で振らないようにします。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "立ち弱K（発生4F）→しゃがみ弱P→スピニング・ミキサー（弱）の基本ルートを固める",
+    "しゃがみ中P（発生6F・ガード+1）→立ち弱K→イーグル・スパイクのルートを練習する",
+    "ワールウインド・ショットで気流を作る練習をする",
+    "気流がある時とない時で使うルートを分ける",
+    "ラン（5656+6溜め）からの派生を確認する",
+    "SA3（1-16F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃からスピニング・ミキサー（弱）につなぎ、中・強は当たる場面で使う。",
+    "intermediate": "ワールウインド・ショットで気流を作り、イーグル・スパイクの性能変化を使い分ける。",
+    "advanced": "ラン・フリップとSA2を含めた攻めを組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "SA2（イウサール）中の技の性能変化の詳細（実機未確認）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

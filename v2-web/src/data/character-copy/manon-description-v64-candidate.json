@@ -1,0 +1,637 @@
+{
+  "slug": "manon",
+  "name": "マノン",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/manon/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "近距離のコマンド投げ（6314+P）と、ランヴェルセ（236+P）・ロン・ポワン（236+K）などの必殺技を組み合わせて戦うキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "manon:web:300",
+              "field": "command",
+              "value": "近距離で",
+              "mode": "includes"
+            },
+            {
+              "key": "manon:web:300",
+              "field": "command",
+              "value": "6314",
+              "mode": "includes"
+            },
+            {
+              "key": "manon:web:312",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "manon:web:304",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "長めの通常技で相手の動きを止め、近距離では打撃とコマンド投げの二択を迫ります。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "コマンド投げ（近距離で6314+P）は弱が発生10F、中が発生8F、強が発生5Fで、ヒット時にメダルLvが上がります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:300",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:301",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:302",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:301",
+              "field": "note",
+              "value": "メダルLv",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "メダルが増えるほどコマンド投げの見返りが大きくなる仕組みです。メダルの詳細は現行Patchで実機確認が必要です。"
+        },
+        {
+          "text": "ランヴェルセ（236+P）は弱が発生22F・ガード-23、中が発生25F・ガード-20、強が発生29F・ガード-16で、飛び道具に対して無敵があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:312",
+              "field": "startup_frame",
+              "value": "22",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:312",
+              "field": "block_frame",
+              "value": "-23",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:313",
+              "field": "startup_frame",
+              "value": "25",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:313",
+              "field": "block_frame",
+              "value": "-20",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:314",
+              "field": "startup_frame",
+              "value": "29",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:314",
+              "field": "block_frame",
+              "value": "-16",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:313",
+              "field": "note",
+              "value": "3-26F　飛び道具に対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "飛び道具を抜けられる技ですが、ガードされると不利が大きくなります。"
+        },
+        {
+          "text": "ロン・ポワン（236+K）は弱が発生9F・ガード-15、中が発生11F・ガード-14、強が発生14F・ガード-11で、上半身のみ空中判定の打撃・空弾属性に対して無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:304",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:304",
+              "field": "block_frame",
+              "value": "-15",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:305",
+              "field": "startup_frame",
+              "value": "11",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:305",
+              "field": "block_frame",
+              "value": "-14",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:306",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:306",
+              "field": "block_frame",
+              "value": "-11",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:304",
+              "field": "note",
+              "value": "5-15F　上半身のみ空中判定の打撃・空弾属性に対して",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "対空や切り返しに使える技ですが、ガードされると不利があります。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（近距離〜中距離）",
+      "items": [
+        {
+          "text": "立ち弱Pは発生4F・ガード-1、しゃがみ弱Pは発生4F・ガード-2で、連打キャンセルに対応しています。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:100",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:100",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:106",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:106",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:100",
+              "field": "note",
+              "value": "連打キャンセル対応",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "発生が速く、近距離の起点になります。"
+        },
+        {
+          "text": "立ち中Pは発生7F・ガード-2、しゃがみ中Pは発生7F・ガード-1、しゃがみ中Kは発生8F・ガード-2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:102",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:102",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:108",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:108",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:109",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:109",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後の不利が小さい技です。"
+        },
+        {
+          "text": "立ち強Kは発生15F・ガード-6、立ち強Pは発生10F・ガード-3、後ろ強Pは発生8F・ガード+1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:105",
+              "field": "startup_frame",
+              "value": "15",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:105",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:104",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:104",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:200",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:200",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "後ろ強Pはガードされても有利が残ります。立ち強Kは長いリーチの牽制として使えます。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "SA3は発生7F・1-8F完全無敵・ダメージ4000で、体力25%以下のCAは4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:402",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:402",
+              "field": "note",
+              "value": "1-8F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "manon:web:402",
+              "field": "damage",
+              "value": "4000",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:403",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "近距離で発動する完全無敵のある大技です。"
+        },
+        {
+          "text": "SA2は発生7F・1-9F完全無敵・ダメージ2800です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:401",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:401",
+              "field": "note",
+              "value": "1-9F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "manon:web:401",
+              "field": "damage",
+              "value": "2800",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のある切り返し手段です。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "しゃがみ強Kはガード-12、しゃがみ強Pはガード-8、下前強Kはガード-23です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:111",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:110",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:202",
+              "field": "block_frame",
+              "value": "-23",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされると不利が大きい技があるため、出す場面を選びます。"
+        },
+        {
+          "text": "デガジェ（214+K）の弱はガード-24です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:308",
+              "field": "block_frame",
+              "value": "-24",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:308",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされた時の隙が大きい技です。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "立ち中P→MK、後ろ中K→MKなど通常技の連係があります。後ろ中Kの連係は2段目が発生14F・ガード-11です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:203",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:203",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:205",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:205",
+              "field": "block_frame",
+              "value": "-11",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "連係の最終段をガードされると不利が大きくなる点に注意します。"
+        },
+        {
+          "text": "ドライブインパクトは発生26F・ガード-3で、1-27Fのアーマー判定（2回）があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:602",
+              "field": "startup_frame",
+              "value": "26",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:602",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:602",
+              "field": "note",
+              "value": "アーマー判定（2回）",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "相手の攻撃を受けながら攻撃できる技です。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "manon:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        },
+        {
+          "text": "OD ロン・ポワンは発生8F・4-16F空中判定の打撃・空弾属性に対して無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:307",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:307",
+              "field": "block_frame",
+              "value": "-19",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:307",
+              "field": "note",
+              "value": "4-16F　空中判定の打撃・空弾属性に対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "対空として使えますが、ガードされるとG-19です。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生10F・1-13F打撃・投げに対して無敵・ガード-49で、ダメージは2000です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "manon:web:400",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:400",
+              "field": "block_frame",
+              "value": "-49",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:400",
+              "field": "damage",
+              "value": "2000",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:400",
+              "field": "note",
+              "value": "1-13F　打撃・投げに対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "投げ無敵のあるSAですが、ガードされると大きな不利があります。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "長い通常技で相手の動きを止め、近距離では打撃とコマンド投げの二択を迫ります。メダルを増やしつつ、倒し切れる場面でダメージを逃さないことが大切です。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "manon:web:300",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "manon:web:105",
+              "field": "startup_frame",
+              "value": "15",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "接近手段が限られるため、通常技で間合いを作る意識が必要です。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "立ち弱P（発生4F）→しゃがみ弱Pの連打キャンセルを練習する",
+    "立ち強K（発生15F・ガード-6）が届く距離を覚える",
+    "近距離のコマンド投げ（6314+P）を出す練習をする",
+    "ランヴェルセ（弱G-23〜強G-16）を出す場面を限定する",
+    "ロン・ポワン（5-15F空中無敵）の対空を練習する",
+    "SA3（1-8F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃で近づき、コマンド投げと打撃の二択を作る。",
+    "intermediate": "メダルを意識して攻めを組み立て、ロン・ポワンで対空する。",
+    "advanced": "OD技とSAを含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "メダルLvの上昇量・引き継ぎ条件の詳細（実機未確認）",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

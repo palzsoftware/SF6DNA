@@ -1,0 +1,687 @@
+{
+ "slug": "elena",
+ "name": "エレナ",
+ "version": "2026-11-28-v64-candidate",
+ "status": "候補（V64: 文体修正反映・fact test対象）。公開前に人手確認",
+ "basis": {
+  "frameData": {
+   "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+   "capture": "2026-10-23",
+   "source": "https://www.streetfighter.com/6/ja-jp/character/elena/frame",
+   "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+  },
+  "moveList": "https://www.streetfighter.com/6/ja-jp/character/elena/movelist（2026-11-27 Chromeで確認、技名の存在と並び順）",
+  "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+  "style": "事実(text)＋分析(analysis)。ユーザー表示は両方、factsは内部データ"
+ },
+ "sections": [
+  {
+   "id": "overview",
+   "title": "キャラクター概要",
+   "items": [
+    {
+     "text": "リーチの長い蹴りと、リンクシングから分岐する移動技で距離を詰め、中距離から触りにいくキャラクターです。",
+     "basis": "existing-copy",
+     "facts": [],
+     "analysis": "技の持ち味が「距離を詰める手段」と「ガードされると不利な必殺技」に分かれています。そのため、中距離で通常技を当てて触り、ヒットを確認してから必殺技へ進む流れが軸になります。"
+    },
+    {
+     "text": "地上の確認できたヒットからコンボへつなぐ遊び方が基本で、必殺技を出し切る前にヒット確認をするのが前提になります。",
+     "basis": "existing-copy",
+     "facts": []
+    }
+   ]
+  },
+  {
+   "id": "unique",
+   "title": "固有性能",
+   "items": [
+    {
+     "text": "リンクシング（236+P）は構えに移る技で、弱・中・強とも発生11Fから飛び道具無敵があります（弱11-21F、中11-22F、強11-24F、ODは8-26F）。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:308",
+       "field": "note",
+       "value": "11-21F　飛び道具無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:309",
+       "field": "note",
+       "value": "11-22F　飛び道具無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:310",
+       "field": "note",
+       "value": "11-24F　飛び道具無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:311",
+       "field": "note",
+       "value": "8-26F　飛び道具無敵",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "飛び道具無敵のある構えなので、飛び道具を見てから距離を詰める用途に使えます。"
+    },
+    {
+     "text": "リンクシングからは6K（レオパードスナップ）・6中K（ハーベストサークル）・6強K（マレットスマッシュ）・6P（リンクスワール）に派生できます。弱リンクシングは13-21Fまでレオパードスナップ、16-21Fまで残りの3つに派生可能です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:308",
+       "field": "note",
+       "value": "13-21Fまで、レオパードスナップに派生可",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:308",
+       "field": "note",
+       "value": "16-21Fまで、リンクスワール、ハーベストサークル、マレットスマッシュに派生可",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "派生先が複数あるので、リンクシングを出した後に何へつなぐかを選べる点が、距離を詰める時の判断材料になります。"
+    },
+    {
+     "text": "ODリンクシングまたはリンクスワール中から出す強化版は、レオパードスナップがガード+1（通常版は-5）、マレットスマッシュがガード+3（通常版は-3）になります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:313",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:312",
+       "field": "block_frame",
+       "value": "-5",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:317",
+       "field": "block_frame",
+       "value": "3",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:316",
+       "field": "block_frame",
+       "value": "-3",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "強化版は通常版よりガード時に約6F有利になるため、攻めを継続する手段になります。"
+    },
+    {
+     "text": "スクラッチホイール（623+K）は対空に使える技です。弱は発生5Fで、1-7Fは空中判定の打撃・空弾属性に対して無敵です。ODは発生6Fで1-8Fが完全無敵です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:304",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:304",
+       "field": "note",
+       "value": "1-7F　空中判定の打撃・空弾属性に対して無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:307",
+       "field": "startup_frame",
+       "value": "6",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:307",
+       "field": "note",
+       "value": "1-8F　完全無敵",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "弱は飛び込みへの対空として発生が速い選択肢です。ガード時は-24なので、飛び込みを確認してから出す前提です。"
+    }
+   ]
+  },
+  {
+   "id": "range",
+   "title": "得意距離（中距離〜近距離）",
+   "items": [
+    {
+     "text": "立ち中K（スプルースベンド）は発生6F・ガード+1で、必殺技キャンセルができます。近〜中距離で触る主力技です。空振りすると硬直が2F増えます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:103",
+       "field": "startup_frame",
+       "value": "6",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:103",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:103",
+       "field": "cancel",
+       "value": "SPECIAL_MOVE",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:103",
+       "field": "note",
+       "value": "空振り時硬直2F増加",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "有利Fが残りキャンセルも効くため、近〜中距離で最初に当てたい技です。届かない距離で空振りするとリスクが増えます。"
+    },
+    {
+     "text": "立ち強K（ラウンドステップ）とラウンドアーチ（4+強K）は、発生後9-17Fの間、足元への攻撃に対して無敵です。ラウンドアーチは発生14F・ガード-3です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:105",
+       "field": "note",
+       "value": "9-17F 足元無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:201",
+       "field": "note",
+       "value": "9-17F 足元無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:201",
+       "field": "startup_frame",
+       "value": "14",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:201",
+       "field": "block_frame",
+       "value": "-3",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "足元無敵の技は、下段の置き技を潰す選択肢になります。"
+    }
+   ]
+  },
+  {
+   "id": "strong",
+   "title": "強みとその理由",
+   "items": [
+    {
+     "text": "近距離の刻みに使える弱攻撃がそろっています。しゃがみ弱Pは発生4F（ガード-1）、立ち弱P・立ち弱Kは発生5Fです。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:106",
+       "field": "startup_frame",
+       "value": "4",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:106",
+       "field": "block_frame",
+       "value": "-1",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:100",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:101",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "近距離の刻みが速く、近づいた後に主導権を取りやすい構成です。"
+    },
+    {
+     "text": "SA2 リヴァイブダンスは発生12Fで1-17Fが完全無敵です。動作中に下方向を入力し続けると性質が変わり、ダメージ1950・体力1600回復になります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:401",
+       "field": "startup_frame",
+       "value": "12",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:401",
+       "field": "note",
+       "value": "1-17F　完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:401",
+       "field": "note",
+       "value": "体力1600回復",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "SA2は無敵と回復で守りと立て直しに使えます。"
+    },
+    {
+     "text": "SA3 グラスランドソングは発生8Fで1-11Fが完全無敵です（ダメージ4000、体力25%以下のCAは4500）。SA1 ミーティアボレーは発生7Fで、1-23Fは空中判定の打撃・空弾属性に対して無敵です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:402",
+       "field": "startup_frame",
+       "value": "8",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:402",
+       "field": "damage",
+       "value": "4000",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:403",
+       "field": "damage",
+       "value": "4500",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:400",
+       "field": "startup_frame",
+       "value": "7",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:400",
+       "field": "note",
+       "value": "1-23F　空中判定の打撃・空弾属性に対して無敵",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "SA3は無敵が長めで高ダメージ、SA1は飛び道具と空中攻撃への対処を持ちます。"
+    }
+   ]
+  },
+  {
+   "id": "weak",
+   "title": "弱みと注意点",
+   "items": [
+    {
+     "text": "必殺技はガードされると不利が大きくなります。ライノホーンは全強度でガード-9、スクラッチホイールは弱-24・中-30・強-33・OD-46、スピンサイズは弱-12・中-14・強-10・OD-10です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:300",
+       "field": "block_frame",
+       "value": "-9",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:301",
+       "field": "block_frame",
+       "value": "-9",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:302",
+       "field": "block_frame",
+       "value": "-9",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:303",
+       "field": "block_frame",
+       "value": "-9",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:304",
+       "field": "block_frame",
+       "value": "-24",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:305",
+       "field": "block_frame",
+       "value": "-30",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:306",
+       "field": "block_frame",
+       "value": "-33",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:307",
+       "field": "block_frame",
+       "value": "-46",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:322",
+       "field": "block_frame",
+       "value": "-12",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:323",
+       "field": "block_frame",
+       "value": "-14",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:324",
+       "field": "block_frame",
+       "value": "-10",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:325",
+       "field": "block_frame",
+       "value": "-10",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ほぼすべての必殺技がガードされると不利なので、確認できないヒットで必殺技まで出し切るのは危険です。"
+    },
+    {
+     "text": "しゃがみ強K（ルートブレイク）は発生11F・ガード-12、スライディング（3+強K）はガード-10で、空振りやアーマーヒット時は硬直が4F増えます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:111",
+       "field": "startup_frame",
+       "value": "11",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:111",
+       "field": "block_frame",
+       "value": "-12",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:200",
+       "field": "block_frame",
+       "value": "-10",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:200",
+       "field": "note",
+       "value": "空振り/アーマーヒット時硬直4F増加",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "ガードされると不利が大きいため、距離を確認してから使います。"
+    },
+    {
+     "text": "立ち中Kは空振り硬直が2F増えるため、届かない距離では振りすぎないことが大切です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:103",
+       "field": "note",
+       "value": "空振り時硬直2F増加",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "主力技だからこそ、距離を見て使い、空振りを減らします。"
+    }
+   ]
+  },
+  {
+   "id": "offense",
+   "title": "攻め方",
+   "items": [
+    {
+     "text": "立ち中Kをガードさせるとガード+1で有利が残るので、ここを起点に弱攻撃・投げ・仕切り直しのどれを選ぶかを判断できます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:103",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "立ち中Kガード後に、弱攻撃・投げ・仕切り直しを選び分けられます。"
+    },
+    {
+     "text": "近距離の投げ（レッグスタック／レッグリフトスルー）は発生5Fです。パニッシュカウンター時はダメージ2040・SAゲージ4000増加・ハードノックダウンになります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:500",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:501",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:500",
+       "field": "note",
+       "value": "ダメージ2040",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:500",
+       "field": "note",
+       "value": "SAゲージ4000増加",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "投げは発生が速くダウンも取れるので、打撃を警戒する相手への択になります。"
+    },
+    {
+     "text": "ジャンプ弱P・ジャンプ中K・ソアーレイド（ジャンプ中に弱P→中K）はめくり性能があります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:112",
+       "field": "note",
+       "value": "めくり性能",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:115",
+       "field": "note",
+       "value": "めくり性能",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:212",
+       "field": "note",
+       "value": "めくり性能",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "めくり性能のある空中技は、地上の攻めに別の対応を強いる手段になります。"
+    }
+   ]
+  },
+  {
+   "id": "defense",
+   "title": "守り方",
+   "items": [
+    {
+     "text": "相手が飛んできたら、発生5Fの弱スクラッチホイールで対空できます。ただしガードされると-24と大きく不利なので、相手の飛び込みを確認してから出します。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:304",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:304",
+       "field": "block_frame",
+       "value": "-24",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "飛び込みには弱スクラッチで対空します。"
+    },
+    {
+     "text": "ドライブリバーサル（ボアチャージ）は、ガード中などから発生20F・起き上がり時は発生18Fで、それぞれ完全無敵（1-22F／1-20F）があります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:603",
+       "field": "startup_frame",
+       "value": "20",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:603",
+       "field": "note",
+       "value": "1-22F 完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:604",
+       "field": "startup_frame",
+       "value": "18",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:604",
+       "field": "note",
+       "value": "1-20F 完全無敵",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "切り返しにはドライブリバーサルやSAを使えますが、読まれると反撃を受けるため回数を絞ります。"
+    }
+   ]
+  },
+  {
+   "id": "gauge",
+   "title": "ゲージ管理",
+   "items": [
+    {
+     "text": "OD版は専用の効果があります。ODリンクシングは8-26Fの飛び道具無敵、ODスクラッチホイールは1-8Fの完全無敵、ODライノホーンは発生11Fです。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:311",
+       "field": "note",
+       "value": "8-26F　飛び道具無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:307",
+       "field": "note",
+       "value": "1-8F　完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:303",
+       "field": "startup_frame",
+       "value": "11",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ドライブゲージは、切り返し（ODスクラッチ）と距離を詰める動き（ODリンクシング）に優先して使えます。"
+    },
+    {
+     "text": "SAは用途で使い分けます。SA2は無敵と回復、SA3／CAは高いダメージ、SA1は発生の速さが特徴です（上の数値を参照）。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "elena:web:401",
+       "field": "note",
+       "value": "体力1600回復",
+       "mode": "includes"
+      },
+      {
+       "key": "elena:web:402",
+       "field": "damage",
+       "value": "4000",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:400",
+       "field": "startup_frame",
+       "value": "7",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "SAゲージはSA2を立て直し、SA3／CAを勝負どころのダメージに使い分けます。"
+    }
+   ]
+  },
+  {
+   "id": "win",
+   "title": "どう勝つか",
+   "items": [
+    {
+     "text": "中距離で立ち中Kなどを置いて触り、確認できたヒットからコンボにつなぎます。必殺技まで決め打ちすると反撃を受けやすいので、ガード時の不利が大きい技（ライノホーン-9、スクラッチホイール-24以下）は、ヒットを確認してから出します。",
+     "basis": "existing-copy+official-frame",
+     "facts": [
+      {
+       "key": "elena:web:300",
+       "field": "block_frame",
+       "value": "-9",
+       "mode": "eq"
+      },
+      {
+       "key": "elena:web:304",
+       "field": "block_frame",
+       "value": "-24",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "中距離で立ち中Kなどを置いて触り、確認したヒットからコンボへつなぎます。ガード不利の大きい技はヒット確認後に使い、距離を詰める必要があればリンクシングを使います。"
+    }
+   ]
+  }
+ ],
+ "firstSteps": [
+  "しゃがみ弱P→弱 スピンサイズの基本ルートを固める（既存）",
+  "立ち中P・中Pから中 ライノホーンにつなぐルートを練習する（既存）",
+  "遠くで牽制が当たった時は必殺技まで出し切らず、つながる距離かを確認する（既存）",
+  "立ち中K（発生6F・ガード+1）を、届く距離だけで振る練習をする（空振り硬直+2F）",
+  "飛んでくる相手に弱スクラッチホイール（発生5F・1-7F対空無敵）を出し、ガードされた時（-24）の位置を確認する",
+  "リンクシングから6K／6中K／6強K／6Pの派生が出せるフレームを、弱・中・強で見比べる"
+ ],
+ "levels": {
+  "beginner": "立ち中Kと弱攻撃で触る距離を覚え、必殺技は当たった時だけ出す。対空は弱スクラッチホイール。",
+  "intermediate": "リンクシングの派生（6K／6中K／6強K／6P）を状況で使い分け、強化版がガード+1／+3になる場面を探す。",
+  "advanced": "スピンサイズやムーングライド後の派生、OD版の無敵と飛び道具無敵の使い所、SA2の回復と無敵を試合の流れに組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+ },
+ "mapToExisting": {
+  "how": "overview[0]",
+  "strong": "strong[0..2]",
+  "weak": "weak[0..2]",
+  "firstSteps": "firstSteps"
+ },
+ "unverified": [
+  "対応Patch番号（フレーム表は2026-10-23取得）",
+  "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認のため記載していない）",
+  "リンクシング各派生の打撃属性（上段・中段・下段）は取得データに無く記載していない",
+  "「強い・弱い」の評価語は出典が無いため使っていない"
+ ]
+}

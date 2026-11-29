@@ -1,0 +1,579 @@
+{
+  "slug": "chun-li",
+  "name": "春麗",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/chun-li/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "速い通常技と、行雲流水（構え）からの派生、4溜め6+P・2溜め8+K・22+Kなど溜め・コマンドの異なる必殺技を使い分けて戦うキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [],
+          "analysis": "通常技の多くが行雲流水でキャンセルでき、近距離から中距離まで切れ目なく攻めを続けられます。溜めが必要な技があるため、立ち回りの中で溜めを作ることも考えます。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "行雲流水（214+P同時押し）は構えに移る技で、立ち強P・立ち強K・しゃがみ強P・しゃがみ強K・3+強P・6+強Kなど、多くの通常技からヒット・ガード時にキャンセルできます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:210",
+              "field": "command",
+              "value": "214",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:104",
+              "field": "note",
+              "value": "行雲流水でキャンセル可能",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:105",
+              "field": "note",
+              "value": "行雲流水でキャンセル可能",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:211",
+              "field": "block_frame",
+              "value": "※-4",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:213",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "通常技をガードされても構えに移れるため、攻めの切り替えに使えます。構え中の派生は、弱P（G-4）や強P（G+1）などで有利不利が変わります。"
+        },
+        {
+          "text": "4溜め6+P（飛び道具）は弱G-7・中G-7・強G-6で、OD版はG0です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:300",
+              "field": "block_frame",
+              "value": "-7",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:301",
+              "field": "block_frame",
+              "value": "-7",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:302",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:303",
+              "field": "block_frame",
+              "value": "0",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:300",
+              "field": "command",
+              "value": "4溜め6",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "距離を取る飛び道具で、OD版はガード後の不利がなくなります。溜めが必要なため、立ち回りで後ろに入力を続ける時間が必要です。"
+        },
+        {
+          "text": "百裂脚（236+K）は弱で発生5F・ガード-8です。ODの最終段のみSA2/SA3/CAでキャンセルできます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:304",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:304",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:307",
+              "field": "note",
+              "value": "5段目のみSA2/SA3/CAでキャン",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "発生が速い連続攻撃で、近距離での割り込みや確認からの反撃に使えます。"
+        },
+        {
+          "text": "天昇脚（22+K）は弱で発生5F、1～10Fが空中判定の打撃・空弾属性に無敵の対空技です。OD版は発生6Fで1～7Fが完全無敵です。ガードされると弱-37・中-41・強-57・OD-40です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:321",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:321",
+              "field": "note",
+              "value": "1～10F　空中判定の打撃・空弾属性に",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:324",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:324",
+              "field": "note",
+              "value": "1～7F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:321",
+              "field": "block_frame",
+              "value": "-37",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:322",
+              "field": "block_frame",
+              "value": "-41",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:323",
+              "field": "block_frame",
+              "value": "-57",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:324",
+              "field": "block_frame",
+              "value": "-40",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "対空と切り返しの手段です。外すと非常に大きな反撃を受けるため、確認してから出します。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（近〜中距離）",
+      "items": [
+        {
+          "text": "立ち中Pは発生5F・ガード+1、後ろ中P・前中Pは発生7F・ガード-3で、必殺技キャンセルができます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:102",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:102",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:102",
+              "field": "cancel",
+              "value": "SPECIAL_MOVE",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:200",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:200",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "立ち中Pはガードさせて有利が残るため、近距離の起点になります。"
+        },
+        {
+          "text": "立ち強Kは発生14F・ガード0、3+強Kは発生37F・ガード+3でめくり性能があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:105",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:105",
+              "field": "block_frame",
+              "value": "0",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:205",
+              "field": "startup_frame",
+              "value": "37",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:205",
+              "field": "block_frame",
+              "value": "3",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:205",
+              "field": "note",
+              "value": "めくり性能",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "立ち強Kはガードされても不利がなく、行雲流水へのキャンセルにも使えます。3+強Kは発生が遅いため、読みで使います。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みとその理由",
+      "items": [
+        {
+          "text": "立ち弱P・しゃがみ弱P・しゃがみ弱Kは発生4F、立ち弱Kは発生5Fです。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:100",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:106",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:107",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:101",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "近距離で先に手を出せ、暴れや割り込みに使えます。"
+        },
+        {
+          "text": "SA3は発生8Fで1～9Fが完全無敵、ダメージ4000です（体力25%以下のCAは4500）。SA2は発生11Fで1～12Fが完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:403",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:403",
+              "field": "note",
+              "value": "1-9F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:403",
+              "field": "damage",
+              "value": "4000",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:404",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:402",
+              "field": "startup_frame",
+              "value": "11",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:402",
+              "field": "note",
+              "value": "1-12F　完全無",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:403",
+              "field": "block_frame",
+              "value": "-24",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "SA3は切り返しや大ダメージを狙う場面で使えます。ただしガード時は-24と不利なので、確認してから使います。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "弱みと注意点",
+      "items": [
+        {
+          "text": "しゃがみ強Kは発生9F・ガード-9、しゃがみ中Kは発生7F・ガード-6、立ち強Pは発生13F・ガード-3です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:111",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:111",
+              "field": "block_frame",
+              "value": "-9",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:109",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:109",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:104",
+              "field": "startup_frame",
+              "value": "13",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:104",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード不利が大きい技があるため、見られている距離では使い方を選びます。"
+        },
+        {
+          "text": "2溜め8+Kは-17〜-18、22+Kは-37以下で、ガードされると大きな反撃を受けます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:313",
+              "field": "block_frame",
+              "value": "-18",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:314",
+              "field": "block_frame",
+              "value": "-17",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:315",
+              "field": "block_frame",
+              "value": "-18",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:321",
+              "field": "block_frame",
+              "value": "-37",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "必殺技をガードされると反撃を受けやすいので、ヒットを確認してから出す前提です。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め方",
+      "items": [
+        {
+          "text": "立ち中P（G+1）、3+強K（G+3）、行雲流水からの強P（G+1）など、ガード後に有利が残る技を起点に攻めを続けます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:102",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:205",
+              "field": "block_frame",
+              "value": "3",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:213",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "通常技を行雲流水にキャンセルして、近距離の択を作れます。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り方",
+      "items": [
+        {
+          "text": "対空には弱22+K（発生5F）を使います。ドライブリバーサルはガード中から発生20F・起き上がり時は発生18Fで、完全無敵（1-22F／1-20F）があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:321",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:603",
+              "field": "note",
+              "value": "1-22F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "主な切り返しの手段は22+K、ドライブリバーサル、SAです。使う前にゲージ残量を確認します。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ管理",
+      "items": [
+        {
+          "text": "OD22+Kは発生6Fで1～7F完全無敵、OD4溜め6+PはガードG0、OD百裂脚はガード-3です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "chun-li:web:324",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:324",
+              "field": "note",
+              "value": "1～7F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "chun-li:web:303",
+              "field": "block_frame",
+              "value": "0",
+              "mode": "eq"
+            },
+            {
+              "key": "chun-li:web:307",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ドライブゲージはOD22+Kでの切り返しや、OD飛び道具の使用に配分します。SAゲージはSA3を勝負どころに、SA2を切り返しに使い分けます。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "どう勝つか",
+      "items": [
+        {
+          "text": "近距離で立ち中Pなどをガードさせて有利を作り、行雲流水への派生で択をかけて攻めを続けます。ガード不利の大きい技はヒット確認後に使います。",
+          "basis": "existing-copy",
+          "facts": [],
+          "analysis": "通常技の連携と構えの切り替えで、同じ攻めを繰り返さないことが勝ち筋です。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "立ち中P（発生5F・ガード+1）をガードさせた後の行動を決める",
+    "立ち強P・立ち強Kから行雲流水へのキャンセルを練習する",
+    "行雲流水中の弱P（G-4）と強P（G+1）の違いを確認する",
+    "弱22+K（発生5F・1～10F対空無敵）で対空する練習をする",
+    "4溜め6+Pを撃つための後ろ入力（溜め）を、立ち回りの中で作る練習をする",
+    "ガード不利の大きい技（22+強K：-57）を出す場面を限定する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃と立ち中Pで触り、必殺技は当たった時だけ出す。対空は弱22+K。",
+    "intermediate": "行雲流水の派生を使い分け、4溜め6+Pで距離を管理する。",
+    "advanced": "OD技とSAを含めたゲージ管理と、行雲流水の各派生の使い分けを試合の流れに組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "行雲流水各派生の実戦的な優劣",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

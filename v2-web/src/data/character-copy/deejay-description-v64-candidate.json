@@ -1,0 +1,638 @@
+{
+  "slug": "deejay",
+  "name": "ディージェイ",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/deejay/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "4溜め6+Pのエアスラッシャー、2溜め8+Kのジャックナイフマキシマム、236+Kのソバットなど、溜め技とコマンド技を使い分けて近距離まで攻める、スピード重視のキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "deejay:web:301",
+              "field": "command",
+              "value": "4溜め6",
+              "mode": "includes"
+            },
+            {
+              "key": "deejay:web:306",
+              "field": "command",
+              "value": "2溜め8",
+              "mode": "includes"
+            },
+            {
+              "key": "deejay:web:310",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "速い通常技と通常技の連係で近距離を攻め、溜め技で距離と対空を管理します。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "2溜め8+Kのジャックナイフマキシマムは中が発生6F・ガード-32、強が発生5F・ガード-44、OD版が発生6F・ガード-55・1-11F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:306",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:306",
+              "field": "block_frame",
+              "value": "-32",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:307",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:307",
+              "field": "block_frame",
+              "value": "-44",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:308",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:308",
+              "field": "block_frame",
+              "value": "-55",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:308",
+              "field": "note",
+              "value": "1-11F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "対空や切り返しに使える技ですが、ガードされると大きな不利があります。"
+        },
+        {
+          "text": "4溜め6+Pのエアスラッシャーは中が発生17F・ガード-5、強が発生17F・ガード-3で、OD版はガード+2〜+9です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:301",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:301",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:302",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:302",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:303",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:304",
+              "field": "block_frame",
+              "value": "9",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "飛び道具として相手の動きを止める技で、OD版はガード後も有利です。"
+        },
+        {
+          "text": "ジョスクール（214+K）は専用技へ派生でき、LKはガード-3、MKはガード+1で、MKは12-26F投げに対して無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:317",
+              "field": "note",
+              "value": "13-24F 専用技へ派生可",
+              "mode": "includes"
+            },
+            {
+              "key": "deejay:web:319",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:321",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:321",
+              "field": "note",
+              "value": "12-26F　投げに対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "派生技が多い構えで、技ごとに有利不利が異なります。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（近距離）",
+      "items": [
+        {
+          "text": "立ち弱P・しゃがみ弱Pは発生4F・5Fで、連打キャンセルに対応しています。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:100",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:100",
+              "field": "note",
+              "value": "連打キャンセル対応",
+              "mode": "includes"
+            },
+            {
+              "key": "deejay:web:106",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:106",
+              "field": "note",
+              "value": "連打キャンセル対応",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "速い弱攻撃で近距離の暴れや割り込みに使えます。"
+        },
+        {
+          "text": "立ち中Pは発生7F・ガード+2、立ち中Kは発生9F・ガード-1、しゃがみ中Pは発生6F・ガード-1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:102",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:102",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:103",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:103",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:108",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:108",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "立ち中Pはガードされても有利が残るため、近距離の起点になります。"
+        },
+        {
+          "text": "前中Kは発生19F・ガード+1で、空中ヒット時に床バウンドします。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:201",
+              "field": "startup_frame",
+              "value": "19",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:201",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:201",
+              "field": "note",
+              "value": "空中ヒット時床バウンド",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ガードされても有利が取れる前進用の技です。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "通常技の連係（MP>MP>HP、MP>HP>HKなど）が用意されています。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:208",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:209",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:206",
+              "field": "block_frame",
+              "value": "-11",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:207",
+              "field": "block_frame",
+              "value": "-13",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ボタンを順に押す連係で攻めを続けられます。ガード後の不利は段ごとに変わるため注意します。"
+        },
+        {
+          "text": "しゃがみ強Pは発生8F・ガード-2、しゃがみ弱Kは発生5F・ガード-2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:110",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:110",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:107",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:107",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "発生が速く、ガード後の不利が小さい技が揃っています。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "ジャックナイフマキシマムはガードされると中G-32・強G-44・OD G-55です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:306",
+              "field": "block_frame",
+              "value": "-32",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:307",
+              "field": "block_frame",
+              "value": "-44",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:308",
+              "field": "block_frame",
+              "value": "-55",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "出す場面を絞らないと、ガードされた時に大きな反撃を受けます。"
+        },
+        {
+          "text": "マシンガンアッパー（214+P）の技はガード-19で、強版の発生は28Fです。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:313",
+              "field": "block_frame",
+              "value": "-19",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:315",
+              "field": "startup_frame",
+              "value": "28",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:315",
+              "field": "block_frame",
+              "value": "-19",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "初段をガードされると大きな不利になります。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "ソバット（236+K）は中が発生12F・ガード-6、強が発生15F・ガード-10で、OD版は発生17F・ガード-2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:310",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:310",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:311",
+              "field": "startup_frame",
+              "value": "15",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:311",
+              "field": "block_frame",
+              "value": "-10",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:312",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:312",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "近づくための必殺技で、ボタンごとにガード後の状況が異なります。"
+        },
+        {
+          "text": "マラカスビートはエアスラッシャー中にキャンセルで出せます（中23F・強35-36F・OD31F）。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:301",
+              "field": "note",
+              "value": "23F マラカスビートでキャンセル可",
+              "mode": "includes"
+            },
+            {
+              "key": "deejay:web:302",
+              "field": "note",
+              "value": "35-36F マラカスビートでキャンセル可",
+              "mode": "includes"
+            },
+            {
+              "key": "deejay:web:303",
+              "field": "note",
+              "value": "31F マラカスビートでキャンセル可",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "エアスラッシャーから攻めを続けるための派生です。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "deejay:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        },
+        {
+          "text": "OD ジャックナイフマキシマムは1-11F完全無敵があります。SA2は発生12Fで1-16F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:308",
+              "field": "note",
+              "value": "1-11F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "deejay:web:401",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:401",
+              "field": "note",
+              "value": "1-16F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "切り返しとして使えますが、ガードされた時の不利に注意します。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生7F・ガード-12・ダメージ2000、SA2は発生12F・ガード-29で、初段ヒット後に最大7段まで派生します。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "deejay:web:400",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:400",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:400",
+              "field": "damage",
+              "value": "2000",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:401",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:401",
+              "field": "block_frame",
+              "value": "-29",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:407",
+              "field": "damage",
+              "value": "1400",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "SA2は多段の連続技で、最終段のダメージは1400です。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "速い弱攻撃と中攻撃で近距離に入り、溜め技で距離と対空を管理しながら、通常技の連係とジョスクールで攻めを続けます。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "deejay:web:100",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "deejay:web:102",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "溜めとフェイントの順番が単調にならないようにすることが大切です。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "立ち弱P→しゃがみ弱Pの連打キャンセルを練習する",
+    "立ち中P（発生7F・ガード+2）をガードさせた後の行動を決める",
+    "エアスラッシャー（4溜め6+P）を撃つための後ろ溜めを作る練習をする",
+    "飛び込みをジャックナイフマキシマムで落とす対空練習をする（ガード時G-32以下）",
+    "ソバット（236+K）の弱・中・強のガード後の違いを確認する",
+    "ジョスクールの派生（LK・MK・HK）を使い分ける練習をする"
+  ],
+  "levels": {
+    "beginner": "弱攻撃と立ち中Pで近づき、ジャックナイフマキシマムで対空する。",
+    "intermediate": "エアスラッシャーとマラカスビート、ジョスクールを使い分ける。",
+    "advanced": "OD技とSAを含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "SA3・CAの詳細（今回の事実根拠に含めていない）",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ],
+  "productSlug": "dee-jay"
+}

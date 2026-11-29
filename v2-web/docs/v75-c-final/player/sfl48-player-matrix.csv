@@ -1,0 +1,49 @@
+slug_in_supplement,displayName,devId,prodId,devStatus,prodStatus(d/p),sflTeam,devResults,class,approval
+ryukichi,りゅうきち,b3f67376-cb75-4b44-8b2d-ef50058a1b98,7847d0ac-4911-4062-9a1e-0b140de1aaef,draft,d,KADOKAWA FAV gaming,1,basic-profile-first candidate,PENDING
+sako,sako,082e5e11-4622-4df7-9123-969e2812584a,082e5e11-4622-4df7-9123-969e2812584a,draft,p,KADOKAWA FAV gaming,0,already public (prod),PENDING
+fujimura,藤村,7a90ef97-9573-40e9-b2ad-10dbfcfc62af,c39fec4d-0a0f-44e4-84df-32dd02d27df2,draft,d,KADOKAWA FAV gaming,1,basic-profile-first candidate,PENDING
+moke,もけ,383d3822-4380-4a7e-abb0-dd2e1107e970,4567da1f-313c-4e33-9188-f0b6b40bd5ef,draft,d,KADOKAWA FAV gaming,1,basic-profile-first candidate,PENDING
+dogura,どぐら,0a8aacc8-3feb-42c4-88e5-3dd5d3a9efe6,0a8aacc8-3feb-42c4-88e5-3dd5d3a9efe6,draft,p,Crazy Raccoon,1,already public (prod),PENDING
+bonchan,ボンちゃん,78d2c3bf-8074-4098-b152-607229b7aaac,062106c7-faba-4351-864c-6d4247104d3c,draft,d,Crazy Raccoon,0,basic-profile-first candidate,PENDING
+kazunoko,かずのこ,b8123b68-73ab-47cd-8e96-66a19b742430,724e15ca-09ca-4fe3-a88f-295ab096ee6e,draft,d,Crazy Raccoon,0,basic-profile-first candidate,PENDING
+shuto,Shuto,264c841d-6962-449c-9c50-cacf88f91cc0,264c841d-6962-449c-9c50-cacf88f91cc0,draft,p,Crazy Raccoon,2,already public (prod),PENDING
+cosa,cosa,8ee95472-918e-4e26-973f-229d013428bc,ae813bdf-3bef-40b4-80b2-0c7c83476a40,draft,d,Saishunkan Sol 熊本,0,basic-profile-first candidate,PENDING
+machabo,まちゃぼー,a7c857d1-688b-420d-bfa2-5182d3b7d007,c3669ee5-c426-426e-b7b4-fa59b36fa6ca,draft,d,Saishunkan Sol 熊本,0,basic-profile-first candidate,PENDING
+kobayan,こばやん,1417f9b3-60a4-4837-919f-d0f9fc2e5415,1417f9b3-60a4-4837-919f-d0f9fc2e5415,draft,d,Saishunkan Sol 熊本,1,basic-profile-first candidate,PENDING
+kincho-terry,きんちょ,9f875c6c-f62a-40fb-a377-704c96bf4e0c,9f875c6c-f62a-40fb-a377-704c96bf4e0c,draft,d,Saishunkan Sol 熊本,0,basic-profile-first candidate,PENDING
+momochi,ももち,4398b674-1d5d-4725-a322-ecf5a61fef29,4398b674-1d5d-4725-a322-ecf5a61fef29,draft,d,ZETA DIVISION Geekly,1,basic-profile-first candidate,PENDING
+higuchi,ひぐち,670431a1-addb-4c8e-9828-a45652ff976b,670431a1-addb-4c8e-9828-a45652ff976b,draft,p,ZETA DIVISION Geekly,1,already public (prod),PENDING
+yamaguchi,ヤマグチ,f7a3ae8e-8692-467b-9ca3-8d31597774d3,f7a3ae8e-8692-467b-9ca3-8d31597774d3,draft,p,ZETA DIVISION Geekly,2,already public (prod),PENDING
+menard,MenaRD,b2aa9518-06eb-45d1-bf37-e39147173072,b2aa9518-06eb-45d1-bf37-e39147173072,draft,d,ZETA DIVISION Geekly（所属組織はWeibo Gaming。SFLはZETA DIVISIONへレンタル）,5,basic-profile-first candidate,PENDING
+acqua,ACQUA,0f15ca45-13d9-48c4-aec1-48f53b9ebec0,7e097cfa-f78d-4f34-8ec4-3b824fbe629b,draft,d,広島 TEAM iXA,0,basic-profile-first candidate,PENDING
+hibiki,ひびき,013ddba8-c557-4162-8f9f-636ae67568ff,013ddba8-c557-4162-8f9f-636ae67568ff,draft,d,広島 TEAM iXA,1,basic-profile-first candidate,PENDING
+akira-cammy,あきら,dca58064-9f76-4fee-982d-f624698db658,dca58064-9f76-4fee-982d-f624698db658,draft,d,広島 TEAM iXA,0,basic-profile-first candidate,PENDING
+takepi,takepi,e6d36527-9b82-4b4d-b4c3-9b3a1a602c4d,e6d36527-9b82-4b4d-b4c3-9b3a1a602c4d,draft,p,広島 TEAM iXA,1,already public (prod),PENDING
+yanai,ヤナイ,7764028a-a2a1-4521-9d71-f767cb23522d,550ff109-ebb9-49ca-9075-beda80781a2b,draft,d,FUKUSHIMA IBUSHIGIN,0,basic-profile-first candidate,PENDING
+johnny,ジョニィ,53b40fa8-2fe7-4f68-8e81-6f60c61850f4,4cbf8a8c-b4d8-47f0-9d24-dae5fc75e98f,draft,d,FUKUSHIMA IBUSHIGIN,0,basic-profile-first candidate,PENDING
+torimeshi,鶏めし,b8639b00-f40b-4273-afea-7a6afe797cc3,b8639b00-f40b-4273-afea-7a6afe797cc3,draft,d,FUKUSHIMA IBUSHIGIN,0,basic-profile-first candidate,PENDING
+2bassa,2BASSA,0b1001f0-8f5b-413c-b466-455273239867,0b1001f0-8f5b-413c-b466-455273239867,draft,d,FUKUSHIMA IBUSHIGIN,0,basic-profile-first candidate,PENDING
+tokido,ときど,24f7c815-946f-49f0-aede-7b8f42fdfebb,24f7c815-946f-49f0-aede-7b8f42fdfebb,published,p,VARREL,3,already public (prod),PENDING
+mago,マゴ,ae0979da-221d-4103-a359-ab77e07e425c,acecad48-2087-4384-94c0-0797a679edf9,draft,d,VARREL,0,basic-profile-first candidate,PENDING
+mizuha,水派,e55d5abe-c01b-4f34-b4a6-6a68875b10f9,543994bb-8c4f-48df-9000-876ba1ede2dc,draft,d,VARREL,0,basic-profile-first candidate,PENDING
+wabiichi,わびいち,b873fd7a-8989-4012-af27-5048b973f880,538bb704-b076-4325-a81c-27a8f5d7ca21,draft,d,VARREL,0,basic-profile-first candidate,PENDING
+gachikun,ガチくん,747b1ec4-1a50-4248-ab49-961ed880e003,747b1ec4-1a50-4248-ab49-961ed880e003,draft,d,Good 8 Squad,1,basic-profile-first candidate,PENDING
+kawano,カワノ,cba12da5-5ffe-41c6-8b06-d159f7366c64,cba12da5-5ffe-41c6-8b06-d159f7366c64,draft,d,Good 8 Squad,1,basic-profile-first candidate,PENDING
+pugera,ぷげら,aad1fb9f-1890-4822-8959-32937215f949,14f7601e-ca6c-4f33-9c2f-1f1b4271eb44,draft,d,Good 8 Squad,0,basic-profile-first candidate,PENDING
+sahara-ed,さはら,98d27414-aaae-4367-95a6-54bb1897d0cb,98d27414-aaae-4367-95a6-54bb1897d0cb,draft,d,Good 8 Squad,0,basic-profile-first candidate,PENDING
+itabashi-zangief,板橋ザンギエフ,942d66dd-0840-433d-be18-81f867799116,942d66dd-0840-433d-be18-81f867799116,draft,d,DetonatioN FocusMe,0,basic-profile-first candidate,PENDING
+keib,KEI.B,8b2973ca-8f44-405e-b283-f18ebe8eb2af,59e8dc48-ce3b-4bb2-8ef3-b685988f3d34,draft,d,DetonatioN FocusMe,0,basic-profile-first candidate,PENDING
+nauman,ナウマン,50e69eec-324e-4a14-ab05-d4a17153d499,f53b36e7-978f-4920-b157-6124fc91b44a,draft,d,DetonatioN FocusMe,0,basic-profile-first candidate,PENDING
+john-takeuchi,竹内ジョン,4a081ccd-1f5a-4293-aead-31deb9fadd22,4a081ccd-1f5a-4293-aead-31deb9fadd22,draft,p,DetonatioN FocusMe,0,already public (prod),PENDING
+seiya,Seiya,a9168dfc-4134-46fc-b133-5ba6c8c229c8,7469e615-8c28-40f6-929f-3b01aec9d3f4,draft,d,名古屋NTPOJA,0,basic-profile-first candidate,PENDING
+raoyamu,らおやむ,35f872d6-5217-4ac5-8f5f-6cacfbd08671,4980df9e-9c1c-440a-bead-f1a6bd55250e,draft,d,名古屋NTPOJA,0,basic-profile-first candidate,PENDING
+otani,大谷,94514ef4-6035-4d16-8b7d-5b0b0e800efa,215f7aa3-8a4a-402c-be2a-49eac857b6b8,draft,d,名古屋NTPOJA,0,basic-profile-first candidate,PENDING
+mocchi,もっちー,d04a2537-3071-4ee5-944b-6241d8422b8a,ab837dad-605a-41a2-9d5c-2fe4d6fe22d8,draft,d,名古屋NTPOJA,0,basic-profile-first candidate,PENDING
+daigo,ウメハラ,beb71f4d-8a13-4a75-8a76-d4b3dd869e87,877b2d79-a55a-4514-ae0e-4356d6d109a3,draft,d,REJECT,0,basic-profile-first candidate,PENDING
+fuudo,ふ～ど,6c068ce4-7bb9-4c2e-ad2c-37159e9f7623,6c068ce4-7bb9-4c2e-ad2c-37159e9f7623,draft,d,REJECT,2,basic-profile-first candidate,PENDING
+yas,YAS,42057adf-9dc1-422d-b991-867f140009f3,8ab50c59-0968-4e27-a3ff-80319ec83cf0,draft,d,REJECT,0,basic-profile-first candidate,PENDING
+hinao,ひなお,84c0c16a-4ccc-4928-b284-2e6e22143adc,84c0c16a-4ccc-4928-b284-2e6e22143adc,draft,p,REJECT,1,already public (prod),PENDING
+takagi,高木,b179dd80-e897-40a9-855f-5af4f3ac97ee,106e21de-1383-4dcb-ab09-4d0d7dc2c4ed,draft,d,RIDDLE ORDER,0,basic-profile-first candidate,PENDING
+adelie,あでりい,ebbdd60b-d733-486f-b6e2-e61d35f19f17,50ff5be0-2e00-46f8-b9b2-2dbba268f7e6,draft,d,RIDDLE ORDER,0,basic-profile-first candidate,PENDING
+jr,Jr.,fe1a20d8-4341-408b-b02a-1308c1cafe6f,fe1a20d8-4341-408b-b02a-1308c1cafe6f,draft,d,RIDDLE ORDER,0,basic-profile-first candidate,PENDING
+hikaru-aki,ひかる,002a208f-3804-4a01-908a-72d713390998,002a208f-3804-4a01-908a-72d713390998,draft,d,RIDDLE ORDER,0,basic-profile-first candidate,PENDING

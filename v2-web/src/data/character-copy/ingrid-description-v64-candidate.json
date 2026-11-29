@@ -1,0 +1,680 @@
+{
+  "slug": "ingrid",
+  "name": "イングリッド",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/ingrid/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "サンシンボルのストックを溜め、ストックの数で性能が変わる必殺技（214+P）などで火力を伸ばすキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "ingrid:web:308",
+              "field": "command",
+              "value": "サンシンボルストック1つ",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:309",
+              "field": "command",
+              "value": "サンシンボルストック2つ以上",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:307",
+              "field": "command",
+              "value": "サンシンボルストック無し",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:300",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "236+P・236+Kの技で地上の動きを支え、ストックを持っている時にコンボと攻めの選択肢が増えます。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "214+Pの技は、サンシンボルのストックが無い時はガード-4、1つの時はガード+4・ダメージ1100、2つ以上の時はガード+5・ダメージ1350になります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:307",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:308",
+              "field": "block_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:308",
+              "field": "damage",
+              "value": "1100",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:309",
+              "field": "block_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:309",
+              "field": "damage",
+              "value": "1350",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ストックの数が増えると、ガード後の有利とダメージが大きくなります。"
+        },
+        {
+          "text": "OD版（214+LPMPHP）は、ストック無しでガード+4、1つでガード+5、2つ以上でガード+9・ダメージ1800です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:310",
+              "field": "block_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:311",
+              "field": "block_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:312",
+              "field": "block_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:312",
+              "field": "damage",
+              "value": "1800",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:312",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ストックが2つ以上あると、OD版の有利が大きくなります。"
+        },
+        {
+          "text": "サンヴェール（5252+K）の技は、6-20F飛び道具・打撃当身があり、OD版（LKMKHK）は1-20F飛び道具・打撃・投げ当身があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:324",
+              "field": "note",
+              "value": "6-20F　飛び道具/打撃当身",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:325",
+              "field": "note",
+              "value": "1-20F　飛び道具/打撃/投げ当身",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:325",
+              "field": "startup_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:324",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "相手の攻撃を受け止めて派生する技です。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（近距離〜中距離）",
+      "items": [
+        {
+          "text": "立ち弱P・しゃがみ弱Pは発生4F、立ち弱Kは発生5Fで、ガードはそれぞれ-1・-1・-3です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:100",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:100",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:106",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:106",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:101",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:101",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:100",
+              "field": "note",
+              "value": "連打キャンセル対応",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "弱Pは連打キャンセルに対応しています。"
+        },
+        {
+          "text": "立ち中Pは発生6F・ガード0、立ち中Kは発生8F・ガード-3、しゃがみ中Pは発生7F・ガード-1です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:102",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:102",
+              "field": "block_frame",
+              "value": "0",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:103",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:103",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:108",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:108",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後の不利が小さい技です。"
+        },
+        {
+          "text": "立ち強Pは発生12F・ガード-5で、パニッシュカウンター時+23Fです。立ち強Kは発生9F・ガード-2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:104",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:104",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:105",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:105",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:104",
+              "field": "note",
+              "value": "パニッシュカウンター時+23F",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "立ち強Kは発生が速く、牽制に使えます。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "236+LKの技は発生8Fで、1-14F空中判定の打撃・空弾属性に対して無敵、8-10F投げに対して無敵があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:320",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:320",
+              "field": "block_frame",
+              "value": "-24",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:320",
+              "field": "note",
+              "value": "1-14F　空中判定の打撃・空弾属性に対して無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:320",
+              "field": "note",
+              "value": "8-10F　投げに対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "対空や切り返しに使えますが、ガードされるとG-24です。"
+        },
+        {
+          "text": "2+LKMKHKの技（発生43F）と6+LKMKHKの技（発生36F）は、13-27F完全無敵があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:327",
+              "field": "startup_frame",
+              "value": "43",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:327",
+              "field": "note",
+              "value": "13-27F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:328",
+              "field": "startup_frame",
+              "value": "36",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:328",
+              "field": "note",
+              "value": "13-27F　完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "完全無敵のある動きで、読みの要る技です。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "SA1は発生11F・1-15F打撃・投げに対して無敵ですが、ガード-99と非常に大きな不利があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:400",
+              "field": "startup_frame",
+              "value": "11",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:400",
+              "field": "block_frame",
+              "value": "-99",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:400",
+              "field": "note",
+              "value": "1-15F　打撃・投げに対して無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:400",
+              "field": "damage",
+              "value": "1900",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされると大きな反撃を受けるため、使う場面を選びます。"
+        },
+        {
+          "text": "しゃがみ強Kはガード-12、サンライズ（236+K）の技はガード-23〜-25です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:111",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:321",
+              "field": "block_frame",
+              "value": "-23",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:322",
+              "field": "block_frame",
+              "value": "-25",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後の不利が大きい技があります。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "サンシュート（236+P）の技は弱・中が発生17F・ガード-6、強が発生15F・ガード-5で、ホールドすると性能が変わります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:300",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:300",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:301",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:301",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:302",
+              "field": "startup_frame",
+              "value": "15",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:302",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:300",
+              "field": "note",
+              "value": "17F以上ホールドすると性能変化",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ボタンをホールドして使い分けます。"
+        },
+        {
+          "text": "前中Pは発生21F・ガード-3、前強Pは発生17F・ガード-4です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:200",
+              "field": "startup_frame",
+              "value": "21",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:200",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:201",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:201",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "リーチのある牽制です。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        },
+        {
+          "text": "4+LKMKHKの技は13-26F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:326",
+              "field": "command",
+              "value": "4",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:326",
+              "field": "note",
+              "value": "13-26F　完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "完全無敵のある行動です。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA2は強度ごとに発生が異なり（弱103F・中68F・強98F）、ダメージは1600・2400・3400です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:403",
+              "field": "note",
+              "value": "弱：103F",
+              "mode": "includes"
+            },
+            {
+              "key": "ingrid:web:403",
+              "field": "damage",
+              "value": "1600",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:404",
+              "field": "damage",
+              "value": "2400",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:405",
+              "field": "damage",
+              "value": "3400",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ホールドの有無でダメージが変わります。"
+        },
+        {
+          "text": "SA1はホールドするとダメージが1900から2300・2700に増えます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "ingrid:web:400",
+              "field": "damage",
+              "value": "1900",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:401",
+              "field": "damage",
+              "value": "2300",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:402",
+              "field": "damage",
+              "value": "2700",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ホールドの長さでダメージを選べます。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "サンシンボルのストックを溜めてから、ストックの数に応じた必殺技とコンボで火力を伸ばします。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "ingrid:web:309",
+              "field": "damage",
+              "value": "1350",
+              "mode": "eq"
+            },
+            {
+              "key": "ingrid:web:307",
+              "field": "damage",
+              "value": "900",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "シンボルが無い時は火力が下がるため、回収だけを優先せず、近距離の攻めの機会を逃さないことが大切です。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "しゃがみ弱K（発生5F）→立ち弱Pの基本ルートを確認する",
+    "立ち中P（発生6F・ガード0）をガードさせた後の行動を決める",
+    "サンシンボルのストックの数を確認してから214+Pを出す",
+    "236+Pのホールドで性能が変わる点を確認する",
+    "236+LK（8F・空中無敵）を対空で使う練習をする",
+    "SA1（G-99）を出す場面を限定する"
+  ],
+  "levels": {
+    "beginner": "弱攻撃から基本ルートを確認し、ストックを溜める。",
+    "intermediate": "ストックの数に応じて214+Pの使い方を選ぶ。",
+    "advanced": "当身技とSAを含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "サンシンボルの入手条件・上限の詳細（実機未確認）",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

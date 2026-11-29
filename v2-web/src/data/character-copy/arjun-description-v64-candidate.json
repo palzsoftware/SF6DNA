@@ -1,0 +1,722 @@
+{
+ "slug": "arjun",
+ "name": "アルジュン",
+ "version": "2026-11-28-v64-candidate",
+ "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+ "basis": {
+  "frameData": {
+   "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+   "capture": "2026-10-23",
+   "source": "https://www.streetfighter.com/6/ja-jp/character/arjun/frame",
+   "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+  },
+  "existingCopy": "character-copy-20261125.json（公式キャラページ・先行プレイ記事。sf6-lab.net 等の練習ガイドは未収載）",
+  "style": "事実(text)＋分析(analysis)。facts は内部データ"
+ },
+ "sections": [
+  {
+   "id": "overview",
+   "title": "キャラクター概要",
+   "items": [
+    {
+     "text": "大義の巨腕（236+P）、厳酷な岩肩（623+P）、息吹の円筒（236+K）、不撓の警衛などの必殺技で、ガード時にリカバリアブルダメージを与えながら攻めを続けるキャラクターです。",
+     "basis": "existing-copy",
+     "facts": [
+      {
+       "key": "arjun:web:300",
+       "field": "command",
+       "value": "236",
+       "mode": "includes"
+      },
+      {
+       "key": "arjun:web:306",
+       "field": "command",
+       "value": "623",
+       "mode": "includes"
+      },
+      {
+       "key": "arjun:web:312",
+       "field": "command",
+       "value": "236",
+       "mode": "includes"
+      },
+      {
+       "key": "arjun:web:300",
+       "field": "note",
+       "value": "リカバリアブルダメージ",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "ガードさせても有利になる技が多く、攻めを続けやすい性能です。相手のバーンアウトを狙う技も多くあります。"
+    }
+   ]
+  },
+  {
+   "id": "unique",
+   "title": "固有性能",
+   "items": [
+    {
+     "text": "大義の巨腕（236+P）は弱が発生15F・ガード-2、中が発生20F・ガード-2、強が発生28F・ガード+2で、OD版は発生23F・ガード+2です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:300",
+       "field": "startup_frame",
+       "value": "15",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:300",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:301",
+       "field": "startup_frame",
+       "value": "20",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:301",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:302",
+       "field": "startup_frame",
+       "value": "28",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:302",
+       "field": "block_frame",
+       "value": "2",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:304",
+       "field": "startup_frame",
+       "value": "23",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:304",
+       "field": "block_frame",
+       "value": "2",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:300",
+       "field": "note",
+       "value": "飛び道具相殺判定あり（1回）",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "強とOD版はガードさせても有利です。飛び道具相殺判定があります。"
+    },
+    {
+     "text": "厳酷な岩肩（623+P）は弱が発生19F・ガード-4、中が発生23F・ガード-4、強が発生28F・ガード+1で、弱・中は6-23F・6-27F空中判定の打撃・空弾属性に対して無敵があります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:306",
+       "field": "startup_frame",
+       "value": "19",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:306",
+       "field": "block_frame",
+       "value": "-4",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:307",
+       "field": "startup_frame",
+       "value": "23",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:307",
+       "field": "block_frame",
+       "value": "-4",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:308",
+       "field": "startup_frame",
+       "value": "28",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:308",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:310",
+       "field": "startup_frame",
+       "value": "22",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:310",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:306",
+       "field": "note",
+       "value": "6-23F　空中判定の打撃・空弾属性に対して無敵",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "強とOD版（発生22F・ガード+1）はガードさせても有利です。"
+    },
+    {
+     "text": "大義の巨腕中の6+Pは発生20F・ガード+1で、ガード時に600のリカバリアブルダメージを与えます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:303",
+       "field": "startup_frame",
+       "value": "20",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:303",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:303",
+       "field": "command",
+       "value": "大義の巨腕中に",
+       "mode": "includes"
+      },
+      {
+       "key": "arjun:web:303",
+       "field": "note",
+       "value": "ガード時に600のリカバリアブルダメージを与える",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "派生技もガードさせて有利が取れます。"
+    }
+   ]
+  },
+  {
+   "id": "range",
+   "title": "得意距離（近距離〜中距離）",
+   "items": [
+    {
+     "text": "立ち弱Pは発生4F・ガード+1で連打キャンセルに対応し、しゃがみ弱Pは発生5F・ガード-1です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:100",
+       "field": "startup_frame",
+       "value": "4",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:100",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:106",
+       "field": "startup_frame",
+       "value": "5",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:106",
+       "field": "block_frame",
+       "value": "-1",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:100",
+       "field": "note",
+       "value": "連打キャンセル対応",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "立ち弱Pはガードされても有利が取れます。"
+    },
+    {
+     "text": "立ち中Pは発生11F・ガード-2、立ち中Kは発生7F・ガード-3、しゃがみ中Kは発生8F・ガード-2です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:102",
+       "field": "startup_frame",
+       "value": "11",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:102",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:103",
+       "field": "startup_frame",
+       "value": "7",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:103",
+       "field": "block_frame",
+       "value": "-3",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:109",
+       "field": "startup_frame",
+       "value": "8",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:109",
+       "field": "block_frame",
+       "value": "-2",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ガード後の不利が小さい技です。"
+    },
+    {
+     "text": "立ち強Pは発生15F・ガード-3、前強Pは発生22F・ガード-3、前強Kは発生19F・ガード-4です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:104",
+       "field": "startup_frame",
+       "value": "15",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:104",
+       "field": "block_frame",
+       "value": "-3",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:200",
+       "field": "startup_frame",
+       "value": "22",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:200",
+       "field": "block_frame",
+       "value": "-3",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:202",
+       "field": "startup_frame",
+       "value": "19",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:202",
+       "field": "block_frame",
+       "value": "-4",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "リーチのある牽制技です。"
+    }
+   ]
+  },
+  {
+   "id": "strong",
+   "title": "強みになりやすい点",
+   "items": [
+    {
+     "text": "大義の巨腕（強・OD）、厳酷な岩肩（強・OD）、息吹の円筒（OD）はガードさせても有利で、ガード時にリカバリアブルダメージを与えます。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:302",
+       "field": "block_frame",
+       "value": "2",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:304",
+       "field": "block_frame",
+       "value": "2",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:308",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:310",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:317",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:302",
+       "field": "note",
+       "value": "ガード時に800のリカバリアブルダメージ",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "ガード後に攻めを続けやすいのが特徴です。"
+    },
+    {
+     "text": "SA3は発生13F・1-15F完全無敵・ダメージ4000で、体力25%以下のCAは4500です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:402",
+       "field": "startup_frame",
+       "value": "13",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:402",
+       "field": "note",
+       "value": "1-15F 完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "arjun:web:402",
+       "field": "damage",
+       "value": "4000",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:403",
+       "field": "damage",
+       "value": "4500",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "完全無敵のある大技です。"
+    }
+   ]
+  },
+  {
+   "id": "weak",
+   "title": "注意が必要な点",
+   "items": [
+    {
+     "text": "しゃがみ強Kはガード-11、HK>HPのターゲットコンボはガード-23、息吹の円筒中の6+Pはガード-7です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:111",
+       "field": "block_frame",
+       "value": "-11",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:208",
+       "field": "block_frame",
+       "value": "-23",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:313",
+       "field": "block_frame",
+       "value": "-7",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ガード後の不利が大きい技があります。"
+    },
+    {
+     "text": "SA1はガード-46、SA2・SA3はガード-41です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:400",
+       "field": "block_frame",
+       "value": "-46",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:401",
+       "field": "block_frame",
+       "value": "-41",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:402",
+       "field": "block_frame",
+       "value": "-41",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "ガードされると大きな不利があります。"
+    }
+   ]
+  },
+  {
+   "id": "offense",
+   "title": "攻め",
+   "items": [
+    {
+     "text": "息吹の円筒（236+K）は発生17F・ガード-6で、ガード時に300のリカバリアブルダメージを与えます。OD版はガード+1です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:312",
+       "field": "startup_frame",
+       "value": "17",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:312",
+       "field": "block_frame",
+       "value": "-6",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:317",
+       "field": "startup_frame",
+       "value": "17",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:317",
+       "field": "block_frame",
+       "value": "1",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:312",
+       "field": "note",
+       "value": "ガード時に300のリカバリアブルダメージを与える",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "バーンアウト中の相手に効果がある技です。"
+    },
+    {
+     "text": "214+Kの技は発生25F・ガード-6、214+Kの2ボタン版は発生20F・ガード-6です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:322",
+       "field": "startup_frame",
+       "value": "25",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:322",
+       "field": "block_frame",
+       "value": "-6",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:326",
+       "field": "startup_frame",
+       "value": "20",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:326",
+       "field": "block_frame",
+       "value": "-6",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:322",
+       "field": "note",
+       "value": "ガード時に500のリカバリアブルダメージを与える",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "ガード時にリカバリアブルダメージを与えます。"
+    }
+   ]
+  },
+  {
+   "id": "defense",
+   "title": "守り・切り返し",
+   "items": [
+    {
+     "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:603",
+       "field": "startup_frame",
+       "value": "20",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:603",
+       "field": "note",
+       "value": "1-22F 完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "arjun:web:604",
+       "field": "startup_frame",
+       "value": "18",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:604",
+       "field": "note",
+       "value": "1-20F 完全無敵",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "ゲージを消費する切り返しです。"
+    },
+    {
+     "text": "5252+HKの技は発生3Fで、3-28F飛び道具・打撃当身があります。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:332",
+       "field": "startup_frame",
+       "value": "3",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:332",
+       "field": "block_frame",
+       "value": "-3",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:332",
+       "field": "note",
+       "value": "3-28F　飛び道具/打撃当身",
+       "mode": "includes"
+      },
+      {
+       "key": "arjun:web:332",
+       "field": "damage",
+       "value": "1500",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "相手の攻撃を受け止めて派生する技です。"
+    }
+   ]
+  },
+  {
+   "id": "gauge",
+   "title": "ゲージ運用",
+   "items": [
+    {
+     "text": "SA2は発生9F・1-12F完全無敵・ダメージ3000・ガード-41です。SA1は発生8F・1-8F打撃・投げに対して無敵です。",
+     "basis": "official-frame",
+     "facts": [
+      {
+       "key": "arjun:web:401",
+       "field": "startup_frame",
+       "value": "9",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:401",
+       "field": "block_frame",
+       "value": "-41",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:401",
+       "field": "note",
+       "value": "1-12F　完全無敵",
+       "mode": "includes"
+      },
+      {
+       "key": "arjun:web:401",
+       "field": "damage",
+       "value": "3000",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:400",
+       "field": "startup_frame",
+       "value": "8",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:400",
+       "field": "note",
+       "value": "1-8F　打撃・投げに対して無敵",
+       "mode": "includes"
+      }
+     ],
+     "analysis": "完全無敵のあるSA2は切り返しに使えます。"
+    }
+   ]
+  },
+  {
+   "id": "win",
+   "title": "勝ち筋",
+   "items": [
+    {
+     "text": "ガードさせて有利な技で攻めを続け、リカバリアブルダメージで相手のドライブゲージを削ります。",
+     "basis": "existing-copy",
+     "facts": [
+      {
+       "key": "arjun:web:302",
+       "field": "block_frame",
+       "value": "2",
+       "mode": "eq"
+      },
+      {
+       "key": "arjun:web:304",
+       "field": "block_frame",
+       "value": "2",
+       "mode": "eq"
+      }
+     ],
+     "analysis": "強 大義の巨腕をガードさせた後に攻めを続けることが基本です。"
+    }
+   ]
+  }
+ ],
+ "firstSteps": [
+  "強 大義の巨腕をガードさせた後に攻めを続ける練習をする（ガード+2）",
+  "立ち弱P（発生4F・ガード+1）の連打キャンセルを練習する",
+  "厳酷な岩肩（強・OD）をガードさせた後の行動を決める",
+  "大義の巨腕中の6+Pの派生を確認する",
+  "息吹の円筒（236+K）のガード後の状況を確認する",
+  "SA3（1-15F完全無敵）の使いどころを確認する"
+ ],
+ "levels": {
+  "beginner": "弱攻撃から大義の巨腕につなぎ、ガードさせて有利な技で攻めを続ける。",
+  "intermediate": "大義の巨腕・厳酷な岩肩・息吹の円筒を使い分け、リカバリアブルダメージを意識する。",
+  "advanced": "当身技とSAを含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+ },
+ "unverified": [
+  "対応Patch番号（フレーム表は2026-10-23取得）",
+  "実機未確認（Arjun は developmentMissing ガードを維持しており、本候補は公開承認を意味しない）",
+  "不撓の警衛・倫理の崩壊などの派生の成立条件の詳細（実機未確認）",
+  "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+  "「強い・弱い」の評価語は出典が無いため使っていない"
+ ],
+ "guardNote": "developmentMissing=true を維持。本候補はガード解除・公開を意味しない"
+}

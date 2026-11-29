@@ -1,0 +1,714 @@
+{
+  "slug": "sagat",
+  "name": "サガット",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/sagat/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "タイガーショット（236+P）、タイガーアッパーカット（623+P）、タイガーネクサス（214+K）などで相手を動かし、対空で主導権を握るキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "sagat:web:300",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            },
+            {
+              "key": "sagat:web:305",
+              "field": "command",
+              "value": "623",
+              "mode": "includes"
+            },
+            {
+              "key": "sagat:web:314",
+              "field": "command",
+              "value": "214",
+              "mode": "includes"
+            },
+            {
+              "key": "sagat:web:303",
+              "field": "command",
+              "value": "236",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "上段・下段のタイガーショットと立ち中Kで距離を保ち、飛んできた相手を対空で落とします。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "タイガーショット（236+P）は中が発生16F・ガード+3、強が発生12F・ガード-1で、OD版は発生21F・ガード+6です。下段（236+LP）は発生14F・ガード-7です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:300",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:300",
+              "field": "block_frame",
+              "value": "3",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:301",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:301",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:302",
+              "field": "startup_frame",
+              "value": "21",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:302",
+              "field": "block_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:303",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:303",
+              "field": "block_frame",
+              "value": "-7",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "上下の撃ち分けで相手を動かします。ガードされても有利または小さな不利で済む飛び道具です。"
+        },
+        {
+          "text": "タイガーアッパーカット（623+P）は弱が発生5F・ガード-37、中が発生10F・ガード-45、強が発生18F・ガード-45で、OD版は発生8F・1-12F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:305",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:305",
+              "field": "block_frame",
+              "value": "-37",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:306",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:306",
+              "field": "block_frame",
+              "value": "-45",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:307",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:307",
+              "field": "block_frame",
+              "value": "-45",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:309",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:309",
+              "field": "note",
+              "value": "1-12F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "sagat:web:307",
+              "field": "note",
+              "value": "24F以上ホールドすると性能変化",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "対空に使える技で、強はホールドすると性能が変わります。ガードされると大きな不利があります。"
+        },
+        {
+          "text": "タイガーネクサス（214+K）は弱が発生17F・ガード-5、中が発生20F・ガード-5、強が発生28F・ガード-3で、派生技へつなげられます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:314",
+              "field": "startup_frame",
+              "value": "17",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:314",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:315",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:315",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:316",
+              "field": "startup_frame",
+              "value": "28",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:316",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:318",
+              "field": "command",
+              "value": "タイガーネクサス中に",
+              "mode": "includes"
+            },
+            {
+              "key": "sagat:web:320",
+              "field": "block_frame",
+              "value": "4",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "派生技は技ごとに有利不利が異なります。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（中距離）",
+      "items": [
+        {
+          "text": "立ち弱Pは発生5F・ガード-3、しゃがみ弱Pは発生4F・ガード-1、立ち中Pは発生6F・ガード+2です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:100",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:100",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:106",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:106",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:102",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:102",
+              "field": "block_frame",
+              "value": "2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "立ち中Pはガードされても有利が残る技です。"
+        },
+        {
+          "text": "立ち中Kは発生11F・ガード-3、立ち強Pは発生15F・ガード-5、立ち強Kは発生10F・ガード-5です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:103",
+              "field": "startup_frame",
+              "value": "11",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:103",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:104",
+              "field": "startup_frame",
+              "value": "15",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:104",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:105",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:105",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "リーチのある牽制として使えます。"
+        },
+        {
+          "text": "前強Kは発生16F・ガード+4で、パニッシュカウンター時+21Fです。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:204",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:204",
+              "field": "block_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:204",
+              "field": "note",
+              "value": "パニッシュカウンター時+21F",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ガードされても有利が取れる前進用の技です。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "SA3は発生12F・1-15F完全無敵・ダメージ4000で、体力25%以下のCAは4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:406",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:406",
+              "field": "note",
+              "value": "1-15F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "sagat:web:406",
+              "field": "damage",
+              "value": "4000",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:407",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "完全無敵のある大技です。"
+        },
+        {
+          "text": "タイガーニークラッシュ（236+K）は空中判定の前進技で、弱が発生14F・ガード-8、中が発生18F・ガード-7、強が発生22F・ガード-5で、アーマーヒット時の硬直が増えます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:310",
+              "field": "startup_frame",
+              "value": "14",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:310",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:311",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:311",
+              "field": "block_frame",
+              "value": "-7",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:312",
+              "field": "startup_frame",
+              "value": "22",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:312",
+              "field": "block_frame",
+              "value": "-5",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:310",
+              "field": "note",
+              "value": "13-27F　空中判定",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "前進しながら攻撃する技です。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "タイガーアッパーカットはガードされると弱G-37・中G-45・強G-45です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:305",
+              "field": "block_frame",
+              "value": "-37",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:306",
+              "field": "block_frame",
+              "value": "-45",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:307",
+              "field": "block_frame",
+              "value": "-45",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:309",
+              "field": "block_frame",
+              "value": "-43",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "対空以外で出すと、ガードされた時に大きな反撃を受けます。"
+        },
+        {
+          "text": "しゃがみ強Kはガード-12、後ろ強Pはガード-10、SA2はガード-58です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:111",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:201",
+              "field": "block_frame",
+              "value": "-10",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:401",
+              "field": "block_frame",
+              "value": "-58",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガード後の不利が大きい技があります。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "ターゲットコンボは中K→強K（発生16F・ガード-8）、強P→強K（発生16F・ガード-12）、しゃがみ中P→強P（発生20F・ガード-14）などがあります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:205",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:205",
+              "field": "block_frame",
+              "value": "-8",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:206",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:206",
+              "field": "block_frame",
+              "value": "-12",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:207",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:207",
+              "field": "block_frame",
+              "value": "-14",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ヒット後のコンボにつなげられますが、ガードされると不利が大きくなります。"
+        },
+        {
+          "text": "前中Pは発生22F・ガード-3で、空中ヒット時に床バウンドします。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:200",
+              "field": "startup_frame",
+              "value": "22",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:200",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:200",
+              "field": "note",
+              "value": "空中ヒット時床バウンド",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "リーチのある前進用の技です。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "SA2は発生10F・1-14F完全無敵・ガード-58です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:401",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:401",
+              "field": "block_frame",
+              "value": "-58",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:401",
+              "field": "note",
+              "value": "1-14F　完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "完全無敵のある切り返しですが、ガードされると非常に大きな不利があります。"
+        },
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "sagat:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ゲージを消費する切り返しです。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生13F・1-13F打撃・投げに対して無敵・ダメージ2200・ガード-31です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "sagat:web:400",
+              "field": "startup_frame",
+              "value": "13",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:400",
+              "field": "block_frame",
+              "value": "-31",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:400",
+              "field": "damage",
+              "value": "2200",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:400",
+              "field": "note",
+              "value": "1-13F　打撃・投げに対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "投げ無敵のあるSAです。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "タイガーショットと立ち中Kで相手を動かし、飛んできた相手を対空で落として主導権を握ります。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "sagat:web:300",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "sagat:web:305",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "接近された後の守りと画面位置の管理が重要です。弾のリズムを読まれると飛び込まれます。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "しゃがみ弱K→立ち弱P→中 タイガーアッパーカットの基本ルートを固める",
+    "立ち中P（発生6F・ガード+2）→しゃがみ弱Pのルートを練習する",
+    "タイガーショットを毎回同じリズムで撃たず、相手の飛びも見る練習をする",
+    "タイガーアッパーカット（G-37以下）を対空以外で出さない",
+    "タイガーネクサスの派生（6+K）の有利不利を確認する",
+    "SA3（1-15F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "タイガーショットで距離を保ち、タイガーアッパーカットで対空する。",
+    "intermediate": "上下の撃ち分けとタイガーネクサスの派生を使い分ける。",
+    "advanced": "OD技とSAを含めたゲージ管理を組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}

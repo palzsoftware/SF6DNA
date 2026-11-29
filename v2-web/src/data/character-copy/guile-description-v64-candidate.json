@@ -1,0 +1,661 @@
+{
+  "slug": "guile",
+  "name": "ガイル",
+  "version": "2026-11-28-v64-candidate",
+  "status": "候補（出典確認済みの数値のみ・実機確認待ち）。公開前に人手確認。publicStrategyContent=false は維持",
+  "basis": {
+    "frameData": {
+      "file": "src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json",
+      "capture": "2026-10-23",
+      "source": "https://www.streetfighter.com/6/ja-jp/character/guile/frame",
+      "patch": "対応Patch番号は取得データに記載なし（未確認）。公開前に現行Patchの公式フレーム表と再照合すること"
+    },
+    "existingCopy": "character-copy-20261125.json（sf6-lab.net 2026-11-25閲覧・公式）",
+    "style": "事実(text)＋分析(analysis)。facts は内部データ"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "キャラクター概要",
+      "items": [
+        {
+          "text": "ソニックブーム（4溜め6+P）とサマーソルトキック（2溜め8+K）を中心に、後ろ・下の溜めを保ちながら戦うキャラクターです。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "guile:web:300",
+              "field": "command",
+              "value": "4溜め6",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:307",
+              "field": "command",
+              "value": "2溜め8",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "飛び道具で相手の動きを制限し、飛んできた相手を対空で落とす流れが基本です。攻めに回る時は、溜めを維持できているかを常に意識します。"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "title": "固有性能",
+      "items": [
+        {
+          "text": "ソニックブームは弱・中がガード-3で発生10F、OD版はガード+3です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:300",
+              "field": "startup_frame",
+              "value": "10",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:300",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:302",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:304",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:306",
+              "field": "block_frame",
+              "value": "3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ガードされても大きな不利を負わない飛び道具で、OD版はガード後に有利が取れます。"
+        },
+        {
+          "text": "サマーソルトキックは弱が発生5F・ガード-30、中が発生6F・ガード-31、強が発生7F・ガード-32で、OD版は発生6F・1-11F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:307",
+              "field": "startup_frame",
+              "value": "5",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:307",
+              "field": "block_frame",
+              "value": "-30",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:309",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:309",
+              "field": "block_frame",
+              "value": "-31",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:311",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:311",
+              "field": "block_frame",
+              "value": "-32",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:313",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:313",
+              "field": "note",
+              "value": "1-11F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "発生が速く対空に使えますが、ガードされると大きな反撃を受けます。完全無敵のOD版は切り返しの選択肢になります。"
+        },
+        {
+          "text": "ソニックブレイド（214+P）は弱G-4・中G-7・強G-1で、OD版はG+1です。ソニッククロス（ソニックブレイド中に6+P）へ派生できます。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:314",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:314",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:315",
+              "field": "block_frame",
+              "value": "-7",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:316",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:317",
+              "field": "block_frame",
+              "value": "1",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:320",
+              "field": "command",
+              "value": "ソニックブレイド中に",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:320",
+              "field": "block_frame",
+              "value": "-1",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "ブレイドの発生は弱16F・中21F・強31Fと遅めですが、ソニッククロスにつなげて攻めの形を作れます。"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "得意距離（中距離〜近距離）",
+      "items": [
+        {
+          "text": "立ち中Pは発生7F・ガード0、立ち強Pは発生7F・ガード-6、立ち強Kは発生12F・ガード-4です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:102",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:102",
+              "field": "block_frame",
+              "value": "0",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:104",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:104",
+              "field": "block_frame",
+              "value": "-6",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:105",
+              "field": "startup_frame",
+              "value": "12",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:105",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "立ち中Pはガードされても不利がなく、近距離の基本の牽制になります。"
+        },
+        {
+          "text": "しゃがみ弱Pは発生4F・ガード-2、しゃがみ中Pは発生6F・ガード-2で、しゃがみ弱Pは連打キャンセルに対応しています。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:106",
+              "field": "startup_frame",
+              "value": "4",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:106",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:106",
+              "field": "note",
+              "value": "連打キャンセル対応",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:108",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:108",
+              "field": "block_frame",
+              "value": "-2",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "しゃがみ弱Pは近距離の暴れや割り込みに使えます。"
+        },
+        {
+          "text": "立ち強Pはパニッシュカウンターヒット時+14です。しゃがみ強Pは発生9F・ガード-9です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:104",
+              "field": "note",
+              "value": "パニッシュカウンターヒット時+14",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:110",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:110",
+              "field": "block_frame",
+              "value": "-9",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "パニッシュカウンターを取れた時は有利が大きく、次の行動を選びやすくなります。しゃがみ強Pはガードされると不利が大きい技です。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "強みになりやすい点",
+      "items": [
+        {
+          "text": "ソニックブームは弱・中・強のすべてでガード-3です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:300",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:302",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:304",
+              "field": "block_frame",
+              "value": "-3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "撃った後に不利を受けにくく、連続で撃つ形を作りやすい性能です。"
+        },
+        {
+          "text": "サマーソルトキックは1-7F（弱）・1-8F（中）・1-9F（強）に空中判定の打撃・空弾属性に対して無敵があります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:307",
+              "field": "note",
+              "value": "1-7F 空中判定の打撃・空弾属性に対して無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:309",
+              "field": "note",
+              "value": "1-8F 空中判定の打撃・空弾属性に対して無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:311",
+              "field": "note",
+              "value": "1-9F 空中判定の打撃・空弾属性に対して無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "相手の飛び込みを落とす主力の技で、無敵の長さが技ごとに異なります。"
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "注意が必要な点",
+      "items": [
+        {
+          "text": "サマーソルトキックはガードされると弱G-30・中G-31・強G-32・OD G-33です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:307",
+              "field": "block_frame",
+              "value": "-30",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:309",
+              "field": "block_frame",
+              "value": "-31",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:311",
+              "field": "block_frame",
+              "value": "-32",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:313",
+              "field": "block_frame",
+              "value": "-33",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "出す場面を絞らないと、ガードされた時に大きな反撃を受けます。"
+        },
+        {
+          "text": "ソニックブレイドは発生16F以降で、ガード後の不利は弱-4・中-7です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:314",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:314",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:315",
+              "field": "startup_frame",
+              "value": "21",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:315",
+              "field": "block_frame",
+              "value": "-7",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "発生が遅いため、近距離で使うと相手の攻撃を受けやすくなります。"
+        }
+      ]
+    },
+    {
+      "id": "offense",
+      "title": "攻め",
+      "items": [
+        {
+          "text": "立ち中Pは必殺技・SAキャンセルに対応し、立ち弱P・しゃがみ弱Pは連打キャンセルに対応しています。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:100",
+              "field": "note",
+              "value": "連打キャンセル対応",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:106",
+              "field": "note",
+              "value": "連打キャンセル対応",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:102",
+              "field": "cancel",
+              "value": "SPECIAL_MOVE",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "弱攻撃から必殺技につなげて、ソニックブームで間合いを保つ形が基本です。"
+        },
+        {
+          "text": "後ろ強Pは発生7F・ガード-6、前強Pは発生16F・ガード+3です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:201",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:201",
+              "field": "block_frame",
+              "value": "-4",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:202",
+              "field": "startup_frame",
+              "value": "16",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:202",
+              "field": "block_frame",
+              "value": "3",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "前強Pはガードされても有利が残るため、近づく手段として使えます。"
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "守り・切り返し",
+      "items": [
+        {
+          "text": "ドライブリバーサルは発生20F・1-22F完全無敵、起き上がり時は発生18F・1-20F完全無敵です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:603",
+              "field": "startup_frame",
+              "value": "20",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:603",
+              "field": "note",
+              "value": "1-22F 完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:604",
+              "field": "startup_frame",
+              "value": "18",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:604",
+              "field": "note",
+              "value": "1-20F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ガード中・起き上がり時の切り返しに使えます。ゲージを消費する点に注意します。"
+        },
+        {
+          "text": "OD サマーソルトキックは発生6F・1-11F完全無敵・ガード-33です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:313",
+              "field": "startup_frame",
+              "value": "6",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:313",
+              "field": "block_frame",
+              "value": "-33",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:313",
+              "field": "note",
+              "value": "1-11F 完全無敵",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "完全無敵で切り返せますが、ガードされた時の不利が大きい技です。"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ運用",
+      "items": [
+        {
+          "text": "SA1は発生7F〜8F、SA3は発生9F・ガード-59・1-14F完全無敵、CA（体力25%以下）は同発生でダメージ4500です。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:400",
+              "field": "startup_frame",
+              "value": "7",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:401",
+              "field": "startup_frame",
+              "value": "8",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:403",
+              "field": "startup_frame",
+              "value": "9",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:403",
+              "field": "block_frame",
+              "value": "-59",
+              "mode": "eq"
+            },
+            {
+              "key": "guile:web:403",
+              "field": "note",
+              "value": "1-14F　完全無敵",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:404",
+              "field": "damage",
+              "value": "4500",
+              "mode": "eq"
+            }
+          ],
+          "analysis": "SA3は完全無敵のある切り返しにも使える大技です。"
+        },
+        {
+          "text": "SA2は発動後にソニックブレイク（SA2発動中の技）が使えるようになります。",
+          "basis": "official-frame",
+          "facts": [
+            {
+              "key": "guile:web:402",
+              "field": "note",
+              "value": "ソニックブレイク",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:300",
+              "field": "note",
+              "value": "ソニックブレイク",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "ソニックブームからソニックブレイクへ派生できます（12-20Fなど）。"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "勝ち筋",
+      "items": [
+        {
+          "text": "ソニックブームで間合いを管理し、相手の飛び込みをサマーソルトキックで落とし、近距離では弱攻撃から必殺技につなげます。",
+          "basis": "existing-copy",
+          "facts": [
+            {
+              "key": "guile:web:300",
+              "field": "command",
+              "value": "4溜め6",
+              "mode": "includes"
+            },
+            {
+              "key": "guile:web:307",
+              "field": "command",
+              "value": "2溜め8",
+              "mode": "includes"
+            }
+          ],
+          "analysis": "どの技を撃つ時でも、後ろ・下の溜めが維持できているかを確認することが大切です。"
+        }
+      ]
+    }
+  ],
+  "firstSteps": [
+    "しゃがみ弱P（発生4F）の連打キャンセルを練習する",
+    "ソニックブームを撃ちながら後ろ溜めを保つ動きを練習する",
+    "飛び込みをサマーソルトキックで落とす対空練習をする（ガード時G-30以下になる点に注意）",
+    "立ち中P（発生7F・ガード0）で近距離の牽制を行う",
+    "前強P（発生16F・ガード+3）で前進する場面を確認する",
+    "SA3（1-14F完全無敵）の使いどころを確認する"
+  ],
+  "levels": {
+    "beginner": "ソニックブームと対空のサマーソルトキックを覚え、溜めを切らさずに動く。",
+    "intermediate": "ソニックブレイドとソニッククロスを使い、近距離の攻めを作る。",
+    "advanced": "OD技とSAを含めたゲージ管理を試合の流れに組み込む（具体的なコンボ・確定状況は現行Patchで実機確認が必要）。"
+  },
+  "unverified": [
+    "対応Patch番号（フレーム表は2026-10-23取得）",
+    "技の正式名称は official-move-names-v71.json に技ID単位で整理済み（公式フレーム表2026-11-24確認）。本文の技名反映は未実施のため、本文はコマンド表記を含む",
+    "コンボの成立条件・確定反撃・有利不利の実戦評価（実機未確認）",
+    "「強い・弱い」の評価語は出典が無いため使っていない"
+  ]
+}
