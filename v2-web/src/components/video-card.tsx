@@ -58,6 +58,7 @@ export function VideoCard({ video, publishedDate, onPreferenceChange, compact = 
   });
   return (
     <article className={`video-card${watched ? " video-card--watched" : ""}${compact ? " video-card--compact" : ""}`}>
+      <button className={`video-card__star${favorite ? " is-on" : ""}`} type="button" onClick={toggleFavorite} disabled={!preferenceReady} aria-pressed={preferenceReady ? favorite : undefined} aria-label={`${video.title}を${favorite ? "お気に入りから外す" : "お気に入りに追加"}`}><span aria-hidden="true">{favorite ? "★" : "☆"}</span></button>
       {videoUrl ? <a className="video-card__thumbnail" href={videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`${video.title}を外部サイトで再生`}>
         {thumbnailUrl && failedThumbnailUrl !== thumbnailUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- external thumbnails reserve their aspect ratio.
@@ -76,7 +77,6 @@ export function VideoCard({ video, publishedDate, onPreferenceChange, compact = 
         {!compact && supportingLinks.length ? <p className="video-card__supporting">{supportingLinks.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</p> : null}
         <div className="video-card__actions">
           {videoUrl ? <a className="video-card__watch" href={videoUrl} target="_blank" rel="noopener noreferrer"><VisualIcon kind="video" />{watchLabel}</a> : <span role="status">安全な動画リンクを確認できません。</span>}
-          <button className="button-secondary" type="button" onClick={toggleFavorite} disabled={!preferenceReady} aria-pressed={preferenceReady ? favorite : undefined} aria-label={`${video.title}を${favorite ? "お気に入りから外す" : "お気に入りに追加"}`}>{preferenceReady ? favorite ? "★ お気に入り" : "☆ お気に入り" : `お気に入り（${pendingLabel}）`}</button>
           {compact ? null : <button className="button-secondary" type="button" onClick={() => void share()} disabled={!videoUrl} aria-label={`${video.title}を共有`}>共有</button>}
           {compact ? null : <button className="button-secondary" type="button" onClick={toggleWatched} disabled={!preferenceReady} aria-pressed={preferenceReady ? watched : undefined}>{preferenceReady ? watched ? "視聴済みを解除" : "視聴済みにする" : `視聴状態（${pendingLabel}）`}</button>}
         </div>

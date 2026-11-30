@@ -44,7 +44,7 @@ const yearOf = (video: VideoSummary) => /^\d{4}/.exec(video.publishedAt ?? "")?.
 function unique(values: string[]) { return [...new Set(values)].sort((a, b) => a.localeCompare(b, "ja")); }
 
 /** Long lists (players, characters, events) get a name search; selected items stay listed first. Several items can be checked. */
-function FilterGroup({ title, values, selected, labels, unavailable, disabled = false, onToggle, searchPlaceholder }: {
+function FilterGroup({ title, values, selected, labels, unavailable: _unavailable, disabled = false, onToggle, searchPlaceholder, searchFirst = false }: {
   title: string;
   values: string[];
   selected: Set<string>;
@@ -53,17 +53,23 @@ function FilterGroup({ title, values, selected, labels, unavailable, disabled = 
   disabled?: boolean;
   onToggle: (value: string) => void;
   searchPlaceholder?: string;
+  /** 長い一覧は、名前を入力するまで候補を出さない（選択済みだけを表示する）。 */
+  searchFirst?: boolean;
 }) {
   const [find, setFind] = useState("");
   const label = (value: string) => labels?.[value] ?? value;
   const term = find.trim().toLowerCase();
-  const shown = (term ? values.filter(value => selected.has(value) || label(value).toLowerCase().includes(term)) : values)
+  const collapsed = searchFirst && !term && values.length > 12;
+  const shown = (term ? values.filter(value => selected.has(value) || label(value).toLowerCase().includes(term)) : collapsed ? values.filter(value => selected.has(value)) : values)
     .slice().sort((a, b) => Number(selected.has(b)) - Number(selected.has(a)));
+  // 選べる項目がない絞り込みは、画面を占有しないよう表示しない。
+  if (!values.length) return null;
   return (
     <fieldset className={styles.filter}>
       <legend>{title}{selected.size ? `（${selected.size}件選択）` : ""}</legend>
       {searchPlaceholder && values.length > 8 ? <input className={styles.optionSearch} type="search" value={find} onChange={event => setFind(event.target.value)}
         aria-label={`${title}を名前で探す`} placeholder={searchPlaceholder} /> : null}
+      {collapsed && !shown.length ? <p className={styles.unavailable}>名前を入力すると候補が表示されます。</p> : null}
       {values.length ? (
         <div className={`${styles.options} ${values.length > 12 ? styles.optionsLong : ""}`}>
           {shown.map((value) => (
@@ -74,7 +80,7 @@ function FilterGroup({ title, values, selected, labels, unavailable, disabled = 
           ))}
           {term && !shown.length ? <p className={styles.unavailable}>「{find.trim()}」に一致する項目はありません。</p> : null}
         </div>
-      ) : <p className={styles.unavailable}>{unavailable ?? "この条件で選べる項目はまだありません。"}</p>}
+      ) : null}
     </fieldset>
   );
 }
@@ -201,11 +207,11 @@ export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialP
           {[...years].map(year => <button type="button" key={`year:${year}`} onClick={() => toggleYear(year)} aria-label={`公開年：${year}年を解除`}>公開年：{year}年 ×</button>)}
         </div> : null}
         <div className={`${styles.filters} ${filtersOpen ? styles.filtersOpen : ""}`} id={panelId}>
-          <FilterGroup title="プレイヤー（1P / 2P）" values={options.players.map(ref => ref.id)} labels={Object.fromEntries(options.players.map(ref => [ref.id, ref.label]))} selected={filters.players} onToggle={(value) => toggle("players", value)} unavailable="出演を確認できた動画はまだありません。" searchPlaceholder="選手名で探す（例：ときど）" />
+          <FilterGroup title="プレイヤー（1P / 2P）" values={options.players.map(ref => ref.id)} labels={Object.fromEntries(options.players.map(ref => [ref.id, ref.label]))} selected={filters.players} onToggle={(value) => toggle("players", value)} unavailable="出演を確認できた動画はまだありません。" searchPlaceholder="選手名で探す（例：ときど）" searchFirst />
           {lockedCharacter ? (
             <fieldset className={styles.filter}><legend>キャラクター</legend><p className={styles.unavailable}>{lockedCharacter}で自動絞り込み中</p></fieldset>
           ) : <FilterGroup title="キャラクター（1P / 2P）" values={options.characters.map(ref => ref.id)} labels={Object.fromEntries(options.characters.map(ref => [ref.id, ref.label]))} selected={filters.characters} onToggle={(value) => toggle("characters", value)} searchPlaceholder="キャラ名で探す" />}
-          <FilterGroup title="大会・イベント" values={options.events.map(ref => ref.id)} labels={Object.fromEntries(options.events.map(ref => [ref.id, ref.label]))} selected={filters.events} onToggle={(value) => toggle("events", value)} unavailable="大会との関連を確認できた動画はまだありません。" searchPlaceholder="大会名で探す" />
+          <FilterGroup title="大会・イベント" values={options.events.map(ref => ref.id)} labels={Object.fromEntries(options.events.map(ref => [ref.id, ref.label]))} selected={filters.events} onToggle={(value) => toggle("events", value)} unavailable="大会との関連を確認できた動画はまだありません。" searchPlaceholder="大会名で探す" searchFirst />
           <FilterGroup title="公開年" values={yearOptions} labels={Object.fromEntries(yearOptions.map(year => [year, `${year}年`]))} selected={years} onToggle={toggleYear} unavailable="公開日を確認できた動画はまだありません。" />
           <FilterGroup title="操作タイプ" values={options.controls} selected={filters.controls} labels={VIDEO_CONTROL_LABELS} onToggle={(value) => toggle("controls", value)} unavailable="クラシック・モダンの情報は順次追加予定です。" />
           <FilterGroup title="学びたいテーマ（座学）" values={options.learningTopics} selected={filters.learningTopics ?? new Set()} labels={VIDEO_LEARNING_TOPIC_LABELS} onToggle={(value) => toggle("learningTopics", value)} unavailable="テーマを確認できた座学動画はまだありません。" />

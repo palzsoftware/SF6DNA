@@ -157,6 +157,8 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V70（ユーザー承認）：保存先の説明文の書き換え（表示のみ）。
   'src/components/daily-training-planner.tsx': '9e3014206f94d03a1e1ff797fa00e7b428a81d5631a025c06420530c947939d5',
   // V70（ユーザー承認）：成功条件の文章の書き直し（回数・割合の目標値は変更なし）。
+  // V70（ユーザー承認）：レコード機能の説明を公式マニュアル（8/6）の記載に合わせ、保留文を簡潔化（表示のみ）。
+  'src/lib/daily-training-quality.ts': '87add697c763db20f0f73291362aca9f71ea85c9cd1263a2c179f4bfb4598cd7',
   'src/lib/daily-training-details.ts': 'dc8b714321d5351a582cb6506ce8038343765cec5edb0b78a9a45ab02462a059',
   // V70（ユーザー承認）：自己評価型の回答文の表示専用の対応表。id・value・scorePayload・並び順は変更しない。
   'src/lib/diagnosis-option-labels.ts': '55bdc756d4911e184a3b194028637f15af9ff4762d09532936763eee212c6ab4',

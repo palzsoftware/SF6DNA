@@ -522,3 +522,10 @@ body {
   .video-card__thumbnail:hover > span,
   .video-card__thumbnail:focus-visible > span { transform: none; }
 }
+
+/* V70: 動画カード右上のお気に入り星（既存の保存状態と同期） */
+.video-card { position: relative; }
+.video-card__star { position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(8,11,16,.72); color: #fff; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.video-card__star.is-on { color: #ffc400; border-color: #ffc400; }
+.video-card__star:disabled { opacity: .55; cursor: default; }
+.video-card__star:focus-visible { outline: 3px solid #ffc400; outline-offset: 2px; }
