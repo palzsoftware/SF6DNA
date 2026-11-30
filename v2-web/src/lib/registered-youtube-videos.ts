@@ -6,6 +6,7 @@ import characterVideoRows from "../data/character-videos/registered.json";
 import tournamentVideoRows from "../data/tournament-videos/registered.json";
 import characterIds from "../data/character-videos/character-ids.json";
 import teamBindings from "../data/player-research/team-bindings.json";
+import { approvedYoutubeIds, isApprovedFullStream } from "./full-stream-approval";
 
 /**
  * One shared projection of the reviewed YouTube video data for the video list, character pages and Player図鑑.
@@ -89,10 +90,14 @@ export function registeredYouTubeVideos(environment: string, preview: boolean, s
     return a;
   };
 
+  // V65 (V-1): a full-stream link/coverage exists only for a full stream that is itself APPROVED (any registry). Otherwise no link.
+  const approvedIds = approvedYoutubeIds(players, characterRows, source.tournaments ?? tournamentVideoRows as TournamentRow[]);
+  // `preview` = the loopback-only local review mode (shows every unapproved row on purpose); otherwise only APPROVED full streams are linked.
+  const fullOk = (full: { youtubeId: string } | undefined) => Boolean(full) && YOUTUBE_ID.test(full!.youtubeId) && (preview || isApprovedFullStream(full!.youtubeId, approvedIds));
   // Full streams covered by a clip for the same player are folded into that clip card.
   const visiblePlayerRows = players.filter(r => r.relationConfirmed && allowed(r.publicationApproval) && YOUTUBE_ID.test(r.youtubeId) && bound.has(r.key)
     && (!source.onlyPlayerId || bound.get(r.key)!.playerId === source.onlyPlayerId));
-  const coveredFull = new Set(visiblePlayerRows.filter(r => r.sameMatchFullStream).map(r => `${r.playerSlug}:${r.sameMatchFullStream!.youtubeId}`));
+  const coveredFull = new Set(visiblePlayerRows.filter(r => fullOk(r.sameMatchFullStream)).map(r => `${r.playerSlug}:${r.sameMatchFullStream!.youtubeId}`));
   for (const r of visiblePlayerRows) {
     if (coveredFull.has(`${r.playerSlug}:${r.youtubeId}`) && !r.sameMatchFullStream) continue;
     const b = bound.get(r.key)!;
@@ -108,11 +113,11 @@ export function registeredYouTubeVideos(environment: string, preview: boolean, s
     if (r.pastYear) a.notes.add(`${r.pastYear}年の動画`);
     if (r.cardNote) a.notes.add(r.cardNote);
     const full = r.sameMatchFullStream;
-    if (full && YOUTUBE_ID.test(full.youtubeId)) a.supporting.set(youtubeWatch(full.youtubeId, full.startSeconds),
+    if (full && fullOk(full)) a.supporting.set(youtubeWatch(full.youtubeId, full.startSeconds),
       typeof full.startSeconds === "number" && full.startSeconds > 0 ? "同じ試合のフル配信（YouTube・開始位置から）" : "同じ試合のフル配信（YouTube）");
   }
   // A full stream already represented by a single-match clip of the same character is not repeated as its own card.
-  const clipCovered = new Set(visiblePlayerRows.filter(r => r.sameMatchFullStream)
+  const clipCovered = new Set(visiblePlayerRows.filter(r => fullOk(r.sameMatchFullStream))
     .flatMap(r => (r.characterLinks ?? []).map(c => `${r.sameMatchFullStream!.youtubeId}:${c.slug}`)));
   for (const r of source.onlyPlayerId ? [] : characterRows) {
     if (!r.characterSlug || !characterAvailable(r.characterSlug) || !allowed(r.publicationApproval) || !YOUTUBE_ID.test(r.youtubeId)) continue;
@@ -129,7 +134,7 @@ export function registeredYouTubeVideos(environment: string, preview: boolean, s
 
   // Official tournament videos without a confirmed character/player: video list only (no characters, so character pages skip them).
   // A full stream that is already a supporting link of a clip card is not repeated as its own card.
-  const supportingIds = new Set(visiblePlayerRows.flatMap(r => r.sameMatchFullStream ? [r.sameMatchFullStream.youtubeId] : []));
+  const supportingIds = new Set(visiblePlayerRows.flatMap(r => fullOk(r.sameMatchFullStream) ? [r.sameMatchFullStream!.youtubeId] : []));
   // An explicit test/source override without tournaments gets none (keeps character/player-only projections unchanged).
   const tournamentRows = source.tournaments ?? (source.characters || source.players ? [] : tournamentVideoRows as TournamentRow[]);
   for (const r of source.onlyPlayerId ? [] : tournamentRows) {

@@ -16,6 +16,7 @@ export type PlayerVideoRecommendation = {
 };
 const CHARACTER_SLUG = /^[a-z][a-z0-9-]{0,30}$/;
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+import { approvedYoutubeIds, isApprovedFullStream } from "../lib/full-stream-approval";
 const validStart = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value) && value >= 0 && value < 86400;
 export function youtubeWatchUrl(youtubeId: string, startSeconds?: number | null) {
   return `https://www.youtube.com/watch?v=${youtubeId}${validStart(startSeconds) && startSeconds > 0 ? `&t=${startSeconds}s` : ""}`;
@@ -24,13 +25,18 @@ export function formatVideoTimestamp(seconds: number) {
   const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
   return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
 }
-export function PlayerRecommendedVideos({ playerSlug, items, draftPreview = false }: {
+export function PlayerRecommendedVideos({ playerSlug, items, draftPreview = false, approvedFullStreamIds }: {
   playerSlug: string; items: readonly PlayerVideoRecommendation[]; draftPreview?: boolean;
+  /** V65 (V-1): YouTube IDs that are APPROVED. A full-stream link/coverage needs the full stream in this set; absent = only full streams that are APPROVED rows among `items` (fail closed for everything else). */
+  approvedFullStreamIds?: ReadonlySet<string>;
 }) {
+  const approvedSet = approvedFullStreamIds ?? approvedYoutubeIds(items);
+  // draftPreview = the loopback-only local review mode that shows every unapproved row on purpose; public builds only ever link APPROVED full streams.
+  const fullOk = (full: PlayerVideoRecommendation["sameMatchFullStream"]) => Boolean(full) && YOUTUBE_ID.test(full!.youtubeId) && (draftPreview || isApprovedFullStream(full!.youtubeId, approvedSet));
   const visible = (item: PlayerVideoRecommendation) => item.playerSlug === playerSlug && item.relationConfirmed &&
     YOUTUBE_ID.test(item.youtubeId) && (draftPreview || item.publicationApproval === "APPROVED");
   // Same match: the single-match clip card carries the full stream, so the separate full-stream card is not shown twice.
-  const coveredFullStreams = new Set(items.filter(visible).map(item => item.sameMatchFullStream?.youtubeId)
+  const coveredFullStreams = new Set(items.filter(visible).filter(item => fullOk(item.sameMatchFullStream)).map(item => item.sameMatchFullStream?.youtubeId)
     .filter((id): id is string => typeof id === "string" && YOUTUBE_ID.test(id)));
   const seen = new Set<string>();
   const accepted = items.filter(item => {
@@ -45,7 +51,7 @@ export function PlayerRecommendedVideos({ playerSlug, items, draftPreview = fals
       {accepted.map(item => {
         const start = validStart(item.startSeconds) ? item.startSeconds : null;
         const watch = youtubeWatchUrl(item.youtubeId, start);
-        const full = item.sameMatchFullStream && YOUTUBE_ID.test(item.sameMatchFullStream.youtubeId) ? item.sameMatchFullStream : null;
+        const full = fullOk(item.sameMatchFullStream) ? item.sameMatchFullStream! : null;
         const fullStart = full && validStart(full.startSeconds) ? full.startSeconds : null;
         return <article className="video-card" key={item.key} data-recommendation-key={item.key} style={{ minWidth: 0, overflowWrap: "anywhere" }}>
           <a className="video-card__thumbnail" href={watch} target="_blank" rel="noopener noreferrer" aria-label={`${item.title}をYouTubeで再生`}>

@@ -4,6 +4,9 @@ import teamBindings from "../data/player-research/team-bindings.json";
 import { PlayerResearchSections, type PlayerResearchItem } from "./player-research-sections";
 import { PlayerRecommendedVideos, type PlayerVideoRecommendation } from "./player-recommended-videos";
 import { boundPlayerVideoRecommendations } from "../lib/player-video-binding";
+import { approvedYoutubeIds } from "../lib/full-stream-approval";
+import characterVideoRows from "../data/character-videos/registered.json";
+import tournamentVideoRows from "../data/tournament-videos/registered.json";
 import research from "../data/player-research/records.json";
 import videos from "../data/player-research/videos.json";
 import videoBindings from "../data/player-research/video-bindings.json";
@@ -20,7 +23,7 @@ export function playerDetailSupplements(player: { id: string; slug: string }, en
  return {
   profileSupplementSection: profile ? <PlayerProfileSupplementSection row={profile} draftPreview={preview} /> : undefined,
   researchSection: boundResearch.length ? <PlayerResearchSections playerSlug={player.slug} items={boundResearch as PlayerResearchItem[]} draftPreview={preview} /> : undefined,
-  recommendedVideoSection: boundVideos.length ? <PlayerRecommendedVideos playerSlug={player.slug} items={boundVideos} draftPreview={preview} /> : undefined,
+  recommendedVideoSection: boundVideos.length ? <PlayerRecommendedVideos playerSlug={player.slug} items={boundVideos} draftPreview={preview} approvedFullStreamIds={approvedYoutubeIds(videos, characterVideoRows, tournamentVideoRows)} /> : undefined,
  };
 }
 

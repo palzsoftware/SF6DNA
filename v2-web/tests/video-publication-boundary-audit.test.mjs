@@ -34,7 +34,7 @@ const registered = load('../src/lib/video-learning-registered.ts', { 'server-onl
 const registrySource = read('../src/lib/video-learning-registered.ts');
 const devRecords = JSON.parse(registrySource.slice(registrySource.indexOf('= [') + 2, registrySource.indexOf('];') + 1));
 const { boundPlayerVideoRecommendations } = load('../src/lib/player-video-binding.ts');
-const { PlayerRecommendedVideos } = load('../src/components/player-recommended-videos.tsx');
+const { PlayerRecommendedVideos } = load('../src/components/player-recommended-videos.tsx', { '../lib/full-stream-approval': load('../src/lib/full-stream-approval.ts') });
 const videos = json('../src/data/player-research/videos.json');
 const bindings = json('../src/data/player-research/video-bindings.json');
 const ytId = url => new URL(url).searchParams.get('v');

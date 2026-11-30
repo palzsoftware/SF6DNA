@@ -134,7 +134,10 @@ test('動画カード: ローカル確認(draftPreview)では承認待ちでも�
   const code = ts.transpileModule(readFileSync(new URL('../src/components/player-recommended-videos.tsx', import.meta.url), 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React },
   }).outputText;
-  new Function('module', 'exports', 'require', 'React', code)(m, m.exports, n => (n === 'react' ? React : {}), React);
+  // V65: the component now imports the pure full-stream approval helper (no I/O); load the real one.
+  const helper = { exports: {} };
+  new Function('module', 'exports', ts.transpileModule(readFileSync(new URL('../src/lib/full-stream-approval.ts', import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText.replace(/^/, ''))(helper, helper.exports);
+  new Function('module', 'exports', 'require', 'React', code)(m, m.exports, n => (n === 'react' ? React : n === '../lib/full-stream-approval' ? helper.exports : {}), React);
   const v = preApproval(videos).find(x => x.characterLinks?.length);
   const el = props => React.createElement(m.exports.PlayerRecommendedVideos, props);
   assert.equal(renderToStaticMarkup(el({ playerSlug: v.playerSlug, items: [v] })), '');
@@ -153,6 +156,10 @@ function loadSupplements() {
     '../lib/player-archive-display': loadLib('player-archive-display'),
     '../lib/player-video-binding': loadLib('player-video-binding'),
     '../lib/player-local-preview': loadLib('player-local-preview'),
+    // V65: approved-only full-stream links need the other two registries (read-only data) and the pure helper.
+    '../lib/full-stream-approval': loadLib('full-stream-approval'),
+    '../data/character-videos/registered.json': esm(JSON.parse(readFileSync(new URL('../src/data/character-videos/registered.json', import.meta.url), 'utf8'))),
+    '../data/tournament-videos/registered.json': esm(JSON.parse(readFileSync(new URL('../src/data/tournament-videos/registered.json', import.meta.url), 'utf8'))),
     './player-research-sections': { PlayerResearchSections: 'PlayerResearchSections' },
     './player-recommended-videos': { PlayerRecommendedVideos: 'PlayerRecommendedVideos' },
     '../data/player-research/team-bindings.json': esm(team),

@@ -32,6 +32,10 @@ const supplements = loadSource('../src/components/player-detail-supplements.tsx'
   './player-research-sections': { PlayerResearchSections: () => null },
   './player-recommended-videos': { PlayerRecommendedVideos: () => null },
   '../lib/player-video-binding': { boundPlayerVideoRecommendations: () => [] },
+  // V65: approved-only full-stream links (pure helper + the other two registries); the identity logic under test is unchanged.
+  '../lib/full-stream-approval': { approvedYoutubeIds: () => new Set() },
+  '../data/character-videos/registered.json': esm([]),
+  '../data/tournament-videos/registered.json': esm([]),
   '../data/player-research/records.json': esm([]),
   '../data/player-research/videos.json': esm([]),
   '../data/player-research/video-bindings.json': esm([]),
