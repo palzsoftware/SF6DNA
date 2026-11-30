@@ -56,8 +56,16 @@ test("order data covers all 32 characters and matches the official frame tables 
   assert.equal(Object.keys(data.byCharacter).length, 32);
   // C's V74 override (ken / mai) only permutes rows of the same table; every other character stays row for row.
   const override = JSON.parse(readFileSync(new URL("../src/data/movelist-order-override-v74.json", import.meta.url), "utf8")).characters;
+  // C's V78 relative moves (alex x2, luke x1; official command list 2026-11-30): same rows, only reordered, checked in tests/v63-alex-luke-move-order.test.mjs.
+  const relative = JSON.parse(readFileSync(new URL("../src/data/movelist-order-diff-v78.json", import.meta.url), "utf8")).relativeMoves;
+  const relativeSlugs = new Set(relative.map(move => move.key.split(":")[0]));
   for (const [slug, rows] of Object.entries(fill.byCharacter)) {
     const expected = rows.map(row => [row.k ?? null, row.n]);
+    if (relativeSlugs.has(slug) && !override[slug]) {
+      const sortRows = list => list.map(row => JSON.stringify(row)).sort();
+      assert.deepEqual(sortRows(data.byCharacter[slug]), sortRows(expected), `${slug}: same rows, only reordered`);
+      continue;
+    }
     if (!override[slug]) { assert.deepEqual(data.byCharacter[slug], expected, slug); continue; }
     const sortRows = list => list.map(row => JSON.stringify(row)).sort();
     assert.deepEqual(sortRows(data.byCharacter[slug]), sortRows(expected), `${slug}: same rows, only reordered`);

@@ -1,0 +1,20 @@
+{
+ "version": "v78",
+ "basis": "CAPCOM公式movelist(2026-11-30 Chrome読取)。frame表順(official-move-order-20261127.json)に対する相対移動のみ。技ID・GIF・コマンド・フレーム不変。ken/maiのV74 overrideは変更しない",
+ "relativeMoves": [
+  {
+   "key": "alex:web:202",
+   "insertAfter": "alex:web:201"
+  },
+  {
+   "key": "alex:web:221",
+   "insertAfter": "alex:web:220"
+  },
+  {
+   "key": "luke:sha:7a63ddc756dc065ed6e4",
+   "insertBefore": "luke:sha:07024fc44d5380cbf8b6",
+   "priority": "low"
+  }
+ ],
+ "productCodeChanged": false
+}
