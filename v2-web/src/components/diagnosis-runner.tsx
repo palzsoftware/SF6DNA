@@ -472,6 +472,30 @@ const RESULT_PRACTICE: Record<string, { scene: string; observe: string; practice
   }
 };
 
+// 操作上の問題（input_issue）を選んだ課題は、反応や知識ではなく入力の確認を先に行う。採点は変わらない。
+const INPUT_ISSUE_PRACTICE: Record<string, { scene: string; observe: string; practice: string }> = {
+  anti_air: {
+    scene: "見えていたのに対空が出なかった場面",
+    observe: "リプレイで、飛びに気づいていたのに技が出なかった場面を探し、入力履歴で何が入っていたかを確認します。",
+    practice: "トレモで対空技のコマンドだけを繰り返し入力し、正しく出せる形を確認します。慣れたら、ダミーの前ジャンプ攻撃に合わせて出します。",
+  },
+  impact_response: {
+    scene: "インパクトが出なかった、または別の技が出た場面",
+    observe: "入力履歴で、インパクトの同時押しが成立していたかを確認します。",
+    practice: "トレモで、相手が動かない状態から、インパクトの入力だけを確実に出す練習をします。",
+  },
+  punish: {
+    scene: "確反だと分かっていたのに入らなかった場面",
+    observe: "入力履歴で、反撃技の入力が間に合っていたか、別の技が出ていないかを確認します。",
+    practice: "反撃に使う技の入力だけを、ガード後を想定してトレモで繰り返し練習します。",
+  },
+  defense: {
+    scene: "投げ抜けや無敵技が出なかった場面",
+    observe: "入力履歴で、投げ抜けやDリバーサルの入力が成立していたかを確認します。",
+    practice: "ダミーの起き攻めをレコードし、投げ抜けやDリバーサルの入力だけを確実に出す練習をします。",
+  },
+};
+
 function ResultList({ rows, label, diagnosis, answers }: {
   rows: Array<[string, number]>;
   label: string;
@@ -487,7 +511,11 @@ function ResultList({ rows, label, diagnosis, answers }: {
           ? [{ id: question.id, prompt: question.prompt, answer: option.label }] : [];
       });
       const tied = rows.filter(([, value]) => value === score).length > 1;
-      const task = label === "優先度" ? RESULT_PRACTICE[key] : undefined;
+      const inputIssue = diagnosis.questions.some((question) => {
+        const option = question.options.find((item) => item.id === answers[question.id]);
+        return option?.value === "input_issue" && Number(option.scorePayload[key]) > 0;
+      });
+      const task = label === "優先度" ? (inputIssue ? INPUT_ISSUE_PRACTICE[key] : undefined) ?? RESULT_PRACTICE[key] : undefined;
       return <li key={key} className="diagnosis-task-card">
         <header className="diagnosis-task-heading"><span className="diagnosis-task-symbol" aria-hidden="true">◎</span><div><p className="diagnosis-task-kicker">{task ? "今日の練習候補" : "回答から見えた傾向"}</p><h3>{axisLabel(key)}</h3></div></header>
         {task ? <div className="diagnosis-task-plan"><section><h4>リプレイで確認すること</h4><strong>{task.scene}</strong><p>{task.observe}</p></section><section><h4>トレモで最初に試すこと</h4><p>{task.practice}</p><p className="diagnosis-task-goal">目標：場面を1つ確認して、次に試す対応を1つ決めたら、今日の15分練習へ進みましょう。</p></section></div> : null}

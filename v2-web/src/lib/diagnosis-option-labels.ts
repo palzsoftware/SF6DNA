@@ -80,12 +80,31 @@ export const SELF_CHECK_LABELS: Record<string, Labels> = {
   },
 };
 
+// 5区分化（V71）：操作上の問題（コマンドミス・入力の暴発など）を、反応不足・知識不足と分けて選べる質問。
+// 得点は既存の weak と同じ（score_payload は DB 側で weak と同値）。原因は option.value = "input_issue" で区別する。
+export const INPUT_ISSUE_VALUE = "input_issue";
+export const INPUT_ISSUE_LABELS: Record<string, string> = {
+  anti_air: "飛びは見えているのに、コマンドをミスして対空が出ないことがある",
+  impact_response: "インパクトを返そうとして、入力ミスや暴発で出ないことがある",
+  punish: "確反だと分かっていても、入力が間に合わず取りこぼす",
+  defense: "投げ抜けやDリバーサルを入力しても、ミスで出ないことがある",
+};
+// 操作上の問題の選択肢が別にあるとき、weak は「反応・判断が間に合わない」側に限定した文にする。
+export const WEAK_WHEN_INPUT_ISSUE_LABELS: Record<string, string> = {
+  anti_air: "飛びへの反応が遅れて、ほとんど落とせない",
+  impact_response: "反応が間に合わず、インパクトをよく食らってしまう",
+  punish: "確反になる技を知らない、または反撃がほとんど間に合わない",
+  defense: "ガード一辺倒で、投げや連係を食らい続けてしまう",
+};
+
 const SELF_CHECK_VALUES: readonly string[] = ["good", "sometimes", "weak", "unknown"];
 
 /** 質問のスコア項目（例: anti_air）と value から、実戦向けの回答文を返す。対応が無ければ元の label をそのまま返す。 */
-export function conciseOptionLabel(scorePayload: Record<string, number>, value: string, fallback: string): string {
-  if (!SELF_CHECK_VALUES.includes(value)) return fallback;
+export function conciseOptionLabel(scorePayload: Record<string, number>, value: string, fallback: string, hasInputIssueOption = false): string {
   const key = Object.keys(scorePayload)[0];
+  if (value === INPUT_ISSUE_VALUE) return (key && INPUT_ISSUE_LABELS[key]) || fallback;
+  if (!SELF_CHECK_VALUES.includes(value)) return fallback;
+  if (value === "weak" && hasInputIssueOption && key && WEAK_WHEN_INPUT_ISSUE_LABELS[key]) return WEAK_WHEN_INPUT_ISSUE_LABELS[key];
   const labels = key ? SELF_CHECK_LABELS[key] : undefined;
   return labels ? labels[value as SelfCheckValue] : fallback;
 }

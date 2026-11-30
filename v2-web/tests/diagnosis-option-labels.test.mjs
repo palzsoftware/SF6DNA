@@ -44,7 +44,7 @@ test("Labels are resolved by score key and value; unknown inputs keep the origin
 
 test("Diagnosis loader changes only the label; id, value, scorePayload and order stay as stored", () => {
   const loader = readFileSync(new URL("../src/lib/diagnosis.ts", import.meta.url), "utf8");
-  assert.match(loader, /label: conciseOptionLabel\(scorePayload, String\(option\.value\), String\(option\.label\)\)/);
+  assert.match(loader, /label: conciseOptionLabel\(scorePayload, String\(option\.value\), String\(option\.label\), /);
   assert.match(loader, /value: String\(option\.value\),/);
   assert.match(loader, /scorePayload,\n/);
   assert.match(loader, /displayOrder: Number\(option\.display_order \?\? 0\)/);
@@ -55,4 +55,30 @@ test("Runner shows the options before the long help text", () => {
   const options = runner.indexOf('className="diagnosis-options"');
   const help = runner.indexOf("diagnosis-help");
   assert.ok(options > 0 && help > options, "help text must follow the answer options");
+});
+
+test("5-way: input_issue gets its own cause label for the four questions, scoring fields untouched", () => {
+  const { INPUT_ISSUE_VALUE, INPUT_ISSUE_LABELS, WEAK_WHEN_INPUT_ISSUE_LABELS } = loaded.exports;
+  assert.equal(INPUT_ISSUE_VALUE, "input_issue");
+  assert.deepEqual(Object.keys(INPUT_ISSUE_LABELS).sort(), ["anti_air", "defense", "impact_response", "punish"]);
+  assert.deepEqual(Object.keys(WEAK_WHEN_INPUT_ISSUE_LABELS).sort(), Object.keys(INPUT_ISSUE_LABELS).sort());
+  assert.match(INPUT_ISSUE_LABELS.anti_air, /コマンドをミス/);
+  // 操作上の問題がある質問では weak を「反応・判断」側に限定する。選択肢が無い（現行DB）ときは従来どおりの文。
+  assert.equal(conciseOptionLabel({ anti_air: 2 }, "weak", "x", true), WEAK_WHEN_INPUT_ISSUE_LABELS.anti_air);
+  assert.equal(conciseOptionLabel({ anti_air: 2 }, "weak", "x", false), SELF_CHECK_LABELS.anti_air.weak);
+  assert.equal(conciseOptionLabel({ anti_air: 2 }, "input_issue", "DBの文"), INPUT_ISSUE_LABELS.anti_air);
+  assert.equal(conciseOptionLabel({ meter: 2 }, "input_issue", "DBの文"), "DBの文");
+  const all = new Set([INPUT_ISSUE_LABELS.anti_air, WEAK_WHEN_INPUT_ISSUE_LABELS.anti_air, SELF_CHECK_LABELS.anti_air.good, SELF_CHECK_LABELS.anti_air.sometimes, SELF_CHECK_LABELS.anti_air.unknown]);
+  assert.equal(all.size, 5, "anti_air has five distinct answers");
+});
+
+test("5-way: the loader passes the input_issue flag; the result guide branches on value only, not on score", () => {
+  const loader = readFileSync(new URL("../src/lib/diagnosis.ts", import.meta.url), "utf8");
+  assert.match(loader, /INPUT_ISSUE_VALUE/);
+  assert.match(loader, /options\.some\(\(item\) => String\(item\.value\) === INPUT_ISSUE_VALUE\)/);
+  const runner = readFileSync(new URL("../src/components/diagnosis-runner.tsx", import.meta.url), "utf8");
+  assert.match(runner, /INPUT_ISSUE_PRACTICE/);
+  assert.match(runner, /option\?\.value === "input_issue"/);
+  // 採点の加算式は変更なし
+  assert.ok(runner.includes("totals[key] = (totals[key] ?? 0) + Number(value || 0)"));
 });

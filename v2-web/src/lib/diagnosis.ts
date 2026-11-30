@@ -1,4 +1,4 @@
-import { conciseOptionLabel } from "@/lib/diagnosis-option-labels";
+import { INPUT_ISSUE_VALUE, conciseOptionLabel } from "@/lib/diagnosis-option-labels";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import type { DiagnosisDefinition, DiagnosisQuestion } from "@/types/diagnosis";
 
@@ -73,7 +73,7 @@ export async function getDiagnosisBySlug(slug: string): Promise<DiagnosisDefinit
           return {
             id: String(option.id),
             // 表示文のみ質問ごとの実戦向け文言に差し替える。id・value・scorePayload は変更しない。
-            label: conciseOptionLabel(scorePayload, String(option.value), String(option.label)),
+            label: conciseOptionLabel(scorePayload, String(option.value), String(option.label), options.some((item) => String(item.value) === INPUT_ISSUE_VALUE)),
             value: String(option.value),
             scorePayload,
             displayOrder: Number(option.display_order ?? 0),

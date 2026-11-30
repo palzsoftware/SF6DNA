@@ -149,7 +149,7 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V41：検索リンク生成の2行＋補助関数のみ変更（11be0977… → e14010e5…）。変更範囲は下の「Aの案内原稿…」テストが基準版34051280…との一致で別途固定している。
   // A V43（承認済み）：傾向12軸の説明部品の挿入（import 1行＋表示2か所）。A V45：履歴ボタンを SaveAwareHistoryLink に置換（import 1行＋2か所）。下の「Aの案内原稿…」テストで除去後の一致を固定。
   // V70（ユーザー承認）：補足文を選択肢の下へ移動、結果ページの案内文を課題ごとの文章に書き直し（表示のみ）。
-  'src/components/diagnosis-runner.tsx': '598d16293c1a59ba0dcdd6190385a6c02438bdb959979a7ea4e4e42eae017618',
+  'src/components/diagnosis-runner.tsx': 'afae8863ddbf33fac7682351485ac5bc4651a59c9334bd40f52f84cdd11035fb',
   // A V43（承認待ち）：初心者向け補足 PracticeBeginnerGoalNote の挿入のみ（import 1行＋表示1行）。
   // V70（ユーザー承認）：見出しと並び順の変更、タイマー注意書きの折りたたみ（表示のみ）。
   'src/components/daily-training-quality-card.tsx': 'ed584e3b728644a65e72ce4e0dbbbf2452fe01cfc7472d3e92ae718ebd976fea',
@@ -161,9 +161,10 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   'src/lib/daily-training-quality.ts': '87add697c763db20f0f73291362aca9f71ea85c9cd1263a2c179f4bfb4598cd7',
   'src/lib/daily-training-details.ts': 'dc8b714321d5351a582cb6506ce8038343765cec5edb0b78a9a45ab02462a059',
   // V70（ユーザー承認）：自己評価型の回答文の表示専用の対応表。id・value・scorePayload・並び順は変更しない。
-  'src/lib/diagnosis-option-labels.ts': '55bdc756d4911e184a3b194028637f15af9ff4762d09532936763eee212c6ab4',
+  'src/lib/diagnosis-option-labels.ts': '8ad83c9cf8924e27eb8a244eddcb55b20743ab74e0bd309a098a22d2b953cf6e',
+  // V71：5区分化（input_issue）の表示・結果ガイド分岐を追加（採点の加算式・id・value・scorePayloadは不変）。
   // V70：選択肢の label だけを対応表で差し替える1か所の変更（採点・保存は同一）。
-  'src/lib/diagnosis.ts': '43e95d99bd0bf3aad7f282cebc8f60b1eb647c4340400a692356f66bb03fa2c5',
+  'src/lib/diagnosis.ts': '664452589fc1f04fce5b0485b805d756625506f1b62de80609a5c3ec3198129c',
   'src/components/daily-training-setup-guide.tsx': 'abacf5b7b2479ce862c6868bf02feb30034814cf173c0cbe08d13ee0d6160af9',
   'src/lib/diagnosis-axis-labels.ts': '08cdfb16e77dcca105ac1b168cb823c54510429740999c62142401526d5c5b32',
   'src/lib/diagnosis-history-cloud.ts': '9d0e7c79c21c23718040d045cf1317404bef9de23123daf16a91dab045e7d82b',
