@@ -411,59 +411,59 @@ function DiagnosisSession({ diagnosis, ownerContext }: {
 
 const RESULT_PRACTICE: Record<string, { scene: string; observe: string; practice: string }> = {
   "anti_air": {
-    "scene": "相手のジャンプを見た場面",
-    "observe": "飛び込みを受けた直前、自分が技を出していたか、地上で待っていたかを確認します。",
-    "practice": "相手のジャンプをレコードに記録し、自分が動ける状態で対空を出せるか試します。"
+    "scene": "相手の飛びを食らった場面",
+    "observe": "リプレイで、飛びを食らう直前に自分が何をしていたか（技を振っていた・ガードしていた・何もしていなかった）を確認します。",
+    "practice": "トレモでダミーの前ジャンプ攻撃をレコードして再生し、決めた対空技で落とす練習から始めます。"
   },
   "drive_rush_defense": {
-    "scene": "ラッシュから触られた場面",
-    "observe": "ラッシュが始まった距離と、そのとき自分が押していた技を確認します。",
-    "practice": "同じ距離のラッシュをレコードに記録し、ガードする場合と技で止める場合を比べます。"
+    "scene": "ラッシュで距離を詰められた場面",
+    "observe": "ラッシュを受けた距離と、そのとき自分が押していたボタンを確認します。",
+    "practice": "ダミーのラッシュと続く打撃をレコードし、ガードで受ける場合と、技で止める場合を比べます。"
   },
   "impact_response": {
-    "scene": "インパクトを受けた直前",
-    "observe": "自分が技の動作中だったか、何もしていない状態だったかを確認します。",
-    "practice": "動ける状態でインパクトを返す練習から始め、使った技から返せるかも別に試します。"
+    "scene": "インパクトを食らった場面",
+    "observe": "食らう直前に、自分が技を出していたのか、動ける状態だったのかを確認します。",
+    "practice": "ダミーにインパクトをレコードして、見てから返す練習をします。慣れたら通常技も記録してランダム再生にし、誤反応しないか試します。"
   },
   "punish": {
     "scene": "相手の技をガードした直後",
-    "observe": "自分の反撃が間に合ったか、相手にガードされたかを確認します。",
-    "practice": "同じ技をガードする状況を再現し、反撃が確定する技を1つ探します。"
+    "observe": "反撃が間に合わなかったのか、そもそも確反になる技ではなかったのかを確認します。",
+    "practice": "同じ技をダミーに再生してガードし、確反になる技を1つ探して、決める練習をします。"
   },
   "defense": {
-    "scene": "起き上がりに攻撃を受けた場面",
-    "observe": "ガード・投げ抜け・技出しのどれを選び、相手の何に負けたかを確認します。",
-    "practice": "相手の攻めを1つレコードに記録し、まず打撃をガードする練習から試します。"
+    "scene": "起き上がりに攻撃を食らった場面",
+    "observe": "起き上がりで、ガード・投げ抜け・無敵技のどれを選び、相手の何に負けたかを確認します。",
+    "practice": "ダミーの起き攻めを1つレコードし、まず打撃をガードする練習から始めます。"
   },
   "offense": {
-    "scene": "自分の攻めが止まった場面",
-    "observe": "相手がガード・技出し・後退のどれで対応したかを確認します。",
-    "practice": "相手の対応をレコードに記録し、それに対して使う攻めを1つ試します。"
+    "scene": "攻めを止められた場面",
+    "observe": "相手がガード・技・後退のどれで対応したかを確認します。",
+    "practice": "ダミーの守りをレコードし、それに通る攻め（打撃・投げ・シミー）を1つ試します。"
   },
   "meter": {
-    "scene": "ゲージを使った場面",
-    "observe": "使う直前の残量と、その使用でダメージ・位置・守りの何を得たかを確認します。",
-    "practice": "同じ場面をゲージ使用あり・なしで試し、残量と結果を比べます。"
+    "scene": "ゲージを使った場面、または使わなかった場面",
+    "observe": "使う前のDゲージとSAゲージの残りと、使ったことでダメージ・画面端への運び・起き攻めのどれを得られたかを確認します。バーンアウトしていないかも見ましょう。",
+    "practice": "同じ場面を、ゲージを使う場合と使わない場合で試し、得られるものを比べます。"
   },
   "matchup": {
-    "scene": "同じ相手の技に困った場面",
-    "observe": "技名、距離、ガードしたか当たったかを1つ記録します。",
-    "practice": "その技をレコードに記録し、ガード後に反撃できるか、距離を取れるか試します。"
+    "scene": "同じ相手の技に何度も困った場面",
+    "observe": "技の名前、距離、ガードしたのか食らったのかを1つ記録します。",
+    "practice": "その技をダミーにレコードし、ガード後に反撃できるか、距離を取れば避けられるかを試します。"
   },
   "execution": {
-    "scene": "コンボや起き攻めが途切れた場面",
-    "observe": "入力履歴を見て、予定と違った入力・タイミングを1か所探します。",
-    "practice": "失敗したつなぎだけを切り出し、成功したら前後の動きを足します。"
+    "scene": "コンボやセットプレイが途切れた場面",
+    "observe": "入力履歴を見て、予定と違った入力やタイミングを1か所探します。",
+    "practice": "失敗したつなぎだけを切り出して練習し、安定したら前後の動きを足していきます。"
   },
   "neutral": {
-    "scene": "地上で相手の技に当たった場面",
+    "scene": "差し合いで相手の技を食らった場面",
     "observe": "前進中・技を出す前後・後退中のどこで当たったかを確認します。",
-    "practice": "同じ距離と相手の技を再現し、歩いてガードする位置を試します。"
+    "practice": "同じ距離と相手の技を再現し、歩いてガードする位置や、差し返せる間合いを試します。"
   },
   "corner_defense": {
     "scene": "画面端でダメージを受けた直前",
-    "observe": "自分が「技を出した・ジャンプした・ガードしていた」のどれだったか、相手の行動と一緒に確認します。",
-    "practice": "技を出して相手の打撃に負けていた場合は、その攻めをレコードに記録してガードする練習を試します。"
+    "observe": "自分が技を出した・ジャンプした・ガードしていたのどれだったかを、相手の行動と一緒に確認します。",
+    "practice": "技を出して相手の打撃に負けていた場合は、その攻めをレコードして、ガードで受ける練習から試します。"
   },
   "decision": {
     "scene": "同じ相手の行動を2回受けた場面",
@@ -490,7 +490,7 @@ function ResultList({ rows, label, diagnosis, answers }: {
       const task = label === "優先度" ? RESULT_PRACTICE[key] : undefined;
       return <li key={key} className="diagnosis-task-card">
         <header className="diagnosis-task-heading"><span className="diagnosis-task-symbol" aria-hidden="true">◎</span><div><p className="diagnosis-task-kicker">{task ? "今日の練習候補" : "回答から見えた傾向"}</p><h3>{axisLabel(key)}</h3></div></header>
-        {task ? <div className="diagnosis-task-plan"><section><h4>まず確認すること</h4><strong>{task.scene}</strong><p>{task.observe}</p></section><section><h4>最初に試す練習</h4><p>{task.practice}</p><p className="diagnosis-task-goal">確認の目安：場面を1つ記録し、次に試す対応を1つ決められたら、今日の練習へ進みましょう。</p></section></div> : null}
+        {task ? <div className="diagnosis-task-plan"><section><h4>リプレイで確認すること</h4><strong>{task.scene}</strong><p>{task.observe}</p></section><section><h4>トレモで最初に試すこと</h4><p>{task.practice}</p><p className="diagnosis-task-goal">目標：場面を1つ確認して、次に試す対応を1つ決めたら、今日の15分練習へ進みましょう。</p></section></div> : null}
         <details className="diagnosis-task-details"><summary>{label === "優先度" ? "選ばれた理由・回答を見る" : "この傾向の理由・回答を見る"}</summary>
         <p className="diagnosis-result-reason"><strong>{label === "優先度" ? "練習候補に選ばれた理由" : "この傾向が出た理由"}</strong></p>
         <p>次の回答が、この項目の診断点に加算されています。</p>

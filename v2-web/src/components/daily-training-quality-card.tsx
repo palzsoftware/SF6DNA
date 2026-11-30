@@ -126,7 +126,11 @@ export function DailyTrainingQualityCard({ item, index, anchorId, expanded, comp
     <div id={panelId} hidden={!expanded} className={styles.body}>
       {expanded ? <>
         <div className={styles.taskLead}><section><h3>今日やること</h3><p className={styles.action}>{guide?.action ?? item.title}</p></section>
-          <p>準備を済ませて計測を開始し、下の手順を一つずつ試しましょう。</p></div>
+          <p>トレモの準備をしてから計測を始め、練習の進め方に沿って試しましょう。</p></div>
+        <div className={styles.practiceContent}>
+        <section><h3>練習の目的</h3><p>{item.detail.why}</p></section>
+        <section><h3>トレーニングモードの設定</h3><Lines lines={item.detail.setup} /></section>
+        {guide?.hold.length ? <p className={styles.caution}>確認できていない設定があります。確認できない設定は使わず、単独の動作や入力の確認までにとどめてください。</p> : null}
         <section className={styles.timer} aria-label={`${item.title}の5分タイマー`}>
           <div className={styles.timerMain}>
             <div className={styles.timerDisplay}>
@@ -159,31 +163,27 @@ export function DailyTrainingQualityCard({ item, index, anchorId, expanded, comp
             <button type="button" disabled={!enabled || complete || !soundEnabled} onClick={playSound}>音を試聴する</button>
           </div>
           <p className={styles.note} role="status">{soundMessage || "5分経過時に短い音でお知らせします。音量は端末側で調整してください。"}</p>
-          <p className={styles.note}>計測はこの画面内だけです。閉じると一時停止し、再読込するとリセットされます。時間が経っても練習完了や目標達成は自動記録されません。画面ロックやブラウザの省電力動作中は、音の通知が遅れたり鳴らない場合があります。</p>
+          <details className={styles.note}><summary>タイマーについて</summary><p>計測はこの画面の中だけで行います。画面を閉じると一時停止し、再読み込みするとリセットされます。5分が過ぎても、練習の完了は自動では記録されません。画面ロックや省電力モード中は、終了音が遅れたり鳴らなかったりすることがあります。</p></details>
         </section>
-        <div className={styles.practiceContent}>
-        <section><h3>練習の目的</h3><p>{item.detail.why}</p></section>
-        <section><h3>準備する内容</h3><Lines lines={item.detail.setup} /></section>
-        {guide?.hold.length ? <p className={styles.caution}>条件確認が必要です。確認できない設定は使わず、単独の動作・入力の確認までで区切れます。</p> : null}
-        <section><h3>成功の目安</h3><Lines lines={item.detail.successCondition} />{item.detail.successCondition.length > 0 ? <p className={styles.note}>数値は練習用の仮目標です。準備済みの条件で難しければ単純な練習に戻してください。達成までの延長は不要です。</p> : null}</section>
-        <PracticeBeginnerGoalNote focus={item.id.split(":").pop()} />
-        <section><h3>5分間の練習手順</h3><ol className={styles.steps}>
+        <section><h3>練習の進め方</h3><ol className={styles.steps}>
           <li><strong>0〜1分</strong><Lines lines={item.detail.minute01} /></li>
           <li><strong>1〜3分</strong><Lines lines={item.detail.minute13} /></li>
           <li><strong>3〜5分</strong><Lines lines={item.detail.minute35} /></li>
         </ol></section>
-        <section><h3>次の対戦で意識すること</h3><p className={styles.action}>{item.detail.matchFocus[0] ?? "この項目の説明は保存されていません。"}</p></section>
-        <details><summary>詳しい設定・理由・つまずき・難易度調整</summary>
-          <section><h3>詳しいトレモ設定方法</h3>{guide ? <Lines lines={guide.details} /> : <p>保存時点の説明を表示しています。現在のメニューへ自動置換しません。</p>}</section>
+        <section><h3>この練習の目標</h3><Lines lines={item.detail.successCondition} />{item.detail.successCondition.length > 0 ? <p className={styles.note}>数字は練習用の目安です。難しいときは、もっと単純な形に戻してください。達成するまで続ける必要はありません。</p> : null}</section>
+        <PracticeBeginnerGoalNote focus={item.id.split(":").pop()} />
+        <section><h3>実戦で意識すること</h3><p className={styles.action}>{item.detail.matchFocus[0] ?? "この項目の説明は保存されていません。"}</p></section>
+        <details><summary>詳しい設定・理由・失敗しやすい点・難易度の調整</summary>
+          <section><h3>トレモの詳しい設定</h3>{guide ? <Lines lines={guide.details} /> : <p>保存時点の説明を表示しています。現在のメニューへ自動置換しません。</p>}</section>
           <section><h3>この練習が必要な理由</h3><p>{guide?.reason ?? item.detail.why}</p></section>
-          <section><h3>よくある失敗</h3><Lines lines={item.detail.commonFailure} /></section>
-          <section><h3>失敗時の改善方法・難易度調整</h3><Lines lines={item.detail.adjustment} /></section>
-          {guide?.hold.length ? <section><h3>設定を確認できていない範囲</h3><Lines lines={guide.hold} /></section> : null}
-          <section><h3>補足・参考資料</h3><p>レコードは相手の動きを記録して再生する機能です。ボタン配置や設定の違いは、お使いの機種の案内で確認してください。</p><a href="https://game.capcom.com/manual/SF6/ja/switch2/page/8/6" target="_blank" rel="noopener noreferrer">CAPCOM公式：レコード設定（Switch 2版）</a></section>
+          <section><h3>練習のコツ（失敗しやすい点）</h3><Lines lines={item.detail.commonFailure} /></section>
+          <section><h3>うまくいかないときの調整</h3><Lines lines={item.detail.adjustment} /></section>
+          {guide?.hold.length ? <section><h3>確認できていない設定</h3><Lines lines={guide.hold} /></section> : null}
+          <section><h3>参考資料</h3><p>レコードは、ダミーの動きを記録して再生する機能です。ボタン配置や設定の違いは、お使いの機種の公式案内で確認してください。</p><a href="https://game.capcom.com/manual/SF6/ja/switch2/page/8/6" target="_blank" rel="noopener noreferrer">CAPCOM公式：レコード設定（Switch 2版）</a></section>
         </details>
         <DailyTrainingReferences detail={item.detail} />
         </div>
-        <p className={styles.note}>取り組みを終えたら、目標未達でも完了にできます。目標の達成状況は保存しません。完了・取消は既存の保存処理で扱います。</p>
+        <p className={styles.note}>取り組みを終えたら、目標に届かなくても完了にできます。目標を達成できたかどうかは記録しません。</p>
         <button className={styles.complete} type="button" disabled={!enabled} onClick={() => { cancelSound(); setTimer(previous => pauseTrainingTimer(previous, performance.now())); onComplete(); }}>{complete ? "完了を取り消す" : "この練習を完了にする"}</button>
       </> : null}
     </div>

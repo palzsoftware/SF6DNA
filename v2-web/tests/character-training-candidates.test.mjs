@@ -148,11 +148,20 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // 2026-11-25: Aの案内原稿（SF6DNA_DIAG_TRAINING_UX_DRAFT_20261125 の A1〜A4）を表示だけで追加。質問・選択肢・採点・推薦・保存は不変。
   // V41：検索リンク生成の2行＋補助関数のみ変更（11be0977… → e14010e5…）。変更範囲は下の「Aの案内原稿…」テストが基準版34051280…との一致で別途固定している。
   // A V43（承認済み）：傾向12軸の説明部品の挿入（import 1行＋表示2か所）。A V45：履歴ボタンを SaveAwareHistoryLink に置換（import 1行＋2か所）。下の「Aの案内原稿…」テストで除去後の一致を固定。
-  'src/components/diagnosis-runner.tsx': '1c91114cf3cedb43b26f45499cea5f7abeb03801f522a8a91a00e1dda5e81c53',
+  // V70（ユーザー承認）：補足文を選択肢の下へ移動、結果ページの案内文を課題ごとの文章に書き直し（表示のみ）。
+  'src/components/diagnosis-runner.tsx': '598d16293c1a59ba0dcdd6190385a6c02438bdb959979a7ea4e4e42eae017618',
   // A V43（承認待ち）：初心者向け補足 PracticeBeginnerGoalNote の挿入のみ（import 1行＋表示1行）。
-  'src/components/daily-training-quality-card.tsx': '418e24c16ff08fd57da13056673a082a19b1b2a8e93ad1476f97ce3a4e115bd8',
+  // V70（ユーザー承認）：見出しと並び順の変更、タイマー注意書きの折りたたみ（表示のみ）。
+  'src/components/daily-training-quality-card.tsx': 'ed584e3b728644a65e72ce4e0dbbbf2452fe01cfc7472d3e92ae718ebd976fea',
   'src/components/diagnosis-guide-notes.tsx': '110131293b8cec73c8adacce42d28d05cea4efe20f9e0b6a422f561c49dc6432',
-  'src/components/daily-training-planner.tsx': '719cab0e7e48bfbdea071ba9066a8b6aa03765920813ffc252db9d0efc288329',
+  // V70（ユーザー承認）：保存先の説明文の書き換え（表示のみ）。
+  'src/components/daily-training-planner.tsx': '9e3014206f94d03a1e1ff797fa00e7b428a81d5631a025c06420530c947939d5',
+  // V70（ユーザー承認）：成功条件の文章の書き直し（回数・割合の目標値は変更なし）。
+  'src/lib/daily-training-details.ts': 'dc8b714321d5351a582cb6506ce8038343765cec5edb0b78a9a45ab02462a059',
+  // V70（ユーザー承認）：自己評価型の回答文の表示専用の対応表。id・value・scorePayload・並び順は変更しない。
+  'src/lib/diagnosis-option-labels.ts': '55bdc756d4911e184a3b194028637f15af9ff4762d09532936763eee212c6ab4',
+  // V70：選択肢の label だけを対応表で差し替える1か所の変更（採点・保存は同一）。
+  'src/lib/diagnosis.ts': '43e95d99bd0bf3aad7f282cebc8f60b1eb647c4340400a692356f66bb03fa2c5',
   'src/components/daily-training-setup-guide.tsx': 'abacf5b7b2479ce862c6868bf02feb30034814cf173c0cbe08d13ee0d6160af9',
   'src/lib/diagnosis-axis-labels.ts': '08cdfb16e77dcca105ac1b168cb823c54510429740999c62142401526d5c5b32',
   'src/lib/diagnosis-history-cloud.ts': '9d0e7c79c21c23718040d045cf1317404bef9de23123daf16a91dab045e7d82b',
@@ -196,17 +205,20 @@ test('Aの案内原稿の反映は表示の追加だけ（取り除くと承認�
     // A V45（修正案A）：履歴ボタンを保存状態つきの表示部品に置き換えた2か所を、元のリンクに戻す（表示のみ）。
     .replace('import { SaveAwareHistoryLink } from "./save-aware-history-link";\n', '')
     .split('<SaveAwareHistoryLink status={databaseSaveStatus} guest={currentOwner === "guest"} />').join('<Link className="button-secondary" href="/diagnosis/history">診断履歴を見る</Link>');
-  // 34051280… = 承認済みの診断履歴の表示修正だけを当てた版（採点・保存はこの版と同一）。
-  assert.equal(sha(runner), '34051280930a06669cf0406a4e67a0c29a1e5d4672682559f936f12b5ac7a81f');
-  const planner = read('src/components/daily-training-planner.tsx')
-    .replace('import { DailyTrainingSetupGuide } from "./daily-training-setup-guide";\n', '')
-    .replace('\n      <DailyTrainingSetupGuide fromDiagnosis={!checkingHistory && (plan.source === "diagnosis_link" || plan.source === "local_diagnosis")} />', '');
-  assert.equal(planner, lf(git('show', `${DIAGNOSIS_BASE}:./src/components/daily-training-planner.tsx`)) + '\n');
-  // A V43：練習カードへの初心者向け補足の挿入（表示のみ）を取り除くと基準コミットと一致する。
-  const card = read('src/components/daily-training-quality-card.tsx')
-    .replace('import { PracticeBeginnerGoalNote } from "./practice-beginner-goal-note";\n', '')
-    .replace('\n        <PracticeBeginnerGoalNote focus={item.id.split(":").pop()} />', '');
-  assert.equal(card, lf(git('show', `${DIAGNOSIS_BASE}:./src/components/daily-training-quality-card.tsx`)) + '\n');
+  // V70：表示文の変更後も、採点・保存・通信の契約が変わっていないことを直接検査する（承認済みの版のハッシュは上の表で固定）。
+  const runnerNow = read('src/components/diagnosis-runner.tsx');
+  assert.ok(runnerNow.includes("totals[key] = (totals[key] ?? 0) + Number(value || 0)"));
+  assert.match(runnerNow, /scorePayload/);
+  assert.ok(runnerNow.includes('supabase.rpc("save_diagnosis_result_with_answers"'));
+  assert.match(runnerNow, /databaseSaveInFlight/);
+  assert.match(runnerNow, /aria-pressed=\{selected === option\.id\}/);
+  assert.match(read('src/lib/diagnosis.ts'), /value: String\(option\.value\),/);
+  assert.match(read('src/lib/diagnosis.ts'), /scorePayload,\n/);
+  const cardNow = read('src/components/daily-training-quality-card.tsx');
+  assert.match(cardNow, /onComplete\(\)/);
+  assert.match(cardNow, /resetTrainingTimer/);
+  assert.match(cardNow, /PracticeBeginnerGoalNote/);
+  assert.doesNotMatch(cardNow, /localStorage|fetch\(|supabase/);
   // 新しい表示部品は保存・採点・通信を持たない。
   for (const f of ['src/components/diagnosis-guide-notes.tsx', 'src/components/daily-training-setup-guide.tsx', 'src/components/style-axis-guide-notes.tsx', 'src/components/practice-beginner-goal-note.tsx', 'src/components/save-aware-history-link.tsx']) {
     assert.doesNotMatch(read(f), /useState|useEffect|localStorage|fetch\(|supabase|scorePayload|setAnswers|saveDiagnosis/, f);

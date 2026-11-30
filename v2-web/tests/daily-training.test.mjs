@@ -190,7 +190,7 @@ test("combo practice uses current R4 safe generic content and a provisional eigh
   const detail = plan("diagnosis_link", "execution").items[0].detail;
   const text = JSON.stringify(detail);
   assert.match(text, /成立確認済みの短いコンボ/);
-  assert.match(text, /左右合計10回中8回/);
+  assert.match(text, /左右合計10回のうち8回/);
   assert.match(text, /連続成功は必須にしません/);
   assert.doesNotMatch(text, /リュウ|JPなら|ルーク|キャミィ|屈大P/);
 });

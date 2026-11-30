@@ -177,7 +177,7 @@ function DailyTrainingPlannerOwned({ dateKey, request, context, sessionId = null
         {!session ? <button className="button-primary" type="button" disabled={!loaded || checkingHistory || saving || !isCurrent()} onClick={start}>このメニューで練習を始める</button> : <span>{completed ? "15分完了" : `${activeCompletedIds.size} / 3 完了・残り ${15 - completeMinutes}分`}</span>}
         <Link className="button-secondary" href="/me/training/history">練習履歴を見る</Link>
       </div>
-      <p className="muted" role="status">{!loaded ? "保存した練習を読み込んでいます。" : saving ? "練習を保存しています。" : notice || (session ? "保存した練習の続きです。" : "このブラウザの利用者別領域へ保存します。別端末とは同期しません。")}</p>
+      <p className="muted" role="status">{!loaded ? "保存した練習を読み込んでいます。" : saving ? "練習を保存しています。" : notice || (session ? "保存した練習の続きです。" : "練習の記録は、このブラウザに保存されます。ほかの端末とは同期しません。")}</p>
       {session && notice.includes("保存できませんでした") ? <button className="button-secondary" type="button" disabled={saving || !isCurrent()} onClick={() => { if (pending.current) void persist(pending.current, session); }}>再度保存する</button> : null}
       {!checkingHistory && plan.source === "default" && (context.state === "unavailable" || local.unavailable) ? <p>{context.state === "unavailable" ? (local.unavailable ? "診断履歴と対戦の課題を読み込めなかったため、基本メニューを表示しています。" : "対戦の課題を読み込めなかったため、基本メニューを表示しています。") : "診断履歴を読み込めなかったため、基本メニューを表示しています。"}</p> : null}
     </section>

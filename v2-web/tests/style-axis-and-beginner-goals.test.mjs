@@ -61,7 +61,7 @@ test("15分練習：回数型10種・説明型5種の区分は既存の仮目標
   // 回数型は既存の仮目標が「10回中7〜8回」。初心者向けの目安（10回中5回）はそれより低い前段だけ。
   for (const key of countKeys) {
     const block = src.slice(src.indexOf(`\n  ${key}: {`) >= 0 ? src.indexOf(`\n  ${key}: {`) : src.indexOf(`\n  "${key}": {`));
-    assert.match(block.slice(0, 4000), /10回中[78]回/, `${key} の既存仮目標`);
+    assert.match(block.slice(0, 4000), /10回(中|のうち)[78]回/, `${key} の既存仮目標`);
     assert.match(goals.PRACTICE_BEGINNER_GOALS[key].beginnerTarget, /10回中5回/);
   }
   assert.match(goals.BEGINNER_GOAL_NOTICE, /ゲーム公式の基準ではありません/);
