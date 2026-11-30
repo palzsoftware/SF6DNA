@@ -18,8 +18,19 @@ export function MobileGlobalMenu({ children }: { children: ReactNode }) {
       if (!menu?.open || !(event.target instanceof Node) || menu.contains(event.target)) return;
       menu.open = false;
     }
+    // Escape closes the open menu even when focus is outside it (the in-menu handler below already covers focus inside).
+    function closeOnDocumentEscape(event: globalThis.KeyboardEvent) {
+      const menu = menuRef.current;
+      if (event.key !== "Escape" || !menu?.open || event.defaultPrevented) return;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
     document.addEventListener("pointerdown", closeOnOutsidePointer);
-    return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
+    document.addEventListener("keydown", closeOnDocumentEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+      document.removeEventListener("keydown", closeOnDocumentEscape);
+    };
   }, []);
 
   function closeOnSelection(event: MouseEvent<HTMLDetailsElement>) {

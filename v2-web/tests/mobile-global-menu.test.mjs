@@ -127,3 +127,23 @@ test("tapping outside the open menu closes it; taps inside keep it open", () => 
     globalThis.Node = originalNode;
   }
 });
+
+test("V66: Escape closes the open menu even when focus is outside it, and returns focus to the summary", () => {
+  const s = setup();
+  const handlers = {};
+  const originalDocument = globalThis.document;
+  let focused = 0;
+  s.details.querySelector = () => ({ focus: () => { focused += 1; } });
+  globalThis.document = { addEventListener: (type, fn) => { handlers[type] = fn; }, removeEventListener: () => {} };
+  try {
+    const cleanup = s.effects[1].callback();
+    assert.equal(typeof handlers.keydown, "function");
+    // other keys, an already-handled event, and a closed menu are left alone
+    handlers.keydown({ key: "Enter", defaultPrevented: false }); assert.equal(s.details.open, true);
+    handlers.keydown({ key: "Escape", defaultPrevented: true }); assert.equal(s.details.open, true);
+    handlers.keydown({ key: "Escape", defaultPrevented: false });
+    assert.equal(s.details.open, false); assert.equal(focused, 1);
+    handlers.keydown({ key: "Escape", defaultPrevented: false }); assert.equal(focused, 1, "closed menu: no-op");
+    assert.equal(typeof cleanup, "function");
+  } finally { globalThis.document = originalDocument; }
+});
