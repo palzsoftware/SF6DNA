@@ -1,0 +1,805 @@
+[
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-eUBFauGCaCk",
+    "before": 2024,
+    "after": 2023
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-RBvuhXLPtAc",
+    "before": 2024,
+    "after": 2023
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-XcwdsAKa7ro",
+    "before": 2025,
+    "after": 2024
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-2HevZiGEqSM",
+    "before": 2025,
+    "after": 2024
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-R76O86rPyr0",
+    "before": 2025,
+    "after": 2024
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-fPRkfNkvZG8",
+    "before": 2025,
+    "after": 2024
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-vXv97xG8GbQ",
+    "before": 2025,
+    "after": 2024
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-NNN-8KdoeGo",
+    "before": 2025,
+    "after": 2024
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-KysNc1uI2YY",
+    "before": 2025,
+    "after": 2024
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-M4yEmSeqWhs",
+    "before": 2026,
+    "after": 2025
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-FXPMWKGZXG0",
+    "before": 2026,
+    "after": 2025
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-00Hx8VUK4fg",
+    "before": 2026,
+    "after": 2025
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-kCxKVd207oI",
+    "before": 2026,
+    "after": 2025
+  },
+  {
+    "op": "tournament_eventYear",
+    "key": "v54t-QBRDo9LVRFs",
+    "before": 2026,
+    "after": 2025
+  },
+  {
+    "op": "title",
+    "key": "v56-WNOvqbrpEJE-mai",
+    "before": "ストリートファイター6_20260909105515",
+    "after": "Street Fighter 6　不知火舞でランクマッチ　プラチナ⭐　Mai Rankmatch play Platinum rank☆　ACT12で復帰したところ！"
+  },
+  {
+    "op": "title",
+    "key": "v56-VvQjBUQQA-Q-jp",
+    "before": "【スト6】翔JPの上手さに改めて驚くウメハラ・名古屋NTPOJAメンバー全員とランクマで遭遇！【ストリートファイター6 梅原大吾】",
+    "after": "Daigo gets a reminder Kakeru's JP is a BEAST, then faces all of Nagoya NTPOJA!【Daigo Umehara】"
+  },
+  {
+    "op": "recharacter",
+    "key": "v56-GbpyGB5cxVI-lily",
+    "newKey": "v56-GbpyGB5cxVI-cammy",
+    "before": "lily",
+    "after": "cammy"
+  },
+  {
+    "op": "recharacter",
+    "key": "v56-hYP4-QTwZV0-lily",
+    "newKey": "v56-hYP4-QTwZV0-cammy",
+    "before": "lily",
+    "after": "cammy"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-xiTIXpl2ZwY-jp",
+    "row": {
+      "key": "v56-xiTIXpl2ZwY-jp",
+      "characterSlug": "jp",
+      "youtubeId": "xiTIXpl2ZwY",
+      "title": "【スト6】ランクマで勝つ「秘訣」教えます！【コーチング】",
+      "channelName": "いおりチャンネル【スト6講座と対戦動画投稿】",
+      "sourceDate": "2026-11-15",
+      "category": "対戦",
+      "origin": "個人の攻略解説チャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要＋動画概要",
+      "caution": null,
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "durationSeconds": 679,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-JqbDGgaEo2Y-ken"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-xiTIXpl2ZwY-ken",
+    "row": {
+      "key": "v56-xiTIXpl2ZwY-ken",
+      "characterSlug": "ken",
+      "youtubeId": "xiTIXpl2ZwY",
+      "title": "【スト6】ランクマで勝つ「秘訣」教えます！【コーチング】",
+      "channelName": "いおりチャンネル【スト6講座と対戦動画投稿】",
+      "sourceDate": "2026-11-15",
+      "category": "対戦",
+      "origin": "個人の攻略解説チャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要＋動画概要",
+      "caution": null,
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "durationSeconds": 679,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-xiTIXpl2ZwY-jp"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-smFn4taLQZI-ryu",
+    "row": {
+      "key": "v56-smFn4taLQZI-ryu",
+      "characterSlug": "ryu",
+      "youtubeId": "smFn4taLQZI",
+      "title": "【ほぼ9割コレです】勝率が安定しない初〜中級者にありがちな敗因5選【スト6 / ストリートファイター6 / SF6】",
+      "channelName": "SmashlogTV - SF6",
+      "sourceDate": "2026-09-24",
+      "category": "解説",
+      "origin": "ゲームメディア",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 1144,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-9VSau9TdjqQ-ryu"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-pE0byE_7YuE-ken",
+    "row": {
+      "key": "v56-pE0byE_7YuE-ken",
+      "characterSlug": "ken",
+      "youtubeId": "pE0byE_7YuE",
+      "title": "【スト６】帰ってきたどぐらベガ！ 待望のDLC『ベガ』で初日最速ランクマに潜るプロゲーマー",
+      "channelName": "どぐら 生駒デビル",
+      "sourceDate": "2024-06-26",
+      "category": "対戦",
+      "origin": "選手・配信者本人のチャンネル（2024年の対戦動画）",
+      "playerSlug": "dogura",
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": "動画公開時点（2024年6月）の対戦です。現行バージョンとは性能・調整が異なる場合があります。",
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "durationSeconds": 884,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-savm_6r5mD0-chun-li"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-k8-EjndnyDs-e-honda",
+    "row": {
+      "key": "v56-k8-EjndnyDs-e-honda",
+      "characterSlug": "e-honda",
+      "youtubeId": "k8-EjndnyDs",
+      "title": "【激変】YEAR4バランス調整によるキャラランク変動予想【新・七強時代】【スト6 / ストリートファイター6 / SF6】",
+      "channelName": "SmashlogTV - SF6",
+      "sourceDate": "2026-08-19",
+      "category": "解説",
+      "origin": "ゲームメディア",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": "調整内容は動画公開時点のものです。現行バージョンと異なる場合があります。",
+      "contentCategories": [
+        "patch"
+      ],
+      "durationSeconds": 1604,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-XM-QJutcXco-ed"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-SjLjVBOvoVA-dhalsim",
+    "row": {
+      "key": "v56-SjLjVBOvoVA-dhalsim",
+      "characterSlug": "dhalsim",
+      "youtubeId": "SjLjVBOvoVA",
+      "title": "「30年の格ゲー人生の中で一番上手い」BlazとLeSharのレベルが高すぎるプレーに引退がよぎるマゴ【ストリートファイター6/EWC2025】",
+      "channelName": "マゴ /MAGO",
+      "sourceDate": "2025-08-24",
+      "category": "対戦",
+      "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
+      "playerSlug": "mago",
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。",
+      "contentCategories": [
+        "tournament"
+      ],
+      "durationSeconds": 1804,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-k8-EjndnyDs-e-honda"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-MDntlzkyrWY-jp",
+    "row": {
+      "key": "v56-MDntlzkyrWY-jp",
+      "characterSlug": "jp",
+      "youtubeId": "MDntlzkyrWY",
+      "title": "「ブランカは勝ちやすいから…」Menaだからこそ言えるブランカ使いへの辛口アドバイスに唸るももち【ストリートファイター6/ゼタスト】",
+      "channelName": "ももち / Momochi",
+      "sourceDate": "2026-11-27",
+      "category": "解説",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": "momochi",
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 1106,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-MDntlzkyrWY-blanka"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-2Q3em3brqro-blanka",
+    "row": {
+      "key": "v56-2Q3em3brqro-blanka",
+      "characterSlug": "blanka",
+      "youtubeId": "2Q3em3brqro",
+      "title": "【スト6】ACQUA選手が布教する、JPが最強の理由4選 // ACQUA × ハメコ。【ストリートファイター6】",
+      "channelName": "SmashlogTV - SF6",
+      "sourceDate": "2025-07-23",
+      "category": "対戦",
+      "origin": "ゲームメディア（2025年の過去大会）",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。",
+      "contentCategories": [
+        "tournament"
+      ],
+      "durationSeconds": 957,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-MDntlzkyrWY-jp"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-750VMf0Xlbw-lily",
+    "row": {
+      "key": "v56-750VMf0Xlbw-lily",
+      "characterSlug": "lily",
+      "youtubeId": "750VMf0Xlbw",
+      "title": "【スト6】Cキャミィ🐤ハイマス目指してランクマ！Part32⚡1286MR~【初見さん歓迎】",
+      "channelName": "りりー",
+      "sourceDate": "2026-09-22",
+      "category": "対戦",
+      "origin": "個人の攻略解説チャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要＋動画概要",
+      "caution": null,
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "durationSeconds": 16758,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-750VMf0Xlbw-cammy"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-jc9ceNEK2IQ-juri",
+    "row": {
+      "key": "v56-jc9ceNEK2IQ-juri",
+      "characterSlug": "juri",
+      "youtubeId": "jc9ceNEK2IQ",
+      "title": "調整から数日たった現在の所感を語るマゴさん【スト6/マゴ/切り抜き】",
+      "channelName": "2D神ちゃんねる【マゴ切り抜き】",
+      "sourceDate": "2026-08-10",
+      "category": "解説",
+      "origin": "公認切り抜きチャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": "調整内容は動画公開時点のものです。現行バージョンと異なる場合があります。",
+      "contentCategories": [
+        "patch"
+      ],
+      "durationSeconds": 1954,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-I80Ddi2TtZM-dee-jay"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-jc9ceNEK2IQ-lily",
+    "row": {
+      "key": "v56-jc9ceNEK2IQ-lily",
+      "characterSlug": "lily",
+      "youtubeId": "jc9ceNEK2IQ",
+      "title": "調整から数日たった現在の所感を語るマゴさん【スト6/マゴ/切り抜き】",
+      "channelName": "2D神ちゃんねる【マゴ切り抜き】",
+      "sourceDate": "2026-08-10",
+      "category": "解説",
+      "origin": "公認切り抜きチャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": "調整内容は動画公開時点のものです。現行バージョンと異なる場合があります。",
+      "contentCategories": [
+        "patch"
+      ],
+      "durationSeconds": 1954,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-jc9ceNEK2IQ-juri"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-J4UVwmG3PXY-juri",
+    "row": {
+      "key": "v56-J4UVwmG3PXY-juri",
+      "characterSlug": "juri",
+      "youtubeId": "J4UVwmG3PXY",
+      "title": "【スト6】地上戦で勝てない人は「技の使い分け」を知らない！【切り抜き】",
+      "channelName": "いおりチャンネル【スト6講座と対戦動画投稿】",
+      "sourceDate": "2026-11-23",
+      "category": "解説",
+      "origin": "個人の攻略解説チャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要＋動画概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 611,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-jc9ceNEK2IQ-lily"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-J4UVwmG3PXY-lily",
+    "row": {
+      "key": "v56-J4UVwmG3PXY-lily",
+      "characterSlug": "lily",
+      "youtubeId": "J4UVwmG3PXY",
+      "title": "【スト6】地上戦で勝てない人は「技の使い分け」を知らない！【切り抜き】",
+      "channelName": "いおりチャンネル【スト6講座と対戦動画投稿】",
+      "sourceDate": "2026-11-23",
+      "category": "解説",
+      "origin": "個人の攻略解説チャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要＋動画概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 611,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-J4UVwmG3PXY-juri"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-8IGu5enqfXY-jamie",
+    "row": {
+      "key": "v56-8IGu5enqfXY-jamie",
+      "characterSlug": "jamie",
+      "youtubeId": "8IGu5enqfXY",
+      "title": "【スト6】普段の3倍の視聴者に見られながらノリノリでコマ投げで遊ぶ男【なるお・ストリートファイター6】",
+      "channelName": "なるおのひとりでできるもん",
+      "sourceDate": "2025-05-30",
+      "category": "解説",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 594,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-F9-adAd2jMc-kimberly"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-XRH38In1lq8-jamie",
+    "row": {
+      "key": "v56-XRH38In1lq8-jamie",
+      "characterSlug": "jamie",
+      "youtubeId": "XRH38In1lq8",
+      "title": "【スト6】MR2400チャレンジで沼りすぎてコマ投げ海賊団を結成し所かまわず麦わら帽を被せていく男【なるお・ストリートファイター6】",
+      "channelName": "なるおのひとりでできるもん",
+      "sourceDate": "2025-07-18",
+      "category": "対戦",
+      "origin": "選手・配信者本人のチャンネル（2025年の対戦動画）",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": "動画公開時点（2025年7月）の対戦です。現行バージョンとは性能・調整が異なる場合があります。",
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "durationSeconds": 1469,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-8IGu5enqfXY-jamie"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-0KUk0LeoA9g-jamie",
+    "row": {
+      "key": "v56-0KUk0LeoA9g-jamie",
+      "characterSlug": "jamie",
+      "youtubeId": "0KUk0LeoA9g",
+      "title": "最近のキャラの強さ・評価について考えるどぐら【スト6/ストリートファイター6】【切り抜き】",
+      "channelName": "どぐらのちょっとええ感じ",
+      "sourceDate": "2025-09-29",
+      "category": "解説",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": "dogura",
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 481,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-WzxcfRT12Rw-jamie"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-0KUk0LeoA9g-rashid",
+    "row": {
+      "key": "v56-0KUk0LeoA9g-rashid",
+      "characterSlug": "rashid",
+      "youtubeId": "0KUk0LeoA9g",
+      "title": "最近のキャラの強さ・評価について考えるどぐら【スト6/ストリートファイター6】【切り抜き】",
+      "channelName": "どぐらのちょっとええ感じ",
+      "sourceDate": "2025-09-29",
+      "category": "解説",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": "dogura",
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 481,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-0KUk0LeoA9g-jamie"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-3yhHYTp9XH0-manon",
+    "row": {
+      "key": "v56-3yhHYTp9XH0-manon",
+      "characterSlug": "manon",
+      "youtubeId": "3yhHYTp9XH0",
+      "title": "使用キャラに飽きてきた人のために『面白いキャラ』を考えるマゴさん【スト6/マゴ/切り抜き】",
+      "channelName": "2D神ちゃんねる【マゴ切り抜き】",
+      "sourceDate": "2026-01-12",
+      "category": "解説",
+      "origin": "公認切り抜きチャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 482,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-LUYCGBfWrqE-kimberly"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-Q-_VnK-K2SY-jp",
+    "row": {
+      "key": "v56-Q-_VnK-K2SY-jp",
+      "characterSlug": "jp",
+      "youtubeId": "Q-_VnK-K2SY",
+      "title": "【スト6】配信外の葛葉さんとランクマで当たったら中段フィニッシュを決められた【なるお・ストリートファイター6】",
+      "channelName": "なるおのひとりでできるもん",
+      "sourceDate": "2026-07-08",
+      "category": "対戦",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "durationSeconds": 552,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56--pbJ5TmaDs4-lily"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-nKU8BUK3ezw-terry",
+    "row": {
+      "key": "v56-nKU8BUK3ezw-terry",
+      "characterSlug": "terry",
+      "youtubeId": "nKU8BUK3ezw",
+      "title": "【スト6】古来からの昇龍おじさん、通常技対空とJPの特殊さに泣く JPレジェンドチャレンジ最終日【なるお・ストリートファイター6】",
+      "channelName": "なるおのひとりでできるもん",
+      "sourceDate": "2025-11-17",
+      "category": "解説",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 1411,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-nKU8BUK3ezw-jp"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-93DW2zPkoBw-rashid",
+    "row": {
+      "key": "v56-93DW2zPkoBw-rashid",
+      "characterSlug": "rashid",
+      "youtubeId": "93DW2zPkoBw",
+      "title": "【SFLグッパチ戦振り返り】リュウで見事大将戦勝利！ガチくんに繰り出した”タケコプター”の秘密を解説するシュート【スト6/切り抜き】【カプコン許諾】",
+      "channelName": "しゅーとチャンネル / Shuto",
+      "sourceDate": "2025-10-23",
+      "category": "対戦",
+      "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
+      "playerSlug": "shuto",
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。",
+      "contentCategories": [
+        "tournament"
+      ],
+      "durationSeconds": 788,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-d0w3GgFvixA-mai"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-8DcasJMWcqk-akuma",
+    "row": {
+      "key": "v56-8DcasJMWcqk-akuma",
+      "characterSlug": "akuma",
+      "youtubeId": "8DcasJMWcqk",
+      "title": "【スト6】大会終了後のランクマで邂逅したカワノと、仁義なきインパクト合戦を繰り広げるどぐら【一部二重音声】",
+      "channelName": "どぐら 生駒デビル",
+      "sourceDate": "2025-10-14",
+      "category": "対戦",
+      "origin": "選手・配信者本人のチャンネル（2025年の対戦動画）",
+      "playerSlug": "dogura",
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": "動画公開時点（2025年10月）の対戦です。現行バージョンとは性能・調整が異なる場合があります。",
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "durationSeconds": 900,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-xebl-opyOEc-elena"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-dy2hqpcV38Q-arjun",
+    "row": {
+      "key": "v56-dy2hqpcV38Q-arjun",
+      "characterSlug": "arjun",
+      "youtubeId": "dy2hqpcV38Q",
+      "title": "【スト6】フランス帰国で即ランクマ、調整後そこそこ使い込んだアレクへの本音がついに出てしまうどぐら",
+      "channelName": "どぐら 生駒デビル",
+      "sourceDate": "2026-09-16",
+      "category": "対戦",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": "dogura",
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "durationSeconds": 750,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-dy2hqpcV38Q-alex"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-Uk8XDBWLA98-yasmine",
+    "row": {
+      "key": "v56-Uk8XDBWLA98-yasmine",
+      "characterSlug": "yasmine",
+      "youtubeId": "Uk8XDBWLA98",
+      "title": "【時間がない人必見】これをやるだけでランクが上がる！一人でできる毎日トレモ筋トレ集【上級編】【スト6解説】",
+      "channelName": "ココザン",
+      "sourceDate": "2026-02-15",
+      "category": "解説",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [],
+      "durationSeconds": 802,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-D8QD5LUsCMQ-yasmine"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-lizvdEvsoQc-manon",
+    "row": {
+      "key": "v56-lizvdEvsoQc-manon",
+      "characterSlug": "manon",
+      "youtubeId": "lizvdEvsoQc",
+      "title": "【4選】全員必修！知らないと勝負にならない『コマ投げ対策』徹底解説 // もけ × ACQUA【スト6 / ストリートファイター6】",
+      "channelName": "SmashlogTV - SF6",
+      "sourceDate": "2026-03-16",
+      "category": "解説",
+      "origin": "ゲームメディア",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [
+        "counter"
+      ],
+      "durationSeconds": 1068,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-jB4F0VjBy-s-zangief"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-lizvdEvsoQc-zangief",
+    "row": {
+      "key": "v56-lizvdEvsoQc-zangief",
+      "characterSlug": "zangief",
+      "youtubeId": "lizvdEvsoQc",
+      "title": "【4選】全員必修！知らないと勝負にならない『コマ投げ対策』徹底解説 // もけ × ACQUA【スト6 / ストリートファイター6】",
+      "channelName": "SmashlogTV - SF6",
+      "sourceDate": "2026-03-16",
+      "category": "解説",
+      "origin": "ゲームメディア",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [
+        "counter"
+      ],
+      "durationSeconds": 1068,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-lizvdEvsoQc-manon"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-pGm3Wv1jMbA-dee-jay",
+    "row": {
+      "key": "v56-pGm3Wv1jMbA-dee-jay",
+      "characterSlug": "dee-jay",
+      "youtubeId": "pGm3Wv1jMbA",
+      "title": "【スト6、SF6】全員通る道『キャラクター対策』ってそもそも何からやるの？を解説",
+      "channelName": "ACQUA",
+      "sourceDate": "2026-04-20",
+      "category": "解説",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": "acqua",
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [
+        "counter"
+      ],
+      "durationSeconds": 541,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-AI69X2hIH2A-dee-jay"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-m5IHTN93EA0-dee-jay",
+    "row": {
+      "key": "v56-m5IHTN93EA0-dee-jay",
+      "characterSlug": "dee-jay",
+      "youtubeId": "m5IHTN93EA0",
+      "title": "【YEAR3最新版】これ1本で全てがわかる！全28キャラぷちキャラ対策【スト6解説】",
+      "channelName": "ココザン",
+      "sourceDate": "2026-03-12",
+      "category": "解説",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [
+        "counter"
+      ],
+      "durationSeconds": 2302,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-h2HxvycJLQw-terry"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-m5IHTN93EA0-manon",
+    "row": {
+      "key": "v56-m5IHTN93EA0-manon",
+      "characterSlug": "manon",
+      "youtubeId": "m5IHTN93EA0",
+      "title": "【YEAR3最新版】これ1本で全てがわかる！全28キャラぷちキャラ対策【スト6解説】",
+      "channelName": "ココザン",
+      "sourceDate": "2026-03-12",
+      "category": "解説",
+      "origin": "選手・配信者本人のチャンネル",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [
+        "counter"
+      ],
+      "durationSeconds": 2302,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-m5IHTN93EA0-dee-jay"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-FXaoc16XEII-dee-jay",
+    "row": {
+      "key": "v56-FXaoc16XEII-dee-jay",
+      "characterSlug": "dee-jay",
+      "youtubeId": "FXaoc16XEII",
+      "title": "【全キャラ対策②ハイスタンダードキャラ編】スト6全参戦ファイターの対策方法を徹底解説【2026年最新版】【ストリートファイター6/SF6】",
+      "channelName": "SmashlogTV - SF6",
+      "sourceDate": "2026-05-01",
+      "category": "解説",
+      "origin": "ゲームメディア",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [
+        "counter"
+      ],
+      "durationSeconds": 1603,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-m5IHTN93EA0-manon"
+  },
+  {
+    "op": "remove_row",
+    "key": "v56-DHr-PuwoGZ8-dee-jay",
+    "row": {
+      "key": "v56-DHr-PuwoGZ8-dee-jay",
+      "characterSlug": "dee-jay",
+      "youtubeId": "DHr-PuwoGZ8",
+      "title": "【全キャラ対策①特殊キャラ編】スト6全参戦ファイターの対策方法を徹底解説【2026年最新版】【ストリートファイター6/SF6】",
+      "channelName": "SmashlogTV - SF6",
+      "sourceDate": "2026-04-27",
+      "category": "解説",
+      "origin": "ゲームメディア",
+      "playerSlug": null,
+      "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
+      "caution": null,
+      "contentCategories": [
+        "counter"
+      ],
+      "durationSeconds": 1764,
+      "publicationApproval": "PENDING"
+    },
+    "prevKey": "v56-FXaoc16XEII-dee-jay"
+  }
+]
