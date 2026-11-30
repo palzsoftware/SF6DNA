@@ -1,8 +1,10 @@
 import { ws5SlugForApp } from './ws5-slug-alias.mjs';
 import { ws5LocalCorrections } from './ws5-local-corrections-20261120.mjs';
+import { ws5IdentityAdoptionsV66 } from './ws5-identity-adoptions-v66.mjs';
 // Review-only correction candidates, keyed by official TXT record. Never infers values; each entry carries its evidence.
 const COMMAND_CORRECTIONS = new Map(ws5LocalCorrections.commandCorrections.map(c => [c.sourceRecordKey+'|'+c.scheme, c]));
-const IDENTITY_ADOPTIONS = new Map(ws5LocalCorrections.identityAdoptions.map(a => [a.sourceRecordKey, a]));
+// V66: display de-duplication adoptions (existing card = official TXT row), kept in a separate reviewed data file.
+const IDENTITY_ADOPTIONS = new Map([...ws5LocalCorrections.identityAdoptions, ...ws5IdentityAdoptionsV66.adoptions].map(a => [a.sourceRecordKey, a]));
 const FRAME = { startup:'startup_frame', active:'active_frame', recovery:'recovery_frame', onHit:'hit_frame', onBlock:'block_frame', damage:'damage' };
 const TYPES = { NORMAL:'normal', AIR:'normal', UNIQUE:'unique', TARGET_COMBO:'target_combo', SPECIAL:'special', SUPER:'super_art', THROW:'throw', PARRY:'system', DRIVE_STEP:'system', F_DASH:'system', B_DASH:'system' };
 const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
