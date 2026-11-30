@@ -31,7 +31,7 @@ test("reviewed routes use concrete destination labels", () => {
   assert.match(publicCopy, /問い合わせを送信/);
   assert.match(publicCopy, /問い合わせフォームへ/);
   assert.match(publicCopy, /更新履歴をすべて見る/);
-  assert.match(publicCopy, /次の対戦で、/);
+  assert.match(publicCopy, /自分を<span>次のステップへ/);
   assert.match(publicCopy, /サイト内を検索/);
 });
 

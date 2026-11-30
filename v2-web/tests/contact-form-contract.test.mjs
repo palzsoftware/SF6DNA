@@ -38,6 +38,17 @@ test("Contact server contract submits only through the validated Supabase RPC", 
   assert.match(form, /問い合わせを送信/);
 });
 
+test("Contact form blocks double submission synchronously and keeps input on failure", () => {
+  const form = readFileSync(new URL("../src/components/contact-form.tsx", import.meta.url), "utf8");
+  assert.match(form, /sendingRef\.current\) return/);
+  assert.match(form, /sendingRef\.current = false/);
+  // input is cleared only on the success path (after the ok check), never in the failure/catch paths
+  const failurePath = form.slice(form.indexOf("if (!response.ok"), form.indexOf("setMessage(\"\")"));
+  assert.doesNotMatch(failurePath, /setMessage\(""\)/);
+  const catchPath = form.slice(form.indexOf("} catch {"), form.indexOf("} finally"));
+  assert.doesNotMatch(catchPath, /setMessage|setEmail/);
+});
+
 test("Contact migration denies direct public rows and exposes only the submission RPC", () => {
   const migration = readFileSync(new URL("../../supabase/migrations/20260922130139_add_contact_inbox.sql", import.meta.url), "utf8");
   assert.match(migration, /alter table public\.contact_inbox enable row level security/);

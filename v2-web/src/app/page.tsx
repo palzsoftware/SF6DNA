@@ -14,21 +14,21 @@ const todayActions = [
     phase: "TRAIN",
     accent: "orange",
     title: "今日の15分練習",
-    description: "3つの5分メニューで、今日取り組む課題をすぐ決める。",
+    description: "5分のメニューを3つ。トレモで何をやるかが、すぐ決まります。",
     href: "/me/training",
   },
   {
     phase: "DIAGNOSIS",
     accent: "violet",
     title: "自分の課題を診断する",
-    description: "プレイ傾向や上達課題を整理して、次の練習につなげる。",
+    description: "質問に答えて、苦手なところと次に練習することを整理します。",
     href: "/diagnosis",
   },
   {
     phase: "CHARACTER",
     accent: "blue",
     title: "キャラクターを調べる",
-    description: "キャラクターの特徴、技、関連プレイヤーや動画を見る。",
+    description: "特徴や技、使っているプレイヤー、参考動画を確認できます。",
     href: "/characters",
   },
 ] as const;
@@ -49,21 +49,21 @@ const learnLinks = [
   {
     phase: "PLAYER ARCHIVE", icon: "player", href: "/players",
     title: "プレイヤー図鑑",
-    description: "名前・所属・使用キャラから探せるプレイヤー図鑑。",
+    description: "選手名や所属チーム、使用キャラから探せます。",
     action: "プレイヤー図鑑へ",
   },
   {
     phase: "VIDEO LIBRARY", icon: "video", href: "/videos",
     title: "動画リスト",
-    description: "キャラクターや目的で絞り込み、見たいものを整理。",
+    description: "キャラクターや選手から、見たい動画を探せます。",
     action: "動画リストへ",
   },
 ] as const;
 
 const recentUpdates = [
-  ["2026-10-01", "リリース前QAを強化", "Lukeの入力表示とログイン時のエラー表示を見直しました。"],
+  ["2026-11-30", "技カードの重複を整理", "同じ技が公式表記と別カードで二重に並ぶ表示を、7キャラクターで解消しました。"],
+  ["2026-11-30", "お問い合わせフォームを改善", "送信中の二重送信を防ぎ、失敗しても入力内容が残るようにしました。"],
   ["2026-10-01", "情報源の表示を整理", "公式技表など、リンク先の内容が分かる案内へ調整しました。"],
-  ["2026-09-30", "コンボ入力表示を改善", "コンボの原文を保持しながら、入力を読み取りやすくする共通表示を整えました。"],
 ] as const;
 
 export default async function HomePage() {
@@ -84,8 +84,8 @@ export default async function HomePage() {
       <section className="home-hero">
         <div className="home-hero__copy">
           <p className="eyebrow">SF6DNA / TRAINING LAB</p>
-          <h1>次の対戦で、<span>何を試そう？</span></h1>
-          <p>診断で課題を見つけ、今日の15分練習へ。<br />キャラクターの技や参考プレイヤー、動画も探せます。</p>
+          <h1>自分を<span>次のステップへ</span></h1>
+          <p>診断で今の課題を整理して、今日の15分練習でトレモに取り組む。<br />キャラクターの技、プレイヤー図鑑、参考動画もここから探せます。</p>
           <div className="home-hero__actions">
             <Link className="button-primary" href="/me/training">今日の15分練習を始める</Link>
             <Link className="button-secondary" href="/diagnosis">自分の課題を診断する</Link>
@@ -117,7 +117,7 @@ export default async function HomePage() {
       <section className="daily-section" aria-labelledby="today-title">
         <div className="section-heading">
           <h2 id="today-title">今日やること</h2>
-          <p>まずは15分。課題が曖昧なら診断から。</p>
+          <p>迷ったら15分練習から。課題がはっきりしないときは、先に診断を。</p>
         </div>
         <div className="daily-grid">
           {todayActions.map((action) => (
@@ -153,7 +153,7 @@ export default async function HomePage() {
       <section className="experience-continue" aria-labelledby="resume-title">
         <div className="section-heading">
           <h2 id="resume-title">続きから</h2>
-          <p>お気に入り、マイキャラ、前の診断へ。</p>
+          <p>前回の続きから、すぐに再開できます。</p>
         </div>
         <nav className="home-public-nav" aria-label="続きから">
           <PracticeContinue />
@@ -197,7 +197,7 @@ export default async function HomePage() {
       <section className="experience-updates" aria-labelledby="updates-title">
         <div className="section-heading">
           <h2 id="updates-title">最近の更新</h2>
-          <p>最近の改善を紹介します。</p>
+          <p>最近の変更をお知らせします。</p>
         </div>
         <div className="guide-stack experience-update-strip">
           {recentUpdates.map(([date, title, body]) => (

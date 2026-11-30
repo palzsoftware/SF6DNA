@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { CONTACT_CATEGORIES, validateContactPayload } from "@/lib/contact-form";
 
 export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
@@ -11,15 +11,18 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const sendingRef = useRef(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sendingRef.current) return;
     const payload = { category, message, email, targetUrl, website };
     const validation = validateContactPayload(payload);
     if (!validation.ok) {
       setStatus(validation.message);
       return;
     }
+    sendingRef.current = true;
     setSending(true);
     setStatus(null);
     try {
@@ -39,6 +42,7 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
     } catch {
       setStatus("送信できませんでした。入力内容を残したまま、通信環境を確認してもう一度お試しください。");
     } finally {
+      sendingRef.current = false;
       setSending(false);
     }
   }

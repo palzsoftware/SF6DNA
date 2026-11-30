@@ -6,9 +6,9 @@ const pageSource = await readFile(new URL("../src/app/page.tsx", import.meta.url
 const cssSource = await readFile(new URL("../src/app/product-refresh.css", import.meta.url), "utf8");
 
 test("Home uses natural hero copy and selects three characters from the public pool", () => {
-  assert.match(pageSource, /次の対戦で、/);
-  assert.match(pageSource, /何を試そう？/);
-  assert.match(pageSource, /診断で課題を見つけ、今日の15分練習へ。/);
+  assert.match(pageSource, /自分を<span>次のステップへ/);
+  assert.match(pageSource, /15分練習/);
+  assert.match(pageSource, /診断で今の課題を整理して、今日の15分練習/);
   assert.match(pageSource, /pickRandomHeroCharacters\(characters\)/);
   assert.doesNotMatch(pageSource, /\["ryu", "jp", "mai"\]/);
 });
