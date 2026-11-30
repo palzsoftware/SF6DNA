@@ -1,0 +1,4 @@
+﻿character,category,key,officialName,currentFramePos,proposedRule,officialBasis,state
+alex,特殊技,alex:web:202,ステップアウト,26,alex:web:201(ステップイン)の直後・alex:web:203(弱スラッシュエルボー)の前へ,公式movelist 2番目ステップイン→3番目ステップアウト→4番目スラッシュエルボー,DIFF_CANDIDATE(PENDING)
+alex,特殊技,alex:web:221,ツイストドロップ,41,alex:web:220(パームストライク)の直後へ,公式16番目パームストライク→17番目ツイストドロップ,DIFF_CANDIDATE(PENDING)
+luke,特殊技,luke:sha:7a63ddc756dc065ed6e4,ノーズブレイカー,28,luke:sha:07024fc44d5380cbf8b6(スナップバックコンボ2段目)の前へ,公式6番目ノーズブレイカー→7番目スナップバックコンボ。ただしコンボ段別行のため見せ方次第(優先度低),DIFF_CANDIDATE(低優先)

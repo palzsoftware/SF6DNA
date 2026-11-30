@@ -1,0 +1,15 @@
+﻿区分,対象,判定,理由・条件
+公開推奨,SFL未公開39名の基本プロフィール,推奨(承認後),本番ID一致・公式チーム/登録キャラ・SFL公式プロフィール根拠あり。画像はプレースホルダー。生年月日/年齢は非掲載
+公開推奨,大会実績 公式出典確認済み11行,推奨(承認後),evo.gg/EWC公式ページで順位確認(Zhen EVO 2024 5位を含む)
+公開推奨,大会実績 Drive版主催者記録+二次媒体確認5行,推奨(承認後),EVO Japan 2025/2026
+PCで目視後,大会実績 start.gg主催者記録のみ5行(立川/小林/ひなお/どぐら/さはら),推奨(PC目視後),start.ggがJS描画でCは再読不可
+PENDING,大会実績 二次媒体のみ7行(naooonn・Zhen EVO 2026 等),PENDING,公式未確認
+PENDING,大会実績 P9一致のみ4行,PENDING,今回の再確認なし
+PENDING,大会実績 順位未確認18行,PENDING/HOLD,公式・二次とも未取得
+HOLD,ryusei CEO 2026 49位,HOLD,Top8対象外
+SNS保留,fujimura/johnny/otani YouTube,掲載しない,既存判定(保留)を維持
+SNS是正,bonchan/kazunoko YouTube・Twitch,承認要,SFL公式データは相互入れ替わり。本人相互リンクで是正した値を候補
+SNS公式のみ,acqua/takagi YouTube,公式user/@のみ,別チャンネルはSNS欄に載せない
+未成年,hope-aki(draft),結果のみ,年齢/生年月日/写真/SNS/所属は非掲載
+同一性,zhen-bison(draft),結果のみ(承認後),現所属・公式SNSは未確定のため掲載しない
+既存公開,公開41名,変更なし,
