@@ -78,3 +78,11 @@ test("V78 phone footer links keep a 40px tap height without changing the link li
   const block = css.slice(css.indexOf("V78: スマホのフッターリンク"));
   assert.ok(block.includes(".site-footer__nav a { display: flex; align-items: center; min-height: 40px; }"));
 });
+
+test("V79 move-card legend is collapsed by default and the players hero label matches the other pages", () => {
+  const page = read("src/components/character-unified-page.tsx");
+  assert.ok(page.includes("<details className={styles.legendDetails}><summary>表の見かた</summary>"));
+  assert.ok(!page.includes("<details className={styles.legendDetails} open"), "legend is closed by default");
+  assert.ok(page.includes("「確認中」は未確認項目です"), "the explanation of every state label is kept");
+  assert.ok(read("src/app/players/page.tsx").includes('<p className="eyebrow">PLAYERS</p>'));
+});

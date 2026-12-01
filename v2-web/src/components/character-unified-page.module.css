@@ -166,3 +166,8 @@
   .frames { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .frames dd { overflow-wrap: anywhere; }
 }
+
+/* V79: 技カード冒頭の表の見かたは折りたたみ（既定で閉じる）。スクロール量を減らし、凡例は1タップで読める。 */
+.legendDetails { margin: 8px 0 12px; }
+.legendDetails > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; }
+.legendDetails > p { margin: 4px 0 8px; }

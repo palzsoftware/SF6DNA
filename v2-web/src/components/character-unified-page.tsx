@@ -255,7 +255,8 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
       </div> : null}
     </section>
     <section id="pilot-moves" tabIndex={-1} className={styles.section}><h2>技カード</h2>
-      <p>フレーム・ダメージは公式資料の値です。対応バージョンは確認中です。「—」は公式資料のN/A、「公式資料に記載なし」は未記載、「確認中」は未確認項目です。「全体」は技全体のフレーム数です。「ダウン」はヒット時に相手がダウンする意味です。ClassicとModernは別の入力として表示します。</p>
+      <p>フレーム・ダメージは公式資料の値です。対応バージョンは確認中です。</p>
+      <details className={styles.legendDetails}><summary>表の見かた</summary><p>「—」は公式資料のN/A、「公式資料に記載なし」は未記載、「確認中」は未確認項目です。「全体」は技全体のフレーム数です。「ダウン」はヒット時に相手がダウンする意味です。ClassicとModernは別の入力として表示します。</p></details>
       {showLocalTxtCandidateValues ? <p className={styles.localCandidateNotice}>ローカル確認表示：10/23公式TXTを優先した候補値です。公開承認・Patch照合済みを意味しません。</p> : null}
       {officialTxtPreviewValues && !showLocalTxtCandidateValues ? <p className={styles.localCandidateNotice}>Preview確認表示：2026-10-23取得の公式TXTの記載値です。対応Patch・公開承認は未確認です。</p> : null}
       {groups.length ? <CharacterMoveExplorer className={styles.explorer} groupClassName={styles.moveGroup} listClassName={styles.moveGrid}
