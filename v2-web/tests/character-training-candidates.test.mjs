@@ -159,7 +159,7 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V70（ユーザー承認）：成功条件の文章の書き直し（回数・割合の目標値は変更なし）。
   // V70（ユーザー承認）：レコード機能の説明を公式マニュアル（8/6）の記載に合わせ、保留文を簡潔化（表示のみ）。
   'src/lib/daily-training-quality.ts': '87add697c763db20f0f73291362aca9f71ea85c9cd1263a2c179f4bfb4598cd7',
-  'src/lib/daily-training-details.ts': 'dc8b714321d5351a582cb6506ce8038343765cec5edb0b78a9a45ab02462a059',
+  'src/lib/daily-training-details.ts': '5e80df3b9247292506a16282a0d56bbc5a188b6dafea294623ff7463c8317c8a',
   // V70（ユーザー承認）：自己評価型の回答文の表示専用の対応表。id・value・scorePayload・並び順は変更しない。
   'src/lib/diagnosis-option-labels.ts': '8ad83c9cf8924e27eb8a244eddcb55b20743ab74e0bd309a098a22d2b953cf6e',
   // V71：5区分化（input_issue）の表示・結果ガイド分岐を追加（採点の加算式・id・value・scorePayloadは不変）。
