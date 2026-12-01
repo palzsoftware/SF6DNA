@@ -64,3 +64,17 @@ test("V74 move explorer: categories start closed, and search / category / deep l
   // move cards themselves (ids, media, frames) are untouched by this change
   assert.match(src, /group\.items\.map\(item => <MoveContent key=\{item\.id\} content=\{item\.content\} \/>\)/);
 });
+
+test("V78 low-height phones: option spacing is tightened only under a width and height limit, keeping 48px taps", () => {
+  const css = read("src/app/page-experience.css");
+  const block = css.slice(css.indexOf("V78: 高さの低いスマホ"));
+  assert.ok(block.includes("@media (max-width: 720px) and (max-height: 700px)"));
+  assert.ok(block.includes(".diagnosis-option { min-height: 48px;"));
+  assert.ok(!block.includes("display: none"), "no content is hidden to gain space");
+});
+
+test("V78 phone footer links keep a 40px tap height without changing the link list", () => {
+  const css = read("src/app/mobile-refresh.css");
+  const block = css.slice(css.indexOf("V78: スマホのフッターリンク"));
+  assert.ok(block.includes(".site-footer__nav a { display: flex; align-items: center; min-height: 40px; }"));
+});

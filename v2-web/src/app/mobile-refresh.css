@@ -71,3 +71,9 @@
   .mobile-dock { left: 7px; right: 7px; }
   .mobile-dock a { font-size: .68rem; }
 }
+
+/* V78: スマホのフッターリンクのタップ領域（高さ26px→40px）。表示の並びは変えない。 */
+@media (max-width: 720px) {
+  .site-footer__nav > div { gap: 0; }
+  .site-footer__nav a { display: flex; align-items: center; min-height: 40px; }
+}
