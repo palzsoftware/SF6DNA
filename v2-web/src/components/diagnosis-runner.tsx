@@ -342,7 +342,7 @@ function DiagnosisSession({ diagnosis, ownerContext }: {
       if (!isSaveCurrent()) return;
       console.error("[diagnosis] result save failed");
       setDatabaseSaveStatus("failed");
-      setDatabaseSaveMessage("診断結果をアカウントに保存できませんでした。下のボタンからもう一度お試しください。");
+      setDatabaseSaveMessage("アカウントに保存できませんでした。「保存を再試行」を押してください。");
     } finally {
       if (isSaveCurrent()) {
         databaseSaveInFlight.current = false;

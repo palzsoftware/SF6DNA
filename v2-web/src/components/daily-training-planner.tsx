@@ -40,7 +40,7 @@ export function DailyTrainingPlanner(props: PlannerProps) {
     <p>認証状態を確認できません。ページを再読み込みしてお試しください。</p>
     <p><Link className="button-primary inline-button" href="/me/training">15分練習を開き直す</Link> <Link className="button-secondary inline-button" href="/">ホームへ戻る</Link></p>
   </section>;
-  if (state.status !== "ready") return <section role="status" className="info-panel">利用者を確認しています。</section>;
+  if (state.status !== "ready") return <section role="status" className="info-panel">練習メニューを読み込んでいます…</section>;
   if (waitingForContext) return <section role="status" className="info-panel">利用者の練習情報を再確認しています。完了しない場合はページを再読み込みしてください。</section>;
   return <DailyTrainingPlannerOwned key={JSON.stringify([state.owner, state.version, props.dateKey, requestType, requestFocus, props.sessionId ?? null, !!props.fresh])} {...props} request={request} owner={state.owner} isCurrent={isCurrent} />;
 }

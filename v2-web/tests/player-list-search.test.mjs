@@ -37,8 +37,8 @@ test("player directory V2 combines category and character groups with AND", () =
 
 test("player directory exposes a source-dated unknown rank state", () => {
   const source = read("src/components/player-directory.tsx") + read("src/lib/player-directory-filter.ts");
-  assert.match(source, />ランク</);
-  assert.match(source, /ランクでの絞り込みは現在利用できません/);
+  // V76: 操作できないランク欄は表示しない（使える条件だけを並べる）
+  assert.doesNotMatch(source, /ランクでの絞り込みは現在利用できません/);
   assert.doesNotMatch(source, /current_rank\s*=/);
 });
 

@@ -96,7 +96,6 @@ function PlayerDirectoryControls({ players }: { players: PlayerSummary[] }) {
           <span>{character.name}</span>
         </label>)}</div>
       </fieldset> : null}
-      <div className={styles.rankState}><strong>ランク</strong><span>ランクでの絞り込みは現在利用できません</span></div>
       {(categories.length || characters.length || teams.length) ? <div className={styles.filterChips} aria-label="選択中のフィルター">
         {teams.map(team => <button type="button" key={`team:${team}`} aria-label={`${team}の絞り込みを解除`} onClick={() => toggle(team, teams, setTeams)}>{team} ×</button>)}
         {categories.map((category) => <button type="button" key={category} aria-label={`${playerTypeLabel(category)}の絞り込みを解除`} onClick={() => toggle(category, categories, setCategories)}>{playerTypeLabel(category)} ×</button>)}
@@ -107,7 +106,7 @@ function PlayerDirectoryControls({ players }: { players: PlayerSummary[] }) {
     </div>
     {filteredPlayers.length ? <div className={styles.playerGrid}>{filteredPlayers.map((player) => {
       const characterLabels = player.characters.map(item => `${item.characterName}（${playerRoleLabel(item.role)}）`);
-      return <Link className={`${styles.playerCard}${player.imageUrl ? "" : " character-card--no-image"}`} style={{ borderColor: playerTeamAccent(player.teamName) }} href={playerDetailHref(player.slug, state)} key={player.id}><div className={styles.playerMark} aria-hidden="true">{Array.from(player.displayName)[0]}</div><div className={styles.cardBody}><p className="eyebrow">{playerTypeLabel(player.playerType)}</p><h2>{player.displayName}</h2><dl><div><dt>所属チーム</dt><dd style={{ color: playerTeamAccent(player.teamName) }}>{player.teamName ?? "掲載情報は確認できていません。"}</dd></div><div><dt>使用キャラクター</dt><dd>{characterLabels.join(" / ") || "確認中"}</dd></div><div><dt>地域</dt><dd>{player.region ?? player.countryCode ?? "未登録"}</dd></div></dl><span>プロフィールを見る →</span></div></Link>;
+      return <Link className={`${styles.playerCard}${player.imageUrl ? "" : " character-card--no-image"}`} style={{ borderColor: playerTeamAccent(player.teamName) }} href={playerDetailHref(player.slug, state)} key={player.id}><div className={styles.playerMark} aria-hidden="true">{Array.from(player.displayName)[0]}</div><div className={styles.cardBody}><p className="eyebrow">{playerTypeLabel(player.playerType)}</p><h2>{player.displayName}</h2><dl><div><dt>所属チーム</dt><dd style={{ color: playerTeamAccent(player.teamName) }}>{player.teamName ?? "チーム情報なし"}</dd></div><div><dt>使用キャラクター</dt><dd>{characterLabels.join(" / ") || "確認中"}</dd></div><div><dt>地域</dt><dd>{player.region ?? player.countryCode ?? "未登録"}</dd></div></dl><span>プロフィールを見る →</span></div></Link>;
     })}</div> : <div className="empty-state"><p>条件に一致するプレイヤーはいません。名前や絞り込み条件を変えて探せます。</p><button className="inline-button button-secondary" type="button" onClick={clearAll}>絞り込みを解除</button></div>}
   </section>;
 }

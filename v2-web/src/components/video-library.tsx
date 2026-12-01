@@ -177,7 +177,7 @@ export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialP
       <div className={styles.toolbar}>
         {/* The page's one main search box. Filters (collapsed) and sort are separate controls below it. */}
         <label className={styles.mainSearch}>動画を検索<input type="search" aria-describedby={scopeId} value={filters.query} onChange={(event) => { setFilters((current) => ({ ...current, query: event.target.value })); setVisible(12); }} placeholder="例：エレナ コンボ、ときど、初心者 モダン" /></label>
-        <p id={scopeId} className={styles.searchScope}>掲載中の動画からタイトル・キャラ・選手・大会・内容で探せます。分類を確認できていない動画は、その条件の絞り込みには含めません。</p>
+        <p id={scopeId} className={styles.searchScope}>タイトル・キャラ・選手・大会・内容で検索できます。</p>
         <div className={styles.controlRow}>
           <button
             className={styles.filterToggle}
@@ -207,6 +207,7 @@ export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialP
           {[...years].map(year => <button type="button" key={`year:${year}`} onClick={() => toggleYear(year)} aria-label={`公開年：${year}年を解除`}>公開年：{year}年 ×</button>)}
         </div> : null}
         <div className={`${styles.filters} ${filtersOpen ? styles.filtersOpen : ""}`} id={panelId}>
+          <p className={styles.unavailable}>分類を確認できていない動画は、その条件の絞り込みには含まれません。</p>
           <FilterGroup title="プレイヤー（1P / 2P）" values={options.players.map(ref => ref.id)} labels={Object.fromEntries(options.players.map(ref => [ref.id, ref.label]))} selected={filters.players} onToggle={(value) => toggle("players", value)} unavailable="出演を確認できた動画はまだありません。" searchPlaceholder="選手名で探す（例：ときど）" searchFirst />
           {lockedCharacter ? (
             <fieldset className={styles.filter}><legend>キャラクター</legend><p className={styles.unavailable}>{lockedCharacter}で自動絞り込み中</p></fieldset>

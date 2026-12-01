@@ -32,7 +32,7 @@ export default async function DiagnosisPage() {
             </Link>;
           })}
         </div> : <div className="empty-state">
-          <p>現在利用できる診断はありません。公開準備が整った診断から順に表示します。</p>
+          <p>現在、診断を表示できません。今日の15分練習はここから始められます。</p>
           <Link className="button-primary" href="/me/training">今日の15分練習へ</Link>
         </div>}
         <Link className={styles.consultation} href="/diagnosis/character-consultation"><span>使っているキャラの悩みなら</span><strong>キャラ別お悩み診断へ →</strong></Link>

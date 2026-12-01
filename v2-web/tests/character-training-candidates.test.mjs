@@ -149,22 +149,24 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V41：検索リンク生成の2行＋補助関数のみ変更（11be0977… → e14010e5…）。変更範囲は下の「Aの案内原稿…」テストが基準版34051280…との一致で別途固定している。
   // A V43（承認済み）：傾向12軸の説明部品の挿入（import 1行＋表示2か所）。A V45：履歴ボタンを SaveAwareHistoryLink に置換（import 1行＋2か所）。下の「Aの案内原稿…」テストで除去後の一致を固定。
   // V70（ユーザー承認）：補足文を選択肢の下へ移動、結果ページの案内文を課題ごとの文章に書き直し（表示のみ）。
-  'src/components/diagnosis-runner.tsx': 'afae8863ddbf33fac7682351485ac5bc4651a59c9334bd40f52f84cdd11035fb',
+  'src/components/diagnosis-runner.tsx': '4da8bb35961501d5c45cb9941d5bde2850d0536e544ae3a7c14e1679a9162488',
   // A V43（承認待ち）：初心者向け補足 PracticeBeginnerGoalNote の挿入のみ（import 1行＋表示1行）。
   // V70（ユーザー承認）：見出しと並び順の変更、タイマー注意書きの折りたたみ（表示のみ）。
   'src/components/daily-training-quality-card.tsx': 'bfe30f090d88dfe258fb8760f920a9385310c46bccfdc3745d5538232747366b',
   'src/components/diagnosis-guide-notes.tsx': '110131293b8cec73c8adacce42d28d05cea4efe20f9e0b6a422f561c49dc6432',
   // V70（ユーザー承認）：保存先の説明文の書き換え（表示のみ）。
-  'src/components/daily-training-planner.tsx': '9e3014206f94d03a1e1ff797fa00e7b428a81d5631a025c06420530c947939d5',
+  'src/components/daily-training-planner.tsx': 'dda3656eb68ce3e9ac4f4c9d18784fe2abb77ac951ec9f32b143784489fb5f47',
+  // V76（ユーザー承認・統合監査COPY-02）：診断一覧の空表示の文言（表示のみ）。
+  'src/app/diagnosis/page.tsx': 'b8ed7cfdded6c97c96b31b89c95ec3513933c0376eba8163d269bd30103a92ba',
   // V73（ユーザー承認）：参考資料の折りたたみ（表示のみ）／タイマーのスマホ2列化（CSS）。
   'src/components/daily-training-references.tsx': '38dc6a39b39ea6c1fc9b5b19ce2fa7284b79103753ab8c9a8a013a3c0764c9fd',
   'src/components/daily-training-quality-card.module.css': '1827500631c647a74f7098b442511cd85dfa8a34f5ac923498bca42e861d7c03',
   // V70（ユーザー承認）：成功条件の文章の書き直し（回数・割合の目標値は変更なし）。
   // V70（ユーザー承認）：レコード機能の説明を公式マニュアル（8/6）の記載に合わせ、保留文を簡潔化（表示のみ）。
   'src/lib/daily-training-quality.ts': '87add697c763db20f0f73291362aca9f71ea85c9cd1263a2c179f4bfb4598cd7',
-  'src/lib/daily-training-details.ts': '5e80df3b9247292506a16282a0d56bbc5a188b6dafea294623ff7463c8317c8a',
+  'src/lib/daily-training-details.ts': 'ec4232c9344b864a3b1ca337615bc806fabf306eda459fa0a882037ee931d87d',
   // V70（ユーザー承認）：自己評価型の回答文の表示専用の対応表。id・value・scorePayload・並び順は変更しない。
-  'src/lib/diagnosis-option-labels.ts': '661b248c26fce5e7fd765a6c0c210f2b437434570b956aec892e0702bd0832ee',
+  'src/lib/diagnosis-option-labels.ts': '20ab3099e3dcfd02d2a106d14d9d1d7640c0f528a6e1b0938ffebf5aead88a76',
   // V71：5区分化（input_issue）の表示・結果ガイド分岐を追加（採点の加算式・id・value・scorePayloadは不変）。
   // V70：選択肢の label だけを対応表で差し替える1か所の変更（採点・保存は同一）。
   'src/lib/diagnosis.ts': '6da2169126e563c8eac52ac77d2f5ed7f424bcc57ffced94f6b60e8e6d0aef20',

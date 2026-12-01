@@ -91,3 +91,12 @@ test("V73: the disable switch is empty by default and the loader filters by opti
   // with the option disabled, the remaining weak keeps the original combined wording (flag computed from the filtered list)
   assert.match(loader, /options\.some\(\(item\) => String\(item\.value\) === INPUT_ISSUE_VALUE\)/);
 });
+
+test("V76 DIAG-03: an option scoring several axes keeps its stored label whatever the key order", () => {
+  assert.equal(conciseOptionLabel({ punish: 2, defense: 2 }, "weak", "元の文", true), "元の文");
+  assert.equal(conciseOptionLabel({ defense: 2, punish: 2 }, "weak", "元の文", true), "元の文");
+  assert.equal(conciseOptionLabel({ punish: 2, defense: 2 }, "input_issue", "元の文"), "元の文");
+  assert.equal(conciseOptionLabel({}, "good", "元の文"), "元の文");
+  // single-axis behaviour is unchanged
+  assert.equal(conciseOptionLabel({ punish: 2 }, "weak", "x", true), loaded.exports.WEAK_WHEN_INPUT_ISSUE_LABELS.punish);
+});

@@ -46,7 +46,7 @@ for (const [diagnosisType, heading] of [["improvement", "まず取り組む練�
     const view = env.mount(); await view.settle();
     const failed = html(view);
     assert.match(failed, /role="alert"/);
-    assert.match(failed, /診断結果をアカウントに保存できませんでした/);
+    assert.match(failed, /アカウントに保存できませんでした/);
     assert.doesNotMatch(failed, /診断結果をこの端末の履歴に保存できませんでした/);
     keepsResultAndLinks(failed, heading);
     await button(view, "保存を再試行").props.onClick(); await view.settle();
@@ -63,7 +63,7 @@ test("guest history failure has its own alert/retry without an account-failure m
   const failed = html(view);
   assert.match(failed, /role="alert"/);
   assert.match(failed, /診断結果をこの端末の履歴に保存できませんでした/);
-  assert.doesNotMatch(failed, /診断結果をアカウントに保存できませんでした/);
+  assert.doesNotMatch(failed, /アカウントに保存できませんでした/);
   keepsResultAndLinks(failed, "まず取り組む練習");
   env.setHistoryWritesBlocked(false);
   button(view, "履歴保存を再試行").props.onClick(); await view.settle();

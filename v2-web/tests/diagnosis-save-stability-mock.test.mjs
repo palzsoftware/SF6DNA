@@ -136,6 +136,8 @@ test("描画：保存中→注意あり、保存済み→注意なし、失敗�
   await failed.settle();
   const out = html(failed);
   assert.equal(out.split("履歴には表示されません").length - 1, 1);
-  assert.equal(out.split("保存を再試行").length - 1, 1);
+  // V76: 本文は操作名を案内し（「保存を再試行」を押してください）、ボタンは1つだけ。案内の本文も1回だけ。
+  assert.equal(out.split("「保存を再試行」を押してください").length - 1, 1);
+  assert.equal(out.split(">保存を再試行<").length - 1, 1);
   assert.match(out, /href="\/diagnosis\/history"/);
 });

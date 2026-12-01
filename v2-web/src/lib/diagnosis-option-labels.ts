@@ -106,7 +106,10 @@ const SELF_CHECK_VALUES: readonly string[] = ["good", "sometimes", "weak", "unkn
 
 /** 質問のスコア項目（例: anti_air）と value から、実戦向けの回答文を返す。対応が無ければ元の label をそのまま返す。 */
 export function conciseOptionLabel(scorePayload: Record<string, number>, value: string, fallback: string, hasInputIssueOption = false): string {
-  const key = Object.keys(scorePayload)[0];
+  const keys = Object.keys(scorePayload);
+  // 複数の軸に得点する選択肢は、キーの並び順で表示が変わらないよう元の label をそのまま使う（V76 DIAG-03）
+  if (keys.length !== 1) return fallback;
+  const key = keys[0];
   if (value === INPUT_ISSUE_VALUE) return (key && INPUT_ISSUE_LABELS[key]) || fallback;
   if (!SELF_CHECK_VALUES.includes(value)) return fallback;
   if (value === "weak" && hasInputIssueOption && key && WEAK_WHEN_INPUT_ISSUE_LABELS[key]) return WEAK_WHEN_INPUT_ISSUE_LABELS[key];

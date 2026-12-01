@@ -53,6 +53,6 @@ test("authenticated diagnosis saves through the account RPC and keeps failures v
   assert.match(runner.slice(authGuard, rpc), /throw new Error\("diagnosis_owner_changed"\)/);
   assert.match(runner, /supabase\.rpc\("save_diagnosis_result_with_answers"/);
   assert.match(runner, /setDatabaseSaveStatus\("failed"\)/);
-  assert.match(runner, /診断結果をアカウントに保存できませんでした。下のボタンからもう一度お試しください/);
+  assert.match(runner, /アカウントに保存できませんでした。「保存を再試行」を押してください。/);
   assert.match(runner, /保存を再試行/);
 });

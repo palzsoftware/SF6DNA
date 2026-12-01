@@ -92,7 +92,7 @@ test("a network exception during auth check remains retryable without an RPC", a
   const env = environment(); env.setAuthThrow(TypeError("network fixture"));
   const view = env.mount(); await view.settle();
   assert.equal(view.getStatus(), "failed");
-  assert.match(view.getMessage(), /もう一度お試しください/);
+  assert.match(view.getMessage(), /「保存を再試行」を押してください/);
   assert.equal(env.calls.length, 0); assert.equal(env.storage.has(requestKey), false);
   env.setAuthThrow(null); await view.retry(); await view.settle();
   assert.equal(view.getStatus(), "saved"); assert.equal(env.rows.size, 1);
