@@ -152,10 +152,13 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   'src/components/diagnosis-runner.tsx': 'afae8863ddbf33fac7682351485ac5bc4651a59c9334bd40f52f84cdd11035fb',
   // A V43（承認待ち）：初心者向け補足 PracticeBeginnerGoalNote の挿入のみ（import 1行＋表示1行）。
   // V70（ユーザー承認）：見出しと並び順の変更、タイマー注意書きの折りたたみ（表示のみ）。
-  'src/components/daily-training-quality-card.tsx': 'ed584e3b728644a65e72ce4e0dbbbf2452fe01cfc7472d3e92ae718ebd976fea',
+  'src/components/daily-training-quality-card.tsx': 'bfe30f090d88dfe258fb8760f920a9385310c46bccfdc3745d5538232747366b',
   'src/components/diagnosis-guide-notes.tsx': '110131293b8cec73c8adacce42d28d05cea4efe20f9e0b6a422f561c49dc6432',
   // V70（ユーザー承認）：保存先の説明文の書き換え（表示のみ）。
   'src/components/daily-training-planner.tsx': '9e3014206f94d03a1e1ff797fa00e7b428a81d5631a025c06420530c947939d5',
+  // V73（ユーザー承認）：参考資料の折りたたみ（表示のみ）／タイマーのスマホ2列化（CSS）。
+  'src/components/daily-training-references.tsx': '38dc6a39b39ea6c1fc9b5b19ce2fa7284b79103753ab8c9a8a013a3c0764c9fd',
+  'src/components/daily-training-quality-card.module.css': '1827500631c647a74f7098b442511cd85dfa8a34f5ac923498bca42e861d7c03',
   // V70（ユーザー承認）：成功条件の文章の書き直し（回数・割合の目標値は変更なし）。
   // V70（ユーザー承認）：レコード機能の説明を公式マニュアル（8/6）の記載に合わせ、保留文を簡潔化（表示のみ）。
   'src/lib/daily-training-quality.ts': '87add697c763db20f0f73291362aca9f71ea85c9cd1263a2c179f4bfb4598cd7',

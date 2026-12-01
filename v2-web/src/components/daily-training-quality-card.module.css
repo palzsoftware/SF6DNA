@@ -39,5 +39,13 @@
 .card button:disabled { opacity: .6; cursor: default; }
 .card :focus-visible { outline: 3px solid var(--focus-ring, #ffd978); outline-offset: 3px; }
 @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .timerMain { grid-template-columns: minmax(0, 1fr); gap: 0; } .timer { padding: 12px; } .body { padding-inline: 14px; } }
+@media (max-width: 600px) {
+  .timerMain { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .timerDisplay { width: 96px; height: 96px; margin: 4px 0; }
+  .ring { width: 96px; height: 96px; }
+  .clock { font-size: 1.25rem; }
+  .timer { padding: 12px; margin-top: 12px; }
+  .soundControls { margin-top: 8px; padding-top: 8px; }
+  .body { padding-inline: 14px; }
+}
 @media (prefers-reduced-motion: reduce) { .card *, .card *::before, .card *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

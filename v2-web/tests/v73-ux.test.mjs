@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+
+test("V73 diagnosis mobile layout: sticky back/next bar sits above the dock and keeps 48px taps", () => {
+  const css = read("src/app/page-experience.css");
+  const block = css.slice(css.indexOf("V73: 診断の質問画面"));
+  assert.match(block, /@media \(max-width: 720px\)/);
+  assert.match(block, /\.diagnosis-actions \{[^}]*position: sticky;/);
+  // dock = 53px + bottom offset 8px => the bar must clear it (61px)
+  assert.ok(block.includes("calc(max(8px, env(safe-area-inset-bottom)) + 61px)"));
+  assert.match(block, /\.diagnosis-actions button \{ flex: 1 1 0; min-height: 48px; \}/);
+  // the page title stays for assistive tech (clipped, not display:none) and only while the runner is shown
+  assert.match(block, /:has\(\.diagnosis-runner\) > \.hero \{ position: absolute;/);
+  assert.doesNotMatch(block.split(".diagnosis-runner) > .hero {")[1].split("}")[0], /display:\s*none/);
+  const dock = read("src/app/mobile-refresh.css");
+  assert.match(dock, /\.mobile-dock \{[^}]*bottom: max\(8px, env\(safe-area-inset-bottom\)\)/);
+});
+
+test("V73 diagnosis runner: scoring, option order and save guards are untouched by the layout change", () => {
+  const runner = read("src/components/diagnosis-runner.tsx");
+  assert.ok(runner.includes("totals[key] = (totals[key] ?? 0) + Number(value || 0)"));
+  assert.ok(runner.includes('supabase.rpc("save_diagnosis_result_with_answers"'));
+  assert.match(runner, /databaseSaveInFlight/);
+  assert.match(runner, /className="diagnosis-actions"/);
+});
+
+test("V73 daily-15 card: references are collapsed, timer/complete/save controls are unchanged", () => {
+  const refs = read("src/components/daily-training-references.tsx");
+  assert.match(refs, /<details aria-label="この課題に合う参考資料">/);
+  assert.match(refs, /<summary>この課題に合う参考資料<\/summary>/);
+  const card = read("src/components/daily-training-quality-card.tsx");
+  assert.doesNotMatch(card, /確認できていない設定があります。確認できない設定は使わず/);
+  assert.match(card, /この練習を完了にする/);
+  assert.match(card, /タイマーをリセット/);
+  assert.match(card, /5分の計測を開始/);
+  assert.match(card, /<h3>確認できていない設定<\/h3>/, "the unverified-settings note is kept inside the details section");
+  const css = read("src/components/daily-training-quality-card.module.css");
+  assert.match(css, /@media \(max-width: 600px\) \{[^}]*\.timerMain \{ grid-template-columns: 96px/s);
+  assert.match(css, /\.controls button, \.soundControls button, \.complete \{ min-height: 44px;/);
+});

@@ -130,7 +130,6 @@ export function DailyTrainingQualityCard({ item, index, anchorId, expanded, comp
         <div className={styles.practiceContent}>
         <section><h3>練習の目的</h3><p>{item.detail.why}</p></section>
         <section><h3>トレーニングモードの設定</h3><Lines lines={item.detail.setup} /></section>
-        {guide?.hold.length ? <p className={styles.caution}>確認できていない設定があります。確認できない設定は使わず、単独の動作や入力の確認までにとどめてください。</p> : null}
         <section className={styles.timer} aria-label={`${item.title}の5分タイマー`}>
           <div className={styles.timerMain}>
             <div className={styles.timerDisplay}>
