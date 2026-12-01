@@ -41,3 +41,13 @@ test("V73 daily-15 card: references are collapsed, timer/complete/save controls 
   assert.match(css, /@media \(max-width: 600px\) \{[^}]*\.timerMain \{ grid-template-columns: 96px/s);
   assert.match(css, /\.controls button, \.soundControls button, \.complete \{ min-height: 44px;/);
 });
+
+test("V73 move cards: frame table uses four columns on phones without changing the data order", () => {
+  const css = read("src/components/character-unified-page.module.css");
+  const block = css.slice(css.indexOf("V73: スマホではフレーム表"));
+  assert.match(block, /@media \(max-width: 640px\)/);
+  assert.match(block, /\.frames \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);/);
+  const page = read("src/components/character-unified-page.tsx");
+  const order = ["startup", "active", "recovery", "total", "onHit", "onBlock", "damage"].map((k) => page.indexOf(`["${k}"`));
+  assert.ok(order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1])), "field order stays 発生→持続→硬直→全体→ヒット→ガード→ダメージ");
+});
