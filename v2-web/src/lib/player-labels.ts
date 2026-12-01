@@ -18,7 +18,7 @@ const PLAYER_ROLE_LABELS: Record<string, string> = {
   historical: "過去の使用",
   former: "過去の使用",
   tournament: "大会での使用",
-  reference: "使用関係",
+  reference: "参考プレイヤー",
 };
 
 export function playerTypeLabel(value: string | null) {

@@ -13,9 +13,12 @@ test("player list exposes team, main character, region, and detail route", () =>
 
 test("player detail covers release QA sections and natural empty states", () => {
   const page = read("src/app/players/[slug]/page.tsx") + read("src/components/player-profile.tsx");
+  // V71：未登録の見出しは出さない。大会実績・おすすめ動画は、情報があるときだけ表示する。
   for (const marker of ["使用キャラクター", "SNS・外部リンク", "大会実績", "関連動画", "情報源", "まだありません"]) assert.match(page, new RegExp(marker));
+  assert.ok(page.includes("player.tournamentResults.length ? <section"));
+  assert.doesNotMatch(page, /大会順位の掲載情報は確認できていません|おすすめ動画は確認できていません|30秒でわかる|使用関係（区分未確認）|掲載データの区分/);
   assert.doesNotMatch(page, /NO SIGNAL|nullを表示|>準備中</);
-  assert.match(page, /おすすめ動画は確認できたものから追加します。/);
+  assert.match(page, /公開済みの関連動画を掲載しています。/);
 });
 
 test("player image policy only permits allowlisted images and renders approved fallback copy", () => {
