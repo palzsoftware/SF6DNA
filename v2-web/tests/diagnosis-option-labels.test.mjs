@@ -46,7 +46,7 @@ test("Diagnosis loader changes only the label; id, value, scorePayload and order
   const loader = readFileSync(new URL("../src/lib/diagnosis.ts", import.meta.url), "utf8");
   assert.match(loader, /label: conciseOptionLabel\(scorePayload, String\(option\.value\), String\(option\.label\), /);
   assert.match(loader, /value: String\(option\.value\),/);
-  assert.match(loader, /scorePayload,\n/);
+  assert.match(loader, /scorePayload,\r?\n/);
   assert.match(loader, /displayOrder: Number\(option\.display_order \?\? 0\)/);
 });
 
