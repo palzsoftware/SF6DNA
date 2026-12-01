@@ -103,8 +103,9 @@ export function CharacterMoveExplorer({ groups, groupClassName, listClassName, c
         {active ? <button type="button" onClick={() => { setQuery(""); setCategory("all"); setScheme("all"); }}>絞り込みを解除</button> : null}
       </div>
     </div> : null}
+    {/* V74: カテゴリは既定で閉じる（スマホで先頭グループだけで約10,000pxになるため）。検索・カテゴリ選択・ページ内リンク（hash）では該当グループを開く。 */}
     {/* Native fragment navigation may open details before React hydrates. Only this native attribute is tolerated; identity checks remain below. */}
-    {filtered.length ? filtered.map((group, index) => <details suppressHydrationWarning className={groupClassName} key={group.type} open={active || index === 0 || group.items.some(item => visibleTarget && item.id === visibleTarget.id && item.anchorId === visibleTarget.anchorId)}>
+    {filtered.length ? filtered.map((group, index) => <details suppressHydrationWarning className={groupClassName} key={group.type} open={active || (!enabled && index === 0) || group.items.some(item => visibleTarget && item.id === visibleTarget.id && item.anchorId === visibleTarget.anchorId)}>
       <summary><strong>{group.label}</strong><span>{group.items.length}技</span></summary>
       <div className={listClassName} role={table ? "table" : undefined} aria-label={table ? `${group.label}の技データ` : undefined}>
         {group.items.map(item => <MoveContent key={item.id} content={item.content} />)}

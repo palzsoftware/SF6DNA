@@ -51,3 +51,16 @@ test("V73 move cards: frame table uses four columns on phones without changing t
   const order = ["startup", "active", "recovery", "total", "onHit", "onBlock", "damage"].map((k) => page.indexOf(`["${k}"`));
   assert.ok(order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1])), "field order stays 発生→持続→硬直→全体→ヒット→ガード→ダメージ");
 });
+
+test("V74 move explorer: categories start closed, and search / category / deep link still open the target group", () => {
+  const src = read("src/components/character-move-explorer.tsx");
+  assert.ok(src.includes("open={active || (!enabled && index === 0) || group.items.some("), "no group is open by default while the explorer is enabled");
+  // opening paths are unchanged: an active search/category/scheme filter, and a resolved deep-link target
+  assert.match(src, /const active = enabled && \(Boolean\(query\.trim\(\)\) \|\| category !== "all" \|\| scheme !== "all"\);/);
+  assert.match(src, /visibleTarget && item\.id === visibleTarget\.id && item\.anchorId === visibleTarget\.anchorId/);
+  assert.match(src, /focusMoveCardReference\(current, document\)/);
+  // each group keeps its name and move count visible while closed
+  assert.match(src, /<summary><strong>\{group\.label\}<\/strong><span>\{group\.items\.length\}技<\/span><\/summary>/);
+  // move cards themselves (ids, media, frames) are untouched by this change
+  assert.match(src, /group\.items\.map\(item => <MoveContent key=\{item\.id\} content=\{item\.content\} \/>\)/);
+});
