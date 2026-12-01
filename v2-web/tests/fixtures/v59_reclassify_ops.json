@@ -1,0 +1,299 @@
+[
+  {
+    "op": "reclassify",
+    "key": "v50-VO3w04Nhi4A-jamie",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル",
+      "caution": null
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル",
+      "caution": null
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-j8uwW8DkCjw-cammy",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament",
+        "counter"
+      ],
+      "origin": "選手・配信者本人のチャンネル",
+      "caution": null
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "counter",
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル",
+      "caution": null
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-sS_E0vnQ7_A-jp",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2025年の対戦動画）",
+      "caution": "動画公開時点（2025年7月）の対戦です。現行バージョンとは性能・調整が異なる場合があります。"
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "ranked_replay"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2025年の動画）",
+      "caution": "動画公開時点の内容です。現行バージョンと異なる場合があります。"
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-_nJMTLA6GVQ-kimberly",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament",
+        "setplay",
+        "combo"
+      ],
+      "origin": "個人の攻略解説チャンネル",
+      "caution": null
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "setplay",
+        "combo",
+        "tournament"
+      ],
+      "origin": "個人の攻略解説チャンネル",
+      "caution": null
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-FrMwUEpFjfA-kimberly",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament",
+        "setplay",
+        "combo"
+      ],
+      "origin": "個人の攻略解説チャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "setplay",
+        "combo",
+        "tournament"
+      ],
+      "origin": "個人の攻略解説チャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-Ik0I8lEBmWg-kimberly",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament",
+        "setplay",
+        "combo"
+      ],
+      "origin": "個人の攻略解説チャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "setplay",
+        "combo",
+        "tournament"
+      ],
+      "origin": "個人の攻略解説チャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-Ms1M5SPLMCM-blanka",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-9I011NwqDrI-dhalsim",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament",
+        "counter"
+      ],
+      "origin": "選手・配信者本人のチャンネル",
+      "caution": null
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "counter",
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル",
+      "caution": null
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-1fZBi9e5ZH4-dhalsim",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "counter",
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-QSntkZFxXzc-juri",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2024年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2024年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-Nj5dBGpkYq4-rashid",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament",
+        "counter"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2024年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "counter",
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2024年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-ZhAFWRNZ_qo-m-bison",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
+      "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。"
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-hxwq5iBmNSs-c-viper",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [],
+      "origin": "選手・配信者本人のチャンネル（2025年の対戦動画）",
+      "caution": "動画公開時点（2025年10月）の対戦です。現行バージョンとは性能・調整が異なる場合があります。"
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [],
+      "origin": "選手・配信者本人のチャンネル（2025年の動画）",
+      "caution": "動画公開時点の内容です。現行バージョンと異なる場合があります。"
+    }
+  },
+  {
+    "op": "reclassify",
+    "key": "v50-0zfn6GjV5l8-yasmine",
+    "before": {
+      "category": "対戦",
+      "contentCategories": [
+        "tournament",
+        "setplay"
+      ],
+      "origin": "選手・配信者本人のチャンネル",
+      "caution": null
+    },
+    "after": {
+      "category": "解説",
+      "contentCategories": [
+        "setplay",
+        "tournament"
+      ],
+      "origin": "選手・配信者本人のチャンネル",
+      "caution": null
+    }
+  }
+]

@@ -8612,7 +8612,7 @@
     "title": "【スト6】ジェイミーEVO5位に導いた\"なるおさん\"の神コーチング",
     "channelName": "タンタンメン",
     "sourceDate": "2026-07-06",
-    "category": "対戦",
+    "category": "解説",
     "origin": "選手・配信者本人のチャンネル",
     "playerSlug": null,
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
@@ -9524,14 +9524,14 @@
     "title": "獅白杯に向けドンさんにへしこキャミィ対策をコーチング!!ワイルドハントより難しい課題を授ける【ストリートファイター6】",
     "channelName": "ひぐちゃんねる",
     "sourceDate": "2026-04-04",
-    "category": "対戦",
+    "category": "解説",
     "origin": "選手・配信者本人のチャンネル",
     "playerSlug": "higuchi",
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
     "caution": null,
     "contentCategories": [
-      "tournament",
-      "counter"
+      "counter",
+      "tournament"
     ],
     "durationSeconds": 485,
     "publicationApproval": "APPROVED"
@@ -10452,11 +10452,11 @@
     "title": "MRスタックしてるJP使いにランクマで安定させる超重要戦略をコーチングするりゅうせい【スト6】",
     "channelName": "りゅうせい",
     "sourceDate": "2025-07-11",
-    "category": "対戦",
-    "origin": "選手・配信者本人のチャンネル（2025年の対戦動画）",
+    "category": "解説",
+    "origin": "選手・配信者本人のチャンネル（2025年の動画）",
     "playerSlug": "ryusei",
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
-    "caution": "動画公開時点（2025年7月）の対戦です。現行バージョンとは性能・調整が異なる場合があります。",
+    "caution": "動画公開時点の内容です。現行バージョンと異なる場合があります。",
     "contentCategories": [
       "ranked_replay"
     ],
@@ -11745,15 +11745,15 @@
     "title": "【キンバリー】大会上位キンバリーの使っていたコンボ・セットプレイ (メモ part37)【スト6】",
     "channelName": "隼「スト6」",
     "sourceDate": "2026-10-17",
-    "category": "対戦",
+    "category": "解説",
     "origin": "個人の攻略解説チャンネル",
     "playerSlug": null,
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要＋チャプター6件・概要文",
     "caution": null,
     "contentCategories": [
-      "tournament",
       "setplay",
-      "combo"
+      "combo",
+      "tournament"
     ],
     "durationSeconds": 97,
     "publicationApproval": "APPROVED"
@@ -11765,15 +11765,15 @@
     "title": "【キンバリー】大会上位キンバリーの使っていたコンボ・セットプレイ (メモ part29)【スト6】",
     "channelName": "隼「スト6」",
     "sourceDate": "2025-10-25",
-    "category": "対戦",
+    "category": "解説",
     "origin": "個人の攻略解説チャンネル（2025年の過去大会）",
     "playerSlug": null,
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要＋チャプター2件・概要文",
     "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。",
     "contentCategories": [
-      "tournament",
       "setplay",
-      "combo"
+      "combo",
+      "tournament"
     ],
     "durationSeconds": 53,
     "publicationApproval": "APPROVED"
@@ -11785,15 +11785,15 @@
     "title": "【キンバリー】大会上位キンバリーの使っていたコンボ・セットプレイまとめ (メモ part27)【スト6】",
     "channelName": "隼「スト6」",
     "sourceDate": "2025-07-23",
-    "category": "対戦",
+    "category": "解説",
     "origin": "個人の攻略解説チャンネル（2025年の過去大会）",
     "playerSlug": null,
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要＋チャプター5件・概要文",
     "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。",
     "contentCategories": [
-      "tournament",
       "setplay",
-      "combo"
+      "combo",
+      "tournament"
     ],
     "durationSeconds": 147,
     "publicationApproval": "APPROVED"
@@ -14075,7 +14075,7 @@
     "title": "【スト6、SF6】SFL US王者『Menaブランカ』の強さを徹底分析",
     "channelName": "ACQUA",
     "sourceDate": "2025-12-10",
-    "category": "対戦",
+    "category": "解説",
     "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
     "playerSlug": "acqua",
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
@@ -15702,14 +15702,14 @@
     "title": "ダルシム戦は敢えて待つ？獅白杯に向けて日本一のダルシム対策をしんじ兄やんに伝授するふ～ど【ふ～ど/スト6】",
     "channelName": "ふ〜ど Fuudo",
     "sourceDate": "2026-04-05",
-    "category": "対戦",
+    "category": "解説",
     "origin": "選手・配信者本人のチャンネル",
     "playerSlug": "fuudo",
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
     "caution": null,
     "contentCategories": [
-      "tournament",
-      "counter"
+      "counter",
+      "tournament"
     ],
     "durationSeconds": 788,
     "publicationApproval": "APPROVED"
@@ -15721,12 +15721,13 @@
     "title": "【Part1】SFLリーガーダルシム会議！ダルシムの全キャラ相性を徹底解説【スト6 ／YHC-餅／鶏めし／切り抜き】",
     "channelName": "鶏めしチャンネル",
     "sourceDate": "2025-03-20",
-    "category": "対戦",
+    "category": "解説",
     "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
     "playerSlug": "torimeshi",
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
     "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。",
     "contentCategories": [
+      "counter",
       "tournament"
     ],
     "durationSeconds": 943,
@@ -16677,7 +16678,7 @@
     "title": "CRカップに向けてUGさんにスト6の基礎とモダンジュリの戦い方を教えるマゴさん【ストリートファイター6】",
     "channelName": "マゴ /MAGO",
     "sourceDate": "2024-05-12",
-    "category": "対戦",
+    "category": "解説",
     "origin": "選手・配信者本人のチャンネル（2024年の過去大会）",
     "playerSlug": "mago",
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
@@ -17548,14 +17549,14 @@
     "title": "モダンラシード対策として一番重要なポイントを不破湊さんに解説するももち【CRカップコーチング】【スト６】",
     "channelName": "ももち / Momochi",
     "sourceDate": "2024-02-14",
-    "category": "対戦",
+    "category": "解説",
     "origin": "選手・配信者本人のチャンネル（2024年の過去大会）",
     "playerSlug": "momochi",
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
     "caution": "過去の大会の動画です。現行バージョンと異なる場合があります。",
     "contentCategories": [
-      "tournament",
-      "counter"
+      "counter",
+      "tournament"
     ],
     "durationSeconds": 653,
     "publicationApproval": "APPROVED"
@@ -19116,7 +19117,7 @@
     "title": "【スト6、SF6】ふ～どを撃破するVXbaoのベガの仕上がりが凄い！【トパンガコンセプトマッチ】",
     "channelName": "ACQUA",
     "sourceDate": "2025-12-29",
-    "category": "対戦",
+    "category": "解説",
     "origin": "選手・配信者本人のチャンネル（2025年の過去大会）",
     "playerSlug": "acqua",
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
@@ -21300,11 +21301,11 @@
     "title": "最上位層でモダンヴァイパーが躍動していたので思わず対戦リプレイを見るカワノ【スト6】",
     "channelName": "カワノKawano",
     "sourceDate": "2025-10-26",
-    "category": "対戦",
-    "origin": "選手・配信者本人のチャンネル（2025年の対戦動画）",
+    "category": "解説",
+    "origin": "選手・配信者本人のチャンネル（2025年の動画）",
     "playerSlug": "kawano",
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
-    "caution": "動画公開時点（2025年10月）の対戦です。現行バージョンとは性能・調整が異なる場合があります。",
+    "caution": "動画公開時点の内容です。現行バージョンと異なる場合があります。",
     "contentCategories": [],
     "durationSeconds": 884,
     "publicationApproval": "APPROVED"
@@ -23863,14 +23864,14 @@
     "title": "【スト6】「この起き攻めは唯一無二だろ!」SFL対抗戦の1シーンから着想を得たヤスミンの端投げ後起き攻めが思いのほかガチだった件。なお名前【なるお・ストリートファイター6】",
     "channelName": "なるおのひとりでできるもん",
     "sourceDate": "2026-08-17",
-    "category": "対戦",
+    "category": "解説",
     "origin": "選手・配信者本人のチャンネル",
     "playerSlug": null,
     "evidenceBasis": "動画ページのメタデータ（題名・投稿元・公開日・長さ・再生可否）＋チャンネル概要",
     "caution": null,
     "contentCategories": [
-      "tournament",
-      "setplay"
+      "setplay",
+      "tournament"
     ],
     "durationSeconds": 1593,
     "publicationApproval": "APPROVED"
