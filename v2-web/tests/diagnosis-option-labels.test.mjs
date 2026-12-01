@@ -82,3 +82,12 @@ test("5-way: the loader passes the input_issue flag; the result guide branches o
   // 採点の加算式は変更なし
   assert.ok(runner.includes("totals[key] = (totals[key] ?? 0) + Number(value || 0)"));
 });
+
+test("V73: the disable switch is empty by default and the loader filters by option value only", () => {
+  const { DISABLED_OPTION_VALUES } = loaded.exports;
+  assert.deepEqual([...DISABLED_OPTION_VALUES], []);
+  const loader = readFileSync(new URL("../src/lib/diagnosis.ts", import.meta.url), "utf8");
+  assert.match(loader, /DISABLED_OPTION_VALUES\.includes\(String\(item\.value\)\)/);
+  // with the option disabled, the remaining weak keeps the original combined wording (flag computed from the filtered list)
+  assert.match(loader, /options\.some\(\(item\) => String\(item\.value\) === INPUT_ISSUE_VALUE\)/);
+});

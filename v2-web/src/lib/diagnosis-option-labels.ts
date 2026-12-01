@@ -83,6 +83,11 @@ export const SELF_CHECK_LABELS: Record<string, Labels> = {
 // 5区分化（V71）：操作上の問題（コマンドミス・入力の暴発など）を、反応不足・知識不足と分けて選べる質問。
 // 得点は既存の weak と同じ（score_payload は DB 側で weak と同値）。原因は option.value = "input_issue" で区別する。
 export const INPUT_ISSUE_VALUE = "input_issue";
+/**
+ * DBを変更せずに選択肢を表示から外す無効化スイッチ（後方互換）。例: ["input_issue"] にすると、操作上の問題の選択肢を出さず、
+ * weak は従来の「反応・操作の両方を含む」文へ戻る。保存済み回答・採点・履歴は変わらない。通常は空。
+ */
+export const DISABLED_OPTION_VALUES: readonly string[] = [];
 export const INPUT_ISSUE_LABELS: Record<string, string> = {
   anti_air: "飛びは見えているのに、コマンドをミスして対空が出ないことがある",
   impact_response: "インパクトを返そうとして、入力ミスや暴発で出ないことがある",

@@ -164,10 +164,10 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   'src/lib/daily-training-quality.ts': '87add697c763db20f0f73291362aca9f71ea85c9cd1263a2c179f4bfb4598cd7',
   'src/lib/daily-training-details.ts': '5e80df3b9247292506a16282a0d56bbc5a188b6dafea294623ff7463c8317c8a',
   // V70（ユーザー承認）：自己評価型の回答文の表示専用の対応表。id・value・scorePayload・並び順は変更しない。
-  'src/lib/diagnosis-option-labels.ts': '8ad83c9cf8924e27eb8a244eddcb55b20743ab74e0bd309a098a22d2b953cf6e',
+  'src/lib/diagnosis-option-labels.ts': '661b248c26fce5e7fd765a6c0c210f2b437434570b956aec892e0702bd0832ee',
   // V71：5区分化（input_issue）の表示・結果ガイド分岐を追加（採点の加算式・id・value・scorePayloadは不変）。
   // V70：選択肢の label だけを対応表で差し替える1か所の変更（採点・保存は同一）。
-  'src/lib/diagnosis.ts': '664452589fc1f04fce5b0485b805d756625506f1b62de80609a5c3ec3198129c',
+  'src/lib/diagnosis.ts': '6da2169126e563c8eac52ac77d2f5ed7f424bcc57ffced94f6b60e8e6d0aef20',
   'src/components/daily-training-setup-guide.tsx': 'abacf5b7b2479ce862c6868bf02feb30034814cf173c0cbe08d13ee0d6160af9',
   'src/lib/diagnosis-axis-labels.ts': '08cdfb16e77dcca105ac1b168cb823c54510429740999c62142401526d5c5b32',
   'src/lib/diagnosis-history-cloud.ts': '9d0e7c79c21c23718040d045cf1317404bef9de23123daf16a91dab045e7d82b',

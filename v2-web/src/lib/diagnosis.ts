@@ -1,4 +1,4 @@
-import { INPUT_ISSUE_VALUE, conciseOptionLabel } from "@/lib/diagnosis-option-labels";
+import { DISABLED_OPTION_VALUES, INPUT_ISSUE_VALUE, conciseOptionLabel } from "@/lib/diagnosis-option-labels";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import type { DiagnosisDefinition, DiagnosisQuestion } from "@/types/diagnosis";
 
@@ -58,7 +58,7 @@ export async function getDiagnosisBySlug(slug: string): Promise<DiagnosisDefinit
   }
 
   const mapped: DiagnosisQuestion[] = (questions ?? []).map((row) => {
-    const options = Array.isArray(row.diagnosis_options) ? row.diagnosis_options : [];
+    const options = (Array.isArray(row.diagnosis_options) ? row.diagnosis_options : []).filter((item) => !DISABLED_OPTION_VALUES.includes(String(item.value)));
     return {
       id: String(row.id),
       prompt: String(row.prompt),
