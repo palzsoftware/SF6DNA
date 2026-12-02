@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isAnalysisPreviewAllowed } from "@/lib/analysis/preview-guard";
 
 export const metadata = {
   title: "マイ機能",
@@ -16,6 +17,8 @@ const tools = [
 ];
 
 export default function ToolsPage() {
+  // Analysis tools stay Preview/Development only until the release gate is approved.
+  const visibleTools = isAnalysisPreviewAllowed() ? [...tools, { href: "/tools/analysis", title: "分析ツール（プレビュー）", body: "確反・連携の隙・コンボ・起き攻めの比較ツール。公開前の確認用です。" }] : tools;
   return (
     <div className="site-shell page-stack">
       <section className="hero">
@@ -24,7 +27,7 @@ export default function ToolsPage() {
         <p>お気に入りや対戦記録など、個人向けの管理機能をまとめています。端末内保存を使う項目は、このブラウザ内だけに保持されます。</p>
       </section>
       <section className="tool-card-grid">
-        {tools.map((tool) => (
+        {visibleTools.map((tool) => (
           <Link className="info-panel tool-link-card" href={tool.href} key={tool.href}>
             <h2>{tool.title}</h2>
             <p>{tool.body}</p>
