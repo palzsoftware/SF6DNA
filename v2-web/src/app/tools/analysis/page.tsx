@@ -9,6 +9,7 @@ const tools = [
   { href: "/tools/combo-finder", title: "コンボ検索", body: "参考攻略カードを始動・位置・条件で絞り込みます。" },
   { href: "/tools/combo-calc", title: "コンボダメージ計算", body: "基礎ダメージの合計とゲージ必要量を計算します。補正は入力した表のみ（未検証）。" },
   { href: "/tools/oki", title: "起き攻め検索", body: "実測した起き上がりフレームに持続を重ねる技を探します。" },
+  { href: "/me/collection", title: "苦手キャラとコレクション", body: "苦手キャラのメモと、技・コンボ・動画・Playerのコレクション。この端末内だけに保存。" },
   { href: "/me/dashboard", title: "マイダッシュボード", body: "お気に入り・マイキャラ・ランク・学習の保存状況と、既存マイ機能への入口。読み取り専用。" },
   { href: "/tools/gif-candidates", title: "技GIF候補の確認", body: "切り出し確認済みで未承認のGIF候補をPreviewで確認します。公開カードには未接続。" },
   { href: "/tools/frames", title: "フレームデータ検索", body: "全キャラの技を発生・ガード時有利不利・持続で絞り込み、最大4技を比較します。" },

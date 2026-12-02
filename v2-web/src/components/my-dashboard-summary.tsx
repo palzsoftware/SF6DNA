@@ -3,18 +3,21 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { readLearningProgress } from "@/lib/character-learning-progress";
+import { readCollection, readWeakMatchups } from "@/lib/personal-extras";
 import { getCharacterStatuses, getFavoriteCharacterSlugs, getRankHistory, type PersonalOwner } from "@/lib/personalization-storage";
 import { usePersonalizationOwner } from "@/lib/use-personalization-owner";
 
-type Summary = { favorites: number; main: string[]; sub: string[]; learning: string[]; lastRank: string | null; learnedCharacters: number; learnedItems: number };
+type Summary = { favorites: number; main: string[]; sub: string[]; learning: string[]; lastRank: string | null; weak: string[]; collection: number; learnedCharacters: number; learnedItems: number };
 
 function load(owner: PersonalOwner): Summary {
   const statuses = getCharacterStatuses(owner);
   const pick = (s: string) => Object.entries(statuses).filter(([, v]) => v === s).map(([k]) => k);
-  const rank = getRankHistory(owner)[0];
+  const history = getRankHistory(owner); // sorted oldest -> newest
+  const rank = history[history.length - 1];
   const progress = readLearningProgress(owner) ?? {};
   const entries = Object.values(progress);
   return {
+    weak: Object.keys(readWeakMatchups(owner)), collection: readCollection(owner).length,
     favorites: getFavoriteCharacterSlugs(owner).length, main: pick("main"), sub: pick("sub"), learning: pick("learning"),
     lastRank: rank ? `${rank.characterName} ${rank.metric} ${rank.value}（${rank.date}）` : null,
     learnedCharacters: entries.length, learnedItems: entries.reduce((n, e) => n + (e?.done?.length ?? 0), 0),
@@ -40,6 +43,8 @@ export function MyDashboardSummary() {
       <div><dt>メイン</dt><dd>{list(summary.main)}</dd></div>
       <div><dt>サブ</dt><dd>{list(summary.sub)}</dd></div>
       <div><dt>練習中</dt><dd>{list(summary.learning)}</dd></div>
+      <div><dt>苦手キャラ</dt><dd>{list(summary.weak)}（<Link href="/me/collection">管理</Link>）</dd></div>
+      <div><dt>コレクション</dt><dd>{summary.collection}件（<Link href="/me/collection">開く</Link>）</dd></div>
       <div><dt>直近のランク記録</dt><dd>{summary.lastRank ?? "記録なし"}（<Link href="/rank-tracker">開く</Link>）</dd></div>
       <div><dt>学習ロードマップ</dt><dd>{summary.learnedCharacters}キャラ・{summary.learnedItems}項目をチェック済み</dd></div>
     </dl>
