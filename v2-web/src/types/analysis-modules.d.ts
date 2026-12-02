@@ -30,6 +30,7 @@ declare module "*/frame-search-core.mjs" {
   export const MAX_COMPARE: number;
   export const BOUND_FIELDS: readonly { min: string; max: string; field: string; label: string }[];
   export function buildRows(index: any, parseFrameValue: any): any[];
+  export function emptyState(): Record<string, string>;
   export function runSearch(rows: any[], state: Record<string, string>): { blocked: boolean; errors: { id: string; message: string }[]; list: any[]; unknownExcluded: number; activeBoundFields: any[] };
   export function paramsToState(params: URLSearchParams, byId: Map<string, any>): { state: Record<string, string>; compare: string[] };
   export function stateToParams(state: Record<string, string>, compare: string[]): URLSearchParams;

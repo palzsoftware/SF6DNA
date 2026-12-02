@@ -32,3 +32,12 @@ test("preview guard: production closed, preview open", async () => {
   assert.equal(isAnalysisPreviewAllowed({ VERCEL_ENV: "preview", NODE_ENV: "production" }), true);
   assert.equal(isAnalysisPreviewAllowed({ NODE_ENV: "production" }), false);
 });
+
+test("advanced search page is Preview-gated and reuses the public search + frame core", async () => {
+  const { readFileSync } = await import("node:fs");
+  const s = readFileSync(new URL("../src/app/tools/search/page.tsx", import.meta.url), "utf8");
+  assert.match(s, /assertAnalysisPreview\(\)/);
+  assert.match(s, /searchAcrossContent/);
+  assert.match(s, /runSearch/);
+  assert.match(s, /noindex|index: false/);
+});
