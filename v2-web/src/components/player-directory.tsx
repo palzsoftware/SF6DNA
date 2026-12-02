@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { playerDetailHref, playerDirectoryHref, readPlayerDirectoryState, type PlayerDirectoryState } from "@/lib/player-directory-navigation";
 import { Suspense, useDeferredValue, useMemo } from "react";
 import { playerMatchesQuery, playerMatchesFilters } from "@/lib/player-directory-filter";
-import { playerRoleLabel } from "@/lib/player-labels";
+import { characterRoleLabels } from "@/lib/player-labels";
 import { playerTypeLabel } from "@/lib/player-labels";
 import type { PlayerSummary } from "@/types/player";
 import styles from "@/app/players/players.module.css";
@@ -105,7 +105,7 @@ function PlayerDirectoryControls({ players }: { players: PlayerSummary[] }) {
       <p className={styles.resultCount} aria-live="polite">{filteredPlayers.length}件</p>
     </div>
     {filteredPlayers.length ? <div className={styles.playerGrid}>{filteredPlayers.map((player) => {
-      const characterLabels = player.characters.map(item => `${item.characterName}（${playerRoleLabel(item.role)}）`);
+      const characterLabels = characterRoleLabels(player.characters);
       return <Link className={`${styles.playerCard}${player.imageUrl ? "" : " character-card--no-image"}`} style={{ borderColor: playerTeamAccent(player.teamName) }} href={playerDetailHref(player.slug, state)} key={player.id}><div className={styles.playerMark} aria-hidden="true">{Array.from(player.displayName)[0]}</div><div className={styles.cardBody}><p className="eyebrow">{playerTypeLabel(player.playerType)}</p><h2>{player.displayName}</h2><dl><div><dt>所属チーム</dt><dd style={{ color: playerTeamAccent(player.teamName) }}>{player.teamName ?? "チーム情報なし"}</dd></div><div><dt>使用キャラクター</dt><dd>{characterLabels.join(" / ") || "確認中"}</dd></div><div><dt>地域</dt><dd>{player.region ?? player.countryCode ?? "未登録"}</dd></div></dl><span>プロフィールを見る →</span></div></Link>;
     })}</div> : <div className="empty-state"><p>条件に一致するプレイヤーはいません。名前や絞り込み条件を変えて探せます。</p><button className="inline-button button-secondary" type="button" onClick={clearAll}>絞り込みを解除</button></div>}
   </section>;

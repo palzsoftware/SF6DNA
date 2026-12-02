@@ -30,3 +30,22 @@ export function playerRoleLabel(value: string | null) {
   if (!value) return "使用キャラクター";
   return PLAYER_ROLE_LABELS[value] ?? "使用キャラクター";
 }
+
+type CharacterRoleLike = { characterSlug: string; characterName: string; role: string | null };
+
+/** Same character listed under several roles (e.g. main + historical) is shown once. */
+export function uniqueCharacterNames(characters: CharacterRoleLike[]) {
+  return Array.from(new Map(characters.map((item) => [item.characterSlug, item.characterName])).values());
+}
+
+/** One label per character; roles of the same character are merged: "ガイル（メイン・過去の使用）". */
+export function characterRoleLabels(characters: CharacterRoleLike[]) {
+  const byCharacter = new Map<string, { name: string; roles: string[] }>();
+  for (const item of characters) {
+    const entry = byCharacter.get(item.characterSlug) ?? { name: item.characterName, roles: [] };
+    const role = playerRoleLabel(item.role);
+    if (!entry.roles.includes(role)) entry.roles.push(role);
+    byCharacter.set(item.characterSlug, entry);
+  }
+  return Array.from(byCharacter.values(), (entry) => `${entry.name}（${entry.roles.join("・")}）`);
+}

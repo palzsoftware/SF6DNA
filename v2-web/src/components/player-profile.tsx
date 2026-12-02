@@ -10,7 +10,7 @@ import { videoPlayerHref } from "@/lib/video-player-filter";
 import Link from "next/link";
 import styles from "@/app/players/players.module.css";
 
-import { playerTypeLabel } from "@/lib/player-labels";
+import { playerTypeLabel, uniqueCharacterNames } from "@/lib/player-labels";
 import { formatVideoPublishedDate } from "@/lib/event-media";
 import type { VideoSummary } from "@/lib/event-media";
 import type { PlayerDetail } from "@/types/player";
@@ -33,10 +33,10 @@ export function PlayerProfile({ player, relatedVideos, relatedVideoError = false
   return <div className={`site-shell page-stack ${styles.playerPage} experience-profile`}>
     <section className={`character-hero ${styles.hero}`}>
       <div className={styles.heroCopy}><p className="eyebrow">プレイヤープロフィール</p><h1>{player.displayName}</h1>{player.realName ? <p className={styles.realName}>{player.realName}</p> : null}<p>{summary ?? "公開情報を確認できた項目から掲載しています。"}</p>
-        <dl className={styles.facts}><div><dt>種別</dt><dd>{playerTypeLabel(player.playerType)}</dd></div>{player.teamName ? <div><dt>所属チーム</dt><dd style={{ color: playerTeamAccent(player.teamName) }}>{player.teamName}</dd></div> : null}<div><dt>地域</dt><dd>{playerRegionLabel(player.region, player.countryCode)}</dd></div><div><dt>使用キャラクター</dt><dd>{player.characters.map((item) => item.characterName).join(" / ") || "確認中"}</dd></div></dl>
+        <dl className={styles.facts}><div><dt>種別</dt><dd>{playerTypeLabel(player.playerType)}</dd></div>{player.teamName ? <div><dt>所属チーム</dt><dd style={{ color: playerTeamAccent(player.teamName) }}>{player.teamName}</dd></div> : null}<div><dt>地域</dt><dd>{playerRegionLabel(player.region, player.countryCode)}</dd></div><div><dt>使用キャラクター</dt><dd>{uniqueCharacterNames(player.characters).join(" / ") || "確認中"}</dd></div></dl>
         <Link className="button-primary inline-button" href="#player-videos">この選手の動画を見る</Link>
       </div>
-      <PlayerIdentity name={player.displayName} imageUrl={player.imageUrl} team={player.teamName} region={player.region ?? player.countryCode} characters={player.characters.map((item) => item.characterName)} />
+      <PlayerIdentity name={player.displayName} imageUrl={player.imageUrl} team={player.teamName} region={player.region ?? player.countryCode} characters={uniqueCharacterNames(player.characters)} />
     </section>
     <nav aria-label="プレイヤーの移動"><Link className="text-link" href={safePlayerDirectoryReturn(directoryHref)}>← プレイヤー一覧に戻る</Link></nav>
     <p className="muted">所属チームと使用キャラクターは、公開情報で確認できた内容です。現在の所属やメインキャラを断定するものではありません。</p>
