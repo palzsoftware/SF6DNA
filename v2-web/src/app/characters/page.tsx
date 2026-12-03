@@ -1,5 +1,6 @@
 import { publicPageMetadata } from "@/lib/public-page-metadata";
 import Link from "next/link";
+import { DnaKeyVisual } from "@/components/brand-graphics";
 import { CharacterCard } from "@/components/character-card";
 import { characterDataSourceStatus, listCharacters } from "@/lib/characters";
 import { getPreReleaseCharacter } from "@/lib/pre-release-character";
@@ -47,12 +48,14 @@ export default async function CharactersPage({
 
   return (
     <div className="site-shell page-stack">
-      <section className="hero compact-hero">
+      <section className="hero compact-hero list-hero">
+        <DnaKeyVisual />
         <p className="eyebrow">CHARACTERS</p>
         <h1>キャラクター辞典</h1>
         <p>
           キャラクターの特徴や、関連プレイヤー・動画を探せます。
         </p>
+        <p className="list-hero__count" aria-live="polite"><b>{visibleCharacters.length}</b><span>/ {characters.length} キャラクター{query ? `（「${query}」で絞り込み中）` : ""}</span></p>
       </section>
 
       <section className="character-tools" aria-label="キャラクター検索と補助機能">

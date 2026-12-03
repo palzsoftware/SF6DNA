@@ -142,3 +142,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .nav-sep { margin-inline: 2px; }
   .site-brand__glyph { width: 18px; height: 24px; }
 }
+
+/* v113 stage 2: list hero + character card depth */
+.list-hero { position: relative; overflow: hidden; isolation: isolate; }
+.list-hero .dna-key { opacity: .28; z-index: -1; }
+.list-hero__count { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 0; color: var(--muted); font-weight: 700; }
+.list-hero__count b { font-size: 2.4rem; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.character-card[data-character-slug] { position: relative; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.character-card[data-character-slug]::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: var(--char-accent, var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+.character-card[data-character-slug]:hover, .character-card[data-character-slug]:focus-visible { border-color: var(--char-accent, var(--accent)); box-shadow: 0 10px 26px -14px var(--char-accent, var(--accent)); }
+.character-card[data-character-slug]:hover::after, .character-card[data-character-slug]:focus-visible::after { transform: scaleX(1); }
+.character-card__nameplate h2 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: .01em; }
+.character-card__cta { font-weight: 800; color: var(--char-accent, var(--accent)); }
+.character-card__cta span { display: inline-block; transition: transform .18s ease; }
+.character-card:hover .character-card__cta span { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .character-card[data-character-slug], .character-card[data-character-slug]::after, .character-card__cta span { transition: none; } .character-card:hover .character-card__cta span { transform: none; } }
+@media (max-width: 720px) { .list-hero .dna-key { opacity: .14; } }
