@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CollectionAdd } from "@/components/collection-add";
 import { AdZone } from "@/components/ad-zone";
 import Image from "next/image";
+import { DnaKeyVisual } from "@/components/brand-graphics";
 import Link from "next/link";
 import { CharacterMoveExplorer } from "./character-move-explorer";
 import { Sf6CommandInput } from "./sf6-command-input";
@@ -134,7 +135,7 @@ export function UnifiedMoveCard({ move, variants = [move], evidence, kind }: { m
     {variants.map((item, variantIndex) => <section className={styles.frameVariant} key={`${item.id}-frames`} data-frame-move-id={item.id}
       data-official-source={(item as UnifiedMove & { ws5CanonicalSource?: string }).ws5CanonicalSource}>
       {variants.length > 1 ? <strong>数値セット{variantIndex + 1}</strong> : null}
-      <dl className={styles.frames}>{fields.map(([field, label]) => <div key={field}><dt>{label}</dt>
+      <dl className={styles.frames}>{fields.map(([field, label]) => <div key={field} data-frame-field={field}><dt>{label}</dt>
         <dd>{frameDisplayUnit(unifiedFrameValue(item, field, showOfficialTxtValues), field)}</dd></div>)}</dl>
     </section>)}
     <details className={styles.moveDetails}><summary>詳細（条件・Patch・照合・出典）</summary>
@@ -222,7 +223,8 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
   const connectedVideos = videos.filter((video, index) => safeExternalUrl(video.url) && videos.findIndex(row => row.id === video.id) === index);
   return <div className={`site-shell ${styles.page}`} data-character-template="unified-v1" data-character-slug={character.slug}>
     <section className={styles.hero} aria-labelledby="character-title">
-      <div><p className="eyebrow">キャラクター</p><h1 id="character-title">{character.name}</h1><CollectionAdd kind="character" refId={character.slug} label={character.name} />
+      <DnaKeyVisual />
+      <div className={styles.heroCopy}><p className="eyebrow">キャラクター</p><h1 id="character-title">{character.name}</h1><CollectionAdd kind="character" refId={character.slug} label={character.name} />
         <p className={styles.english} aria-label="英名">{character.nameEn ?? "英名確認中"}</p>
         <p>{publicText(character.shortDescription, "概要は確認中です。")}</p>
         {showPreferences ? <CharacterPreferenceActions slug={character.slug} /> : null}
