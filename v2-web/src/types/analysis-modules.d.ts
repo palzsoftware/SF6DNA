@@ -39,3 +39,12 @@ declare module "*/frame-search-core.mjs" {
 declare module "*/frame-parse.mjs" {
   export function parseFrameValue(raw: unknown): any;
 }
+
+declare module "*/counterplay-schema.mjs" {
+  export const SITUATIONS: string[];
+  export const KINDS: string[];
+  export const VERIFICATION: string[];
+  export function validateEntry(entry: unknown): string[];
+  export function groupByKind(entries: any[]): Record<string, any[]>;
+  export function entriesFor(entries: any[], me: string, opp: string): any[];
+}

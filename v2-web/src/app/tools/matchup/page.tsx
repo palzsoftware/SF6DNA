@@ -4,6 +4,9 @@ import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { characterOptions, getFrameIndex } from "@/lib/analysis/punish-data";
 import { findPunishes, listUnsafeMoves } from "@/lib/analysis/punish-finder.mjs";
 import "./matchup.css";
+import { CounterplayPanel } from "@/components/counterplay-panel";
+import counterplayEntries from "@/data/counterplay-entries.json";
+import { entriesFor, groupByKind } from "@/lib/analysis/counterplay-schema.mjs";
 import { AnalysisHero, CharSelect, Notes, PATCH_NOTE, one, type SP } from "../_components/analysis";
 
 export const metadata: Metadata = { title: "キャラ対策ガイド（プレビュー）", robots: { index: false, follow: false } };
@@ -110,6 +113,7 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
             {shown.map((r) => <MoveRow key={r.m.key} r={r} side={view === "attack" ? "me" : "opp"} />)}
           </ol>
           {shown.length === 0 ? <p className="info-panel">この条件に該当する技がありません。</p> : null}
+          <CounterplayPanel groups={groupByKind(entriesFor(counterplayEntries as any[], me, opp))} />
           <section className="info-panel mu-links">
             <h2>関連ページ</h2>
             <ul>
