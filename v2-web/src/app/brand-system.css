@@ -158,3 +158,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .character-card:hover .character-card__cta span { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .character-card[data-character-slug], .character-card[data-character-slug]::after, .character-card__cta span { transition: none; } .character-card:hover .character-card__cta span { transform: none; } }
 @media (max-width: 720px) { .list-hero .dna-key { opacity: .14; } }
+
+/* v115 stage 2: diagnosis result (global class names owned by diagnosis-runner) */
+.diagnosis-result { border-top: 3px solid var(--accent); position: relative; }
+.diagnosis-result h2 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); letter-spacing: -.01em; }
+.diagnosis-task-card { border-left: 3px solid var(--accent); transition: border-color .15s ease; }
+.diagnosis-task-symbol { color: var(--accent); }
+.diagnosis-task-plan strong { font-size: 1.05rem; }
+@media (prefers-reduced-motion: reduce) { .diagnosis-task-card { transition: none; } }

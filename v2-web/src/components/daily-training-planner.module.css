@@ -70,3 +70,9 @@
   .card, .progressTrack span { transition: none; }
   .cardBody { animation: none; }
 }
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero :global(.dna-key) { opacity: .18; z-index: -1; }
+.progressTrack span { background: linear-gradient(90deg, var(--accent), var(--link)); }
+.number { font-size: 1.9rem; letter-spacing: -.02em; }
+@media (hover: hover) { .card:hover { border-color: var(--card-accent); } }
+@media (prefers-reduced-motion: reduce) { .progressTrack span, .card { transition: none; } }

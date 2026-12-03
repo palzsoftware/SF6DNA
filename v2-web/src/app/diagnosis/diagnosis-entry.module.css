@@ -24,3 +24,10 @@
 @media (hover: hover) { .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.12); } }
 @media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } .hero { padding: 24px 20px; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+.heroDna { position: relative; overflow: hidden; isolation: isolate; }
+.heroDna :global(.dna-key) { opacity: .22; z-index: -1; }
+.steps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 22px 0 0; padding: 0; }
+.steps li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--border, #3a4652); border-radius: 999px; font-weight: 700; font-size: .9rem; background: color-mix(in srgb, var(--surface, #121923) 80%, transparent); }
+.steps b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent, #ff7a18); color: #111; font-variant-numeric: tabular-nums; }
+.card { border-top: 3px solid var(--card-accent); }
+@media (hover: hover) { .card:hover { border-color: var(--card-accent); box-shadow: 0 12px 28px -16px var(--card-accent); } }

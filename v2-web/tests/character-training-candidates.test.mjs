@@ -157,7 +157,8 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V70（ユーザー承認）：保存先の説明文の書き換え（表示のみ）。
   'src/components/daily-training-planner.tsx': 'dda3656eb68ce3e9ac4f4c9d18784fe2abb77ac951ec9f32b143784489fb5f47',
   // V76（ユーザー承認・統合監査COPY-02）：診断一覧の空表示の文言（表示のみ）。
-  'src/app/diagnosis/page.tsx': 'b8ed7cfdded6c97c96b31b89c95ec3513933c0376eba8163d269bd30103a92ba',
+  // V115（ユーザー指示 2026-12-03「診断のデザイン刷新」）：DNAキービジュアルと3ステップ表示の追加のみ（診断一覧の取得・リンク・文言は不変）。
+  'src/app/diagnosis/page.tsx': 'dc9c15f218c2f6da2c1d4391f21050c523fbd87d4a7c99146ee36c8b42c0dbbc',
   // V73（ユーザー承認）：参考資料の折りたたみ（表示のみ）／タイマーのスマホ2列化（CSS）。
   'src/components/daily-training-references.tsx': '38dc6a39b39ea6c1fc9b5b19ce2fa7284b79103753ab8c9a8a013a3c0764c9fd',
   'src/components/daily-training-quality-card.module.css': '1827500631c647a74f7098b442511cd85dfa8a34f5ac923498bca42e861d7c03',
@@ -173,6 +174,9 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   'src/components/daily-training-setup-guide.tsx': 'abacf5b7b2479ce862c6868bf02feb30034814cf173c0cbe08d13ee0d6160af9',
   'src/lib/diagnosis-axis-labels.ts': '08cdfb16e77dcca105ac1b168cb823c54510429740999c62142401526d5c5b32',
   'src/lib/diagnosis-history-cloud.ts': '9d0e7c79c21c23718040d045cf1317404bef9de23123daf16a91dab045e7d82b',
+  // V115（ユーザー指示 2026-12-03）：デザイン刷新のCSS追記のみ（既存規則は不変・末尾への追加）。
+  'src/app/diagnosis/diagnosis-entry.module.css': 'e0b9380ea4c76d830edefc3910cce53109625ba427c4a179b2bcaa530f1eb728',
+  'src/components/daily-training-planner.module.css': '26b05f2be7e353798b9524dd71171050cc6e4468515e0c439d5176232ae3bb5a',
 };
 const webDir = new URL('..', import.meta.url);
 const git = (...args) => execFileSync('git', args, { cwd: webDir, encoding: 'utf8' }).trim();
