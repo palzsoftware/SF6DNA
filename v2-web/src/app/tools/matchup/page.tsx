@@ -123,6 +123,7 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
             <label>距離<select name="dist" defaultValue={dist}><option value="">指定なし</option><option value="near">近距離</option><option value="mid">中距離</option><option value="far">遠距離</option></select></label>
             <label>画面位置<select name="pos" defaultValue={pos}><option value="">指定なし</option><option value="center">画面中央</option><option value="corner">画面端</option></select></label>
             <label>SAゲージ（本数）<select name="sa" defaultValue={saW}><option value="">指定なし</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+            <label>Driveゲージ（目盛り）<select name="drive" defaultValue={drW}><option value="">指定なし</option>{[0,1,2,3,4,5,6,7,8,9,10].map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
             <button type="submit" className="primary-button">条件を反映</button>
             <Link href={`/tools/combo-finder?character=${me}`}>{name(me)}のコンボ検索へ</Link>
           </form>

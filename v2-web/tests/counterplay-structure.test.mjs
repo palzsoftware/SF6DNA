@@ -58,3 +58,9 @@ test("shipped entries reference existing combo cards and official moves", () => 
   const official = JSON.parse(readFileSync(new URL("../src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json", import.meta.url), "utf8"));
   for (const e of data) { assert.ok(official[e.opponentMoveId], `${e.id}: opponentMoveId`); if (e.comboId) assert.ok(ids.has(e.comboId), `${e.id}: comboId`); }
 });
+
+test("drive gauge condition: entry = required amount, want = what the player has, unknown stays unknown", () => {
+  assert.equal(matchConditions({ gauge: { sa: null, drive: 2 } }, { drive: 1 }), "mismatch");
+  assert.equal(matchConditions({ gauge: { sa: null, drive: 2 } }, { drive: 2 }), "match");
+  assert.equal(matchConditions({ gauge: { sa: null, drive: null } }, { drive: 2 }), "unknown");
+});
