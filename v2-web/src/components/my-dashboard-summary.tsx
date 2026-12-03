@@ -25,7 +25,7 @@ function load(owner: PersonalOwner): Summary {
 }
 
 /** Read-only summary of data that already lives on this device. It writes nothing and creates no new storage. */
-export function MyDashboardSummary() {
+export function MyDashboardSummary({ names = {} }: { names?: Record<string, string> }) {
   const { state } = usePersonalizationOwner();
   const [summary, setSummary] = useState<Summary | null>(null);
   const owner = state.status === "ready" ? state.owner : null;
@@ -36,7 +36,7 @@ export function MyDashboardSummary() {
   if (state.status === "loading") return <p>読み込み中です。</p>;
   if (state.status === "error") return <p role="alert">この端末の保存先を確認できませんでした。再読み込みしてください。</p>;
   if (!summary) return <p>読み込み中です。</p>;
-  const list = (slugs: string[]) => (slugs.length ? slugs.map((s) => <Link key={s} href={`/characters/${s}`}>{s} </Link>) : "未設定");
+  const list = (slugs: string[]) => (slugs.length ? slugs.map((s) => <Link key={s} href={`/characters/${s}`}>{names[s] ?? s} </Link>) : "未設定");
   return (
     <dl className="info-panel" style={{ display: "grid", gap: 8 }}>
       <div><dt>お気に入りキャラ</dt><dd>{summary.favorites}件（<Link href="/favorites">開く</Link>）</dd></div>

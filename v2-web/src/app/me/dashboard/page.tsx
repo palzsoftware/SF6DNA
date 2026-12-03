@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { characterOptions } from "@/lib/analysis/punish-data";
 import { MyDashboardSummary } from "@/components/my-dashboard-summary";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 
@@ -21,7 +22,7 @@ export default async function MyDashboardPage() {
         <h1>マイダッシュボード</h1>
         <p>既存のマイ機能への入口です。ここでは保存データを読むだけで、新しく保存するものはありません。</p>
       </section>
-      <MyDashboardSummary />
+      <MyDashboardSummary names={Object.fromEntries(characterOptions().map((c) => [c.slug, c.name]))} />
       <section className="tool-card-grid">{links.map((l) => <Link className="info-panel tool-link-card" href={l.href} key={l.href}><h2>{l.title}</h2></Link>)}</section>
     </div>
   );
