@@ -160,7 +160,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 @media (max-width: 720px) { .list-hero .dna-key { opacity: .14; } }
 
 /* v115 stage 2: diagnosis result (global class names owned by diagnosis-runner) */
-.diagnosis-result { border-top: 3px solid var(--accent); position: relative; }
+section.info-panel.diagnosis-result, .diagnosis-result { border-top: 3px solid var(--accent); position: relative; }
 .diagnosis-result h2 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); letter-spacing: -.01em; }
 .diagnosis-task-card { border-left: 3px solid var(--accent); transition: border-color .15s ease; }
 .diagnosis-task-symbol { color: var(--accent); }

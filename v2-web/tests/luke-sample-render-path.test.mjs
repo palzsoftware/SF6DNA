@@ -53,30 +53,42 @@ function setup(slug){return loader(app,{
  '@/lib/character-unified-evidence':{characterUnifiedEvidence:async()=>({})},
  '@/lib/official-txt-character-page-connection.mjs':{isWs5LocalCardRequest:()=>false},
 });}
-async function renderRoute(env,sample,slug='luke'){
+async function renderRoute(env,sample,slug='luke',tab){
  const prior=process.env.VERCEL_ENV;
  try { process.env.VERCEL_ENV=env;
   const l=setup(slug),Page=l.load(path.join(app,'src/app/characters/[slug]/page.tsx')).default;
-  return renderToStaticMarkup(await Page({params:Promise.resolve({slug}),searchParams:Promise.resolve({sample})}));
+  return renderToStaticMarkup(await Page({params:Promise.resolve({slug}),searchParams:Promise.resolve({sample,tab})}));
  } finally {if(prior===undefined)delete process.env.VERCEL_ENV;else process.env.VERCEL_ENV=prior;}
 }
 for(const env of ['preview','development']) for(const sample of [undefined,'luke','invalid',['luke']]) {
  test(`${env} ${JSON.stringify(sample)} renders one existing combo through actual route and common component`,async()=>{
-  const html=await renderRoute(env,sample);
+  const html=await renderRoute(env,sample,'luke','combos');
   assert.equal((html.match(/<h3(?: [^>]*)?>しゃがみ中K始動・キャンセルラッシュ<\/h3>/g)||[]).length,1);
   assert.ok(html.includes('/media/qa/luke/combo-clean-20261011.mp4'));
   assert.ok(!html.includes('combo-reference.mp4'));
-  assert.equal(html.includes('id="luke-sample-cards"'),sample==='luke');
+  assert.equal(html.includes('id="luke-sample-cards"'),false,'sample move cards belong to the moves tab');
   assert.ok(html.includes('別録画'));
   const comboIndex=html.indexOf('id="combo-luke-crmk-rush-20261011"');
   assert.ok(comboIndex>html.indexOf('id="pilot-combos"'));
-  assert.ok(comboIndex<html.indexOf('id="pilot-setplay"'));
+  assert.ok(!html.includes('id="pilot-setplay"'), 'other tabs are not rendered');
   assert.equal((html.match(/data-combo-id=/g)||[]).length,1);
   assert.ok(html.indexOf('aria-label="コンボの数値と終了状況"')<html.indexOf('コンボの説明'));
   assert.ok(html.includes('<svg'));
-  for(const id of ['pilot-moves','character-players','character-videos','sources'])assert.ok(html.includes(`id="${id}"`),id);
+  for(const id of ['pilot-moves','character-players','character-videos','sources'])assert.ok(!html.includes(`id="${id}"`),`${id} must not be sent with the combos tab`);
  });
 }
+test('each tab renders only its own section on the actual route',async()=>{
+  for(const [tab,id] of [['overview','sources'],['moves','pilot-moves'],['players','character-players'],['videos','character-videos'],['setplay','pilot-setplay'],['sequences','pilot-sequences'],['counters','pilot-counters']]){
+    const html=await renderRoute('preview',undefined,'luke',tab);
+    assert.ok(html.includes(`id="${id}"`),`${tab}: ${id}`);
+    assert.ok(html.includes(`data-tab="${tab}"`)&&html.includes('aria-current="page"'),`${tab}: tab nav`);
+    if(tab!=='moves')assert.ok(!html.includes('id="pilot-moves"'),`${tab}: moves leaked`);
+  }
+  const sampleMoves=await renderRoute('preview','luke','luke','moves');
+  assert.ok(sampleMoves.includes('id="luke-sample-cards"'),'sample cards render in the moves tab');
+  const fallback=await renderRoute('preview',undefined,'luke','nonsense');
+  assert.ok(fallback.includes('id="sources"')&&!fallback.includes('id="pilot-moves"'),'unknown tab falls back to overview');
+});
 for(const sample of [undefined,'luke'])test(`production hides sample ${sample}`,async()=>{
  const html=await renderRoute('production',sample);
  assert.ok(!html.includes('qa-sample:luke'));

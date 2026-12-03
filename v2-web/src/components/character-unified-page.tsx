@@ -3,6 +3,8 @@ import { CollectionAdd } from "@/components/collection-add";
 import { AdZone } from "@/components/ad-zone";
 import Image from "next/image";
 import { DnaKeyVisual } from "@/components/brand-graphics";
+import { CharacterDetailTabs } from "@/components/character-detail-tabs";
+import type { CharacterDetailTab } from "@/lib/character-detail-tabs";
 import Link from "next/link";
 import { CharacterMoveExplorer } from "./character-move-explorer";
 import { Sf6CommandInput } from "./sf6-command-input";
@@ -165,7 +167,7 @@ export function UnifiedMoveCard({ move, variants = [move], evidence, kind }: { m
   </article>;
 }
 
-export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, videos, moveEvidence = {}, localReferences, localMoveReferences, automaticVideos, showPreferences = true, playerDirectoryUrl = "/players", videoDirectoryUrl = "/videos", strategyMoveLinks, strategyReviewDescriptions, reviewedStrategyCards, copy = null, registeredVideoCount = 0 }: {
+export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, videos, moveEvidence = {}, localReferences, localMoveReferences, automaticVideos, showPreferences = true, playerDirectoryUrl = "/players", videoDirectoryUrl = "/videos", strategyMoveLinks, strategyReviewDescriptions, reviewedStrategyCards, copy = null, registeredVideoCount = 0, tab }: {
   character: CharacterDetail; bundle: DevicePreviewBundle | null; players: PlayerDetail[]; videos: VideoSummary[];
   /** Registered 解説/対戦 videos rendered through `automaticVideos` (decides whether 「準備中」 is shown). */
   registeredVideoCount?: number;
@@ -175,6 +177,8 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
   strategyReviewDescriptions?: Readonly<Record<string, string>>;
   reviewedStrategyCards?: readonly import("@/lib/strategy-research-contract").StrategyResearchCard[];
   copy?: CharacterCopy | null;
+  /** Public route: render only this tab. Undefined (QA / internal callers) keeps the full single-page layout. */
+  tab?: CharacterDetailTab;
 }) {
   // C's copy is passed in by the public character route only; other callers (QA / fixtures) render DB data as is.
   const character = copy ? { ...dbCharacter, shortDescription: copy.summary ?? dbCharacter.shortDescription,
@@ -219,6 +223,7 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
     const kind = displayMoveKind(entry.move, character.slug);
     (result[kind] ??= []).push(entry); return result;
   }, {})).sort(([a], [b]) => groupRank(a) - groupRank(b));
+  const show = (key: CharacterDetailTab) => !tab || tab === key;
   const connectedPlayers = unifiedPlayers(character, players);
   const connectedVideos = videos.filter((video, index) => safeExternalUrl(video.url) && videos.findIndex(row => row.id === video.id) === index);
   return <div className={`site-shell ${styles.page}`} data-character-template="unified-v1" data-character-slug={character.slug}>
@@ -226,6 +231,7 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
       <DnaKeyVisual />
       <div className={styles.heroCopy}><p className="eyebrow">キャラクター</p><h1 id="character-title">{character.name}</h1><CollectionAdd kind="character" refId={character.slug} label={character.name} />
         <p className={styles.english} aria-label="英名">{character.nameEn ?? "英名確認中"}</p>
+        {character.archetypeLabel || character.rangeLabel || character.difficulty ? <ul className={styles.heroChips} aria-label="キャラクターの特徴">{character.archetypeLabel ? <li>{character.archetypeLabel}</li> : null}{character.rangeLabel ? <li>得意距離 {character.rangeLabel}</li> : null}{character.difficulty !== null && character.difficulty >= 1 && character.difficulty <= 5 ? <li>難易度 {"★".repeat(character.difficulty)}{"☆".repeat(5 - character.difficulty)}</li> : null}</ul> : null}
         <p>{publicText(character.shortDescription, "概要は確認中です。")}</p>
         {showPreferences ? <CharacterPreferenceActions slug={character.slug} /> : null}
       </div>
@@ -233,31 +239,32 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
         sizes="(max-width: 640px) 180px, 280px" className={styles.portrait} priority />
         : <div className={styles.imageFallback} aria-label={`${character.name}の画像は準備中`}>キャラクター画像は準備中</div>}
     </section>
-    <nav className={styles.navigation} aria-label="キャラクターページ内の移動">
+    {tab ? <CharacterDetailTabs basePath={`/characters/${character.slug}`} active={tab} className={styles.tabs} linkClassName={styles.tab} activeClassName={styles.tabActive} /> : <nav className={styles.navigation} aria-label="キャラクターページ内の移動">
       {copy?.firstSteps?.length ? <a href="#character-first-steps">最初にやること</a> : null}
       <a href="#pilot-overview">基本情報</a><a href="#pilot-moves">技カード</a><a href="#character-players">使用プレイヤー</a>
       <a href="#character-videos">関連動画</a><a href="#sources">情報源</a>
-    </nav>
-    {copy?.firstSteps?.length ? <section id="character-first-steps" tabIndex={-1} className={`${styles.section} ${styles.firstSteps}`} aria-labelledby="character-first-steps-title">
-      <h2 id="character-first-steps-title">最初にやること</h2>
-      <ol>{copy.firstSteps.map(step => <li key={step}>{step}</li>)}</ol>
-      <p className={styles.copyNote}>出典で確認した練習手順です。ゲーム内での確認は済んでいません。</p>
-    </section> : null}
-    <section id="pilot-overview" tabIndex={-1} className={styles.section}><h2>基本情報</h2>
+    </nav>}
+    {show("overview") ? <>
+    <section id="pilot-overview" tabIndex={-1} className={`${styles.section} ${styles.overview}`}><h2>キャラクターの特徴</h2>
+      {copy?.guide?.how ? <p className={styles.lead}><span>どう勝つか</span>{copy.guide.how}</p> : null}
+      <div className={styles.profileGrid}>
+        <div className={styles.strength}><h3>強み</h3><p>{publicText(copy?.guide?.strong ?? character.strengthsSummary, "強みは確認中です。")}</p></div>
+        <div className={styles.caution}><h3>注意点</h3><p>{publicText(copy?.guide?.weak ?? character.weaknessesSummary, "注意点は確認中です。")}</p></div>
+      </div>
       <dl className={styles.facts}>
         <div><dt>得意距離</dt><dd>{publicText(character.rangeLabel, "確認中")}</dd></div>
         <div><dt>タイプ</dt><dd>{publicText(character.archetypeLabel, "確認中")}</dd></div>
         <div><dt>難易度</dt><dd>{character.difficulty !== null && character.difficulty >= 1 && character.difficulty <= 5 ? `${character.difficulty} / 5` : "確認中"}</dd></div>
       </dl>
-      <div className={styles.profileGrid}><div><h3>強み</h3><p>{publicText(character.strengthsSummary, "強みは確認中です。")}</p></div>
-        <div><h3>注意点</h3><p>{publicText(character.weaknessesSummary, "注意点は確認中です。")}</p></div></div>
-      {guideParts.length ? <div className={styles.guide} aria-label="詳しい解説">
-        <h3>詳しい解説</h3>
-        {guideParts.map(part => <details key={part.key} className={styles.guidePart}><summary>{part.label}</summary><p>{part.text}</p></details>)}
-        {copy?.sources.length ? <p className={styles.copyNote}>出典：{copy.sources.map((source, index) => <span key={source.url}>{index ? "／" : ""}
-          {safeExternalUrl(source.url) ? <a href={source.url} target="_blank" rel="noopener noreferrer">{new URL(source.url).hostname.replace(/^www\./, "")}{source.note ? `（${source.note}）` : ""}</a> : source.note}</span>)}（{copy.checkedOn}確認・ゲーム内での確認は未実施）</p> : null}
-      </div> : null}
     </section>
+    {copy?.firstSteps?.length ? <section id="character-first-steps" tabIndex={-1} className={`${styles.section} ${styles.firstSteps}`} aria-labelledby="character-first-steps-title">
+      <h2 id="character-first-steps-title">最初にやること</h2>
+      <ol className={styles.stepTiles}>{copy.firstSteps.slice(0, 3).map(step => <li key={step}>{step}</li>)}</ol>
+    </section> : null}
+    {copy?.sources.length ? <p className={styles.copyNote}>出典：{copy.sources.map((source, index) => <span key={source.url}>{index ? "／" : ""}
+      {safeExternalUrl(source.url) ? <a href={source.url} target="_blank" rel="noopener noreferrer">{new URL(source.url).hostname.replace(/^www\./, "")}{source.note ? `（${source.note}）` : ""}</a> : source.note}</span>)}（{copy.checkedOn}確認）。練習手順・解説は出典の内容で、ゲーム内での確認は済んでいません。</p> : null}
+    </> : null}
+    {show("moves") ? <>
     <section id="pilot-moves" tabIndex={-1} className={styles.section}><h2>技カード</h2>
       <p>フレーム・ダメージは公式資料の値です。対応バージョンは確認中です。</p>
       <details className={styles.legendDetails}><summary>表の見かた</summary><p>「—」は公式資料のN/A、「公式資料に記載なし」は未記載、「確認中」は未確認項目です。「全体」は技全体のフレーム数です。「ダウン」はヒット時に相手がダウンする意味です。ClassicとModernは別の入力として表示します。</p></details>
@@ -275,26 +282,27 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
         })) }))} /> : <p className={styles.empty}>技データは確認中です。確認できた技から掲載します。</p>}
     </section>
     {character.slug === "luke" && ["development", "preview"].includes(process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? "") ? localMoveReferences : null}
+    </> : null}
     {/* 使用プレイヤー and 関連動画 are separate full-width sections. */}
-    <section id="character-players" tabIndex={-1} className={`${styles.section} ${styles.relatedPanel}`}><h2>使用プレイヤー</h2>
+    {show("players") ? <section id="character-players" tabIndex={-1} className={`${styles.section} ${styles.relatedPanel}`}><h2>使用プレイヤー</h2>
       {connectedPlayers.length ? <div className={styles.playerGrid}>{connectedPlayers.map(player =>
         <CharacterPlayerCard player={player} characterSlug={character.slug} key={player.id} />)}</div>
         : <p>使用プレイヤーの情報を確認中です。</p>}
       <Link className={styles.relatedLink} href={playerDirectoryUrl}>プレイヤー図鑑を見る →</Link>
-    </section>
-    <section id="character-videos" tabIndex={-1} className={`${styles.section} ${styles.relatedPanel}`}><h2>関連動画</h2>
+    </section> : null}
+    {show("videos") ? <section id="character-videos" tabIndex={-1} className={`${styles.section} ${styles.relatedPanel}`}><h2>関連動画</h2>
       {connectedVideos.length ? <CharacterVideoRail groups={[{ key: "listed", label: "掲載動画", videos: connectedVideos }]} searchLabel="掲載動画を検索" /> : null}
       {/* 「準備中」 only when neither listed nor registered videos exist for this character. */}
       {!connectedVideos.length && !registeredVideoCount ? <p>関連動画は準備中です。</p> : null}
       {automaticVideos}
       <Link className={styles.relatedLink} href={videoDirectoryUrl}>動画一覧を見る →</Link>
-    </section>
-    <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="combo" characterSlug={character.slug} previewContent={character.slug === "luke" ? localReferences : null} />
-    <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="setplay" characterSlug={character.slug} />
-    <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="sequence" characterSlug={character.slug} />
-    <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="counter" characterSlug={character.slug} />
+    </section> : null}
+    {show("combos") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="combo" characterSlug={character.slug} previewContent={character.slug === "luke" ? localReferences : null} /> : null}
+    {show("setplay") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="setplay" characterSlug={character.slug} /> : null}
+    {show("sequences") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="sequence" characterSlug={character.slug} /> : null}
+    {show("counters") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="counter" characterSlug={character.slug} /> : null}
     <AdZone page="character" slot="character-lower" />
-    <section id="sources" tabIndex={-1} className={styles.section}><h2>情報源</h2><SourceLinks sources={character.sources} /></section>
+    {show("overview") ? <section id="sources" tabIndex={-1} className={styles.section}><h2>情報源</h2><SourceLinks sources={character.sources} /></section> : null}
     {/* Strategy reference media is retained in source, hidden for Ver.1.0. */}
   </div>;
 }

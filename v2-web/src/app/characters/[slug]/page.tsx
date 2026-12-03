@@ -1,3 +1,4 @@
+import { normalizeCharacterTab } from "@/lib/character-detail-tabs";
 import { Suspense } from "react";
 import { headers } from "next/headers";
 import { AutoYouTubeVideos, AutoVideoLoading } from "@/components/auto-youtube-videos";
@@ -58,7 +59,7 @@ export default async function CharacterPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ preview?: string | string[]; sample?: string | string[] }>;
+  searchParams: Promise<{ preview?: string | string[]; sample?: string | string[]; tab?: string | string[] }>;
 }) {
   const [{ slug }, query] = await Promise.all([params, searchParams]);
   const previewToken = process.env.VERCEL_ENV === "production" ? null : normalizeDevicePreviewToken(query.preview);
@@ -160,7 +161,7 @@ export default async function CharacterPage({
   let registeredEnvironment = "";
   try { registeredEnvironment = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname.split(".")[0]; } catch { /* unknown: nothing registered */ }
   const registeredGroups = characterRegisteredVideoGroups(character.slug, registeredEnvironment, registeredVideoPreview, videos.map(video => video.url));
-  return <CharacterUnifiedPage copy={getCharacterCopy(slug)} registeredVideoCount={registeredGroups.guide.length + registeredGroups.match.length} automaticVideos={<><CharacterRegisteredVideos characterSlug={character.slug} environment={registeredEnvironment} preview={registeredVideoPreview} listedUrls={videos.map(video => video.url)} /><Suspense fallback={<AutoVideoLoading />}><AutoYouTubeVideos names={[character.name]} englishNames={[character.nameEn || character.name]} /></Suspense></>} character={character} bundle={finalBundle} players={players} videos={videos}
+  return <CharacterUnifiedPage copy={getCharacterCopy(slug)} tab={normalizeCharacterTab(query.tab)} registeredVideoCount={registeredGroups.guide.length + registeredGroups.match.length} automaticVideos={<><CharacterRegisteredVideos characterSlug={character.slug} environment={registeredEnvironment} preview={registeredVideoPreview} listedUrls={videos.map(video => video.url)} /><Suspense fallback={<AutoVideoLoading />}><AutoYouTubeVideos names={[character.name]} englishNames={[character.nameEn || character.name]} /></Suspense></>} character={character} bundle={finalBundle} players={players} videos={videos}
     moveEvidence={combinedMoveEvidence}
     strategyMoveLinks={strategyMoveLinks} strategyReviewDescriptions={await getWs5StrategyReviewDescriptions(admission)} reviewedStrategyCards={await getWs5ReviewedStrategyCards(slug, admission)}
     playerDirectoryUrl={review ? reviewPlayerDirectoryUrl(character.slug) : undefined}
