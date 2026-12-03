@@ -12,6 +12,7 @@ const tools = [
   { href: "/me/collection", title: "苦手キャラとコレクション", body: "苦手キャラのメモと、技・コンボ・動画・Playerのコレクション。この端末内だけに保存。" },
   { href: "/me/dashboard", title: "マイダッシュボード", body: "お気に入り・マイキャラ・ランク・学習の保存状況と、既存マイ機能への入口。読み取り専用。" },
   { href: "/tools/gif-candidates", title: "技GIF候補の確認", body: "切り出し確認済みで未承認のGIF候補をPreviewで確認します。公開カードには未接続。" },
+  { href: "/tools/matchup", title: "キャラ対策ガイド", body: "自分と相手のキャラから、ガードして反撃できる技と反撃されやすい技を並べます。" },
   { href: "/tools/search", title: "高度検索", body: "キャラ・Player・大会・動画・技・コンボをまとめて探します。" },
   { href: "/tools/frames", title: "フレームデータ検索", body: "全キャラの技を発生・ガード時有利不利・持続で絞り込み、最大4技を比較します。" },
   { href: "/characters/ryu/learn", title: "学習ロードマップ（例: リュウ）", body: "覚える技・基本コンボ・チェック項目を段階で整理します。各キャラの /characters/（キャラ）/learn で開けます。" },

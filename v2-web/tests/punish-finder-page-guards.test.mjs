@@ -41,3 +41,11 @@ test("advanced search page is Preview-gated and reuses the public search + frame
   assert.match(s, /runSearch/);
   assert.match(s, /noindex|index: false/);
 });
+
+test("matchup guide page is Preview-gated, noindex, and reuses the punish finder core", () => {
+  const s = readFileSync(new URL("../src/app/tools/matchup/page.tsx", import.meta.url), "utf8");
+  assert.match(s, /assertAnalysisPreview\(\)/);
+  assert.match(s, /index: false/);
+  assert.match(s, /findPunishes/);
+  assert.match(s, /await searchParams/);
+});
