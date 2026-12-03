@@ -46,6 +46,15 @@ export function parseWeakMatchups(raw: string | null): WeakMatchups | null {
   } catch { return null; }
 }
 
+/** Page path for a saved item, or null when the kind has no plain-slug page (move/combo refs are not page slugs). */
+export function collectionHref(kind: CollectionKind, ref: string): string | null {
+  if (!/^[a-z0-9-]+$/.test(ref)) return null;
+  if (kind === "character") return `/characters/${ref}`;
+  if (kind === "player") return `/players/${ref}`;
+  if (kind === "video") return `/videos/${ref}`;
+  return null;
+}
+
 export function collectionItemId(kind: CollectionKind, ref: string) { return `${kind}:${ref}`; }
 function isItem(x: unknown): x is CollectionItem {
   const i = x as Partial<CollectionItem> | null;

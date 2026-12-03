@@ -33,5 +33,15 @@ test("dashboard collection row shows per-kind counts and recent links without wr
   assert.match(s, /collectionKinds/);
   assert.match(s, /recentLinks/);
   assert.doesNotMatch(s, /setItem|toggleCollectionItem|writeCollection/);
-  assert.match(s, /\^\[a-z0-9-\]\+\$/); // links only for plain-slug refs
+  assert.match(s, /collectionHref/); // links only for plain-slug refs (checked in personal-extras)
+});
+
+test("collection items link only to plain-slug pages and videos get a Preview-only save button", async () => {
+  const src = readFileSync(new URL("../src/lib/personal-extras.ts", import.meta.url), "utf8");
+  assert.match(src, /export function collectionHref/);
+  assert.match(src, /\/videos\/\$\{ref\}/);
+  const video = readFileSync(new URL("../src/app/videos/[slug]/page.tsx", import.meta.url), "utf8");
+  assert.match(video, /<CollectionAdd kind="video"/);
+  const add = readFileSync(new URL("../src/components/collection-add.tsx", import.meta.url), "utf8");
+  assert.match(add, /isAnalysisPreviewAllowed\(\)\) return null/);
 });

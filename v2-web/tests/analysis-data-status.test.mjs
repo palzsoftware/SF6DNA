@@ -35,3 +35,9 @@ test("analysis libraries never assert guaranteed success", () => {
     assert.doesNotMatch(s, /必ず(成立|確定|入る|勝て)|絶対に|保証します|100%(成立|確定)/, f);
   }
 });
+
+test("advanced search labels the move section as official table with unconfirmed patch", () => {
+  const s = readFileSync(new URL("../src/app/tools/search/page.tsx", import.meta.url), "utf8");
+  assert.match(s, /2026-10-23取得/);
+  assert.match(s, /対応Patchは未確認/);
+});

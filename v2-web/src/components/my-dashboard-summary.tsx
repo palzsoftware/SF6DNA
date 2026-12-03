@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { readLearningProgress } from "@/lib/character-learning-progress";
-import { readCollection, readWeakMatchups } from "@/lib/personal-extras";
+import { collectionHref, readCollection, readWeakMatchups } from "@/lib/personal-extras";
 import { getCharacterStatuses, getFavoriteCharacterSlugs, getRankHistory, type PersonalOwner } from "@/lib/personalization-storage";
 import { usePersonalizationOwner } from "@/lib/use-personalization-owner";
 
@@ -21,8 +21,8 @@ function load(owner: PersonalOwner): Summary {
   for (const c of collection) kinds[c.kind] = (kinds[c.kind] ?? 0) + 1;
   // Only kinds whose page path is a plain slug get a link; move/combo/video refs are shown as text elsewhere.
   const recent = [...collection].sort((a, b) => (b.addedAt > a.addedAt ? 1 : -1))
-    .filter((c) => (c.kind === "character" || c.kind === "player") && /^[a-z0-9-]+$/.test(c.ref)).slice(0, 3)
-    .map((c) => ({ id: c.id, label: c.label, href: c.kind === "character" ? `/characters/${c.ref}` : `/players/${c.ref}` }));
+    .map((c) => ({ id: c.id, label: c.label, href: collectionHref(c.kind, c.ref) }))
+    .filter((c): c is { id: string; label: string; href: string } => c.href !== null).slice(0, 3);
   return {
     weak: Object.keys(readWeakMatchups(owner)), collection: collection.length, collectionKinds: kinds, recentLinks: recent,
     favorites: getFavoriteCharacterSlugs(owner).length, main: pick("main"), sub: pick("sub"), learning: pick("learning"),

@@ -50,6 +50,7 @@ export default async function AdvancedSearchPage({ searchParams }: { searchParam
               <ul>{g.items.slice(0, LIMIT).map((i: any) => <li key={`${g.t}${i.href}`}><Link href={i.href}>{i.title}</Link></li>)}</ul></section>
           ))}
           <section className="info-panel"><h2>技（{moves.length}）</h2>
+            <p><small>公式フレーム表（2026-10-23取得）の名称・コマンドです。対応Patchは未確認のため、数値は参考値として扱ってください。</small></p>
             <ul>{moves.slice(0, LIMIT).map((m: any) => <li key={m.id}>{m.charName} {m.name}（{m.command}）</li>)}</ul>
             {moves.length > LIMIT ? <Link href={`/tools/frames?txt=${encodeURIComponent(q)}`}>フレーム検索で全{moves.length}件を見る</Link> : null}
             {moves.length === 0 ? <p>該当なし</p> : null}</section>

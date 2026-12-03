@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { publicPageMetadata } from "@/lib/public-page-metadata";
 import { notFound } from "next/navigation";
+import { CollectionAdd } from "@/components/collection-add";
 import { SimpleDetailView } from "@/components/simple-detail";
 import { getVideoBySlug } from "@/lib/event-media";
 
@@ -16,6 +17,7 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
   if (!detail) notFound();
   return (
     <SimpleDetailView detail={detail} eyebrow="VIDEO">
+      <CollectionAdd kind="video" refId={slug} label={detail.title} />
       {detail.relatedCharacters.length > 0 ? (
         <section className="info-panel">
           <h2>関連キャラクター</h2>

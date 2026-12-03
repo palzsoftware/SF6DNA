@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { COLLECTION_KINDS, MAX_NOTE, readCollection, readWeakMatchups, setWeakMatchup, toggleCollectionItem, type CollectionItem, type WeakMatchups } from "@/lib/personal-extras";
+import { COLLECTION_KINDS, MAX_NOTE, collectionHref, readCollection, readWeakMatchups, setWeakMatchup, toggleCollectionItem, type CollectionItem, type WeakMatchups } from "@/lib/personal-extras";
 import { usePersonalizationOwner } from "@/lib/use-personalization-owner";
 
 const KIND_LABEL: Record<string, string> = { character: "キャラ", move: "技", combo: "コンボ", video: "動画", player: "Player" };
@@ -51,7 +51,7 @@ export function PersonalExtrasManager({ characters }: { characters: { slug: stri
         <h2>コレクション</h2>
         <p>お気に入りとは別の、技・コンボ・動画・Playerなどの保存先です。</p>
         {COLLECTION_KINDS.map((k) => { const list = items.filter((i) => i.kind === k); return list.length ? (
-          <div key={k}><h3>{KIND_LABEL[k]}</h3><ul>{list.map((i) => <li key={i.id}>{i.label} <button type="button" onClick={() => remove(i)}>外す</button></li>)}</ul></div>
+          <div key={k}><h3>{KIND_LABEL[k]}</h3><ul>{list.map((i) => <li key={i.id}>{collectionHref(i.kind, i.ref) ? <Link href={collectionHref(i.kind, i.ref)!}>{i.label}</Link> : i.label} <button type="button" onClick={() => remove(i)}>外す</button></li>)}</ul></div>
         ) : null; })}
         {items.length === 0 ? <p>まだありません。各ページの「コレクションに追加」から保存できます。</p> : null}
       </section>
