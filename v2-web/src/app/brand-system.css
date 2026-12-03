@@ -131,3 +131,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .home-hero__facts b { color: var(--text); font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
 .home-hero__copy h1 { font-weight: 900; }
 @media (max-width: 720px) { .home-hero__search { flex-direction: column; } .home-hero__search button { width: 100%; } }
+
+/* v112: tablet header must not overflow (768px measured +7px overflow on the Preview) */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .site-header__inner { gap: 10px; }
+  .desktop-global-nav { gap: 2px; flex-wrap: wrap; min-width: 0; flex: 1 1 auto; justify-content: flex-end; }
+  .site-brand, .display-settings { flex: none; }
+  .desktop-global-nav a { padding: 8px 6px; font-size: .86rem; }
+  .desktop-global-nav .nav-cta { padding-inline: 10px; }
+  .nav-sep { margin-inline: 2px; }
+  .site-brand__glyph { width: 18px; height: 24px; }
+}
