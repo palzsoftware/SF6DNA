@@ -28,3 +28,10 @@ test("tool pages never state a guaranteed punish or damage as fact", () => {
     assert.doesNotMatch(s, /確定します|必ず確定|確定反撃が入ります/, d);
   }
 });
+
+test("analysis libraries never assert guaranteed success", () => {
+  for (const f of ["punish-finder.mjs", "pressure-checker.mjs", "combo-finder.mjs", "oki-finder.mjs", "combo-calc.mjs"]) {
+    const s = readFileSync(new URL(`../src/lib/analysis/${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(s, /必ず(成立|確定|入る|勝て)|絶対に|保証します|100%(成立|確定)/, f);
+  }
+});
