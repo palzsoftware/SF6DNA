@@ -5,6 +5,7 @@ import { VisualIcon, destinationIcon } from "@/components/visual-icon";
 export const dynamic = "force-dynamic";
 
 import Image from "next/image";
+import { DnaKeyVisual, FrameBarGraphic } from "@/components/brand-graphics";
 import Link from "next/link";
 import { AdZone } from "@/components/ad-zone";
 import { listCharacters } from "@/lib/characters";
@@ -91,6 +92,7 @@ export default async function HomePage() {
         <p className="data-notice" role="status">キャラクター情報は現在表示できません。</p>
       ) : null}
       <section className="home-hero">
+        <DnaKeyVisual />
         <div className="home-hero__copy">
           <p className="eyebrow">SF6DNA / TRAINING LAB</p>
           <h1>自分を<span>次のステップへ</span></h1>
@@ -150,7 +152,7 @@ export default async function HomePage() {
           </div>
           <div className="home-tools__grid">
             {analysisTools.map(([tag, title, body, href]) => (
-              <Link className="home-tool" href={href} key={href}><small>{tag}</small><b>{title}</b><span>{body}</span></Link>
+              <Link className="home-tool" href={href} key={href}><small>{tag}</small><b>{title}</b><span>{body}</span><FrameBarGraphic /></Link>
             ))}
           </div>
           <Link className="inline-button button-secondary" href="/tools/analysis">分析ツールの一覧へ</Link>

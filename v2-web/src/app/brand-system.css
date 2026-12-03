@@ -52,3 +52,62 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .home-tool:nth-child(4) { animation-delay: 180ms; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Per-character accent (generated from src/lib/character-accent.ts; test keeps them in sync) */
+[data-character-slug="aki"] { --char-accent: #7ddc4a; }
+[data-character-slug="akuma"] { --char-accent: #d1303a; }
+[data-character-slug="alex"] { --char-accent: #e0a23a; }
+[data-character-slug="arjun"] { --char-accent: #b86bff; }
+[data-character-slug="blanka"] { --char-accent: #4fd16a; }
+[data-character-slug="c-viper"] { --char-accent: #ff5a3d; }
+[data-character-slug="cammy"] { --char-accent: #4aa8ff; }
+[data-character-slug="chun-li"] { --char-accent: #3b7bff; }
+[data-character-slug="dee-jay"] { --char-accent: #ffb020; }
+[data-character-slug="dhalsim"] { --char-accent: #ff8a3d; }
+[data-character-slug="e-honda"] { --char-accent: #ff4d6d; }
+[data-character-slug="ed"] { --char-accent: #52c8ff; }
+[data-character-slug="elena"] { --char-accent: #f5c542; }
+[data-character-slug="guile"] { --char-accent: #5fae5f; }
+[data-character-slug="ingrid"] { --char-accent: #ffd166; }
+[data-character-slug="jamie"] { --char-accent: #26d0b2; }
+[data-character-slug="jp"] { --char-accent: #a86bff; }
+[data-character-slug="juri"] { --char-accent: #c04bff; }
+[data-character-slug="ken"] { --char-accent: #ff3b30; }
+[data-character-slug="kimberly"] { --char-accent: #ff9f1c; }
+[data-character-slug="lily"] { --char-accent: #ff7aa8; }
+[data-character-slug="luke"] { --char-accent: #ffa31a; }
+[data-character-slug="m-bison"] { --char-accent: #9b2fd6; }
+[data-character-slug="mai"] { --char-accent: #ff5c5c; }
+[data-character-slug="manon"] { --char-accent: #e6a8ff; }
+[data-character-slug="marisa"] { --char-accent: #d08a3a; }
+[data-character-slug="rashid"] { --char-accent: #2fd4c0; }
+[data-character-slug="ryu"] { --char-accent: #e8ecf2; }
+[data-character-slug="sagat"] { --char-accent: #d9a441; }
+[data-character-slug="terry"] { --char-accent: #e5483a; }
+[data-character-slug="yasmine"] { --char-accent: #ff6fb5; }
+[data-character-slug="zangief"] { --char-accent: #c8402e; }
+.character-card[data-character-slug] { border-top: 3px solid var(--char-accent, var(--accent)); }
+.character-card[data-character-slug] .character-card__nameplate h2 { text-shadow: 0 0 0 transparent; border-bottom: 3px solid var(--char-accent, var(--accent)); display: inline-block; padding-bottom: 2px; }
+.character-card[data-character-slug]:hover, .character-card[data-character-slug]:focus-visible { box-shadow: 0 10px 26px -16px var(--char-accent, var(--accent)); }
+[data-character-template][data-character-slug] h1 { border-left: 6px solid var(--char-accent, var(--accent)); padding-left: 14px; font-weight: 900; letter-spacing: -.02em; }
+/* Brand wordmark with DNA glyph (header) */
+.site-brand { display: inline-flex; align-items: center; gap: 8px; }
+.site-brand::before { display: none !important; }
+.site-brand__glyph { width: 22px; height: 28px; flex: none; color: var(--accent); }
+.site-brand__word { font-weight: 900; letter-spacing: -.02em; }
+.site-brand__word b { color: var(--accent); font-weight: 900; }
+/* Hero DNA key visual (original SVG; decorative) */
+.dna-key { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .9; }
+.dna-key svg { position: absolute; right: -2%; top: 50%; transform: translateY(-50%); height: 118%; width: auto; max-width: 62%; }
+.dna-key .strand-a { stroke: var(--accent); }
+.dna-key .strand-b { stroke: var(--sf-char-a); opacity: .85; }
+.dna-key .rung { stroke: currentColor; opacity: .18; }
+.dna-key .node { fill: var(--accent); }
+.dna-key .node.alt { fill: var(--sf-char-a); }
+@media (prefers-reduced-motion: no-preference) { .dna-key .helix { animation: dna-drift 14s linear infinite; } @keyframes dna-drift { from { transform: translateY(0); } to { transform: translateY(-40px); } } }
+@media (max-width: 720px) { .dna-key svg { opacity: .55; max-width: 80%; } }
+/* Frame-bar graphic (decorative: startup / active / recovery) */
+.frame-bar { display: flex; height: 8px; gap: 2px; margin-top: 4px; }
+.frame-bar i { display: block; height: 100%; background: var(--sf-char-a); }
+.frame-bar i:nth-child(2) { background: var(--accent); }
+.frame-bar i:nth-child(3) { background: var(--muted); opacity: .6; }

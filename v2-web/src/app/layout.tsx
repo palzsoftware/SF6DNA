@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DnaGlyph } from "@/components/brand-graphics";
 import { MobileDock } from "@/components/mobile-dock";
 import { MobileGlobalMenu } from "@/components/mobile-global-menu";
 import { AppearanceSelector, ThemeSelector } from "@/components/theme-selector";
@@ -70,7 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">本文へ移動</a>
         <header className="site-header">
           <div className="site-shell site-header__inner">
-            <Link className="site-brand" href="/">SF6DNA</Link>
+            <Link className="site-brand" href="/" aria-label="SF6DNA ホーム"><DnaGlyph /><span className="site-brand__word">SF6<b>DNA</b></span></Link>
             <nav className="site-nav desktop-global-nav" aria-label="主要ナビゲーション">
               <Link href="/characters">キャラクター</Link>
               <Link href="/diagnosis">診断</Link>

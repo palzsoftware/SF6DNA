@@ -4,7 +4,7 @@ import type { CharacterSummary } from "@/types/character";
 
 export function CharacterCard({ character }: { character: CharacterSummary }) {
   return (
-    <Link className={`character-card${character.imageUrl ? "" : " character-card--no-image"}`} href={`/characters/${character.slug}`} aria-label={`${character.name}の詳細を見る`}>
+    <Link data-character-slug={character.slug} className={`character-card${character.imageUrl ? "" : " character-card--no-image"}`} href={`/characters/${character.slug}`} aria-label={`${character.name}の詳細を見る`}>
       <div className="character-card__media" aria-hidden="true">
         {character.imageUrl ? (
           <Image

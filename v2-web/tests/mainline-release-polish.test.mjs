@@ -134,6 +134,7 @@ test('Home return journey describes the character-only favorites destination', a
     '@/lib/characters': { listCharacters: async () => [] },
     '@/lib/home-hero': { pickRandomHeroCharacters: () => [] },
     '@/lib/analysis/preview-guard': { isAnalysisPreviewAllowed: () => false },
+    '@/components/brand-graphics': { DnaKeyVisual: () => null, FrameBarGraphic: () => null },
     'next/link': { __esModule: true, default: 'a' },
   });
   const tree = await HomePage();

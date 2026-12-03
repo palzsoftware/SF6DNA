@@ -52,3 +52,14 @@ test("HOME introduces analysis tools only behind the Preview guard; brand layer 
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(css, /url\(\s*['"]?https?:/);
 });
+
+test("per-character accent CSS matches the TS map and covers all 32 characters; graphics are inline and decorative", () => {
+  const ts = readFileSync(new URL("../src/lib/character-accent.ts", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../src/app/brand-system.css", import.meta.url), "utf8");
+  const pairs = [...ts.matchAll(/"([a-z0-9-]+)": "(#[0-9a-f]{6})"/g)];
+  assert.equal(pairs.length, 32);
+  for (const [, slug, hex] of pairs) assert.ok(css.includes(`[data-character-slug="${slug}"] { --char-accent: ${hex}; }`), slug);
+  const g = readFileSync(new URL("../src/components/brand-graphics.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(g, /<image|href=|src=/);
+  assert.equal((g.match(/aria-hidden="true"/g) ?? []).length >= 3, true);
+});
