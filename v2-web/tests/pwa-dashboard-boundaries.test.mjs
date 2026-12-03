@@ -26,3 +26,12 @@ test("GIF candidate set: unique move IDs, cut_reviewed only data, Elena recut re
   assert.match(elena[0].path, /recut/);
   assert.match(read("src/app/tools/gif-candidates/page.tsx"), /assertAnalysisPreview\(\)/);
 });
+
+test("dashboard collection row shows per-kind counts and recent links without writing storage", async () => {
+  const { readFileSync } = await import("node:fs");
+  const s = readFileSync(new URL("../src/components/my-dashboard-summary.tsx", import.meta.url), "utf8");
+  assert.match(s, /collectionKinds/);
+  assert.match(s, /recentLinks/);
+  assert.doesNotMatch(s, /setItem|toggleCollectionItem|writeCollection/);
+  assert.match(s, /\^\[a-z0-9-\]\+\$/); // links only for plain-slug refs
+});
