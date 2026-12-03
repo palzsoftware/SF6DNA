@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CollectionAdd } from "@/components/collection-add";
 import { AdZone } from "@/components/ad-zone";
 import Image from "next/image";
 import Link from "next/link";
@@ -221,7 +222,7 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
   const connectedVideos = videos.filter((video, index) => safeExternalUrl(video.url) && videos.findIndex(row => row.id === video.id) === index);
   return <div className={`site-shell ${styles.page}`} data-character-template="unified-v1" data-character-slug={character.slug}>
     <section className={styles.hero} aria-labelledby="character-title">
-      <div><p className="eyebrow">キャラクター</p><h1 id="character-title">{character.name}</h1>
+      <div><p className="eyebrow">キャラクター</p><h1 id="character-title">{character.name}</h1><CollectionAdd kind="character" refId={character.slug} label={character.name} />
         <p className={styles.english} aria-label="英名">{character.nameEn ?? "英名確認中"}</p>
         <p>{publicText(character.shortDescription, "概要は確認中です。")}</p>
         {showPreferences ? <CharacterPreferenceActions slug={character.slug} /> : null}

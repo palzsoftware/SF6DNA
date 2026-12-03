@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import test from "node:test";
+import ts from "typescript";
+
+const src = readFileSync(new URL("../src/lib/analysis/data-status.ts", import.meta.url), "utf8");
+const m = { exports: {} };
+new Function("module", "exports", ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText)(m, m.exports);
+const { FRAME_TABLE, TOOL_CLASS } = m.exports;
+
+test("frame table patch stays UNCONFIRMED until compared with official notes", () => {
+  assert.equal(FRAME_TABLE.patch, "UNCONFIRMED");
+  assert.equal(FRAME_TABLE.captureDate, "2026-10-23");
+});
+
+test("every tool page has a classification; derived tools never claim certainty", () => {
+  const dirs = readdirSync(new URL("../src/app/tools/", import.meta.url), { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith("_") && !["analysis", "gif-candidates"].includes(d.name)).map((d) => d.name);
+  for (const d of dirs) assert.ok(TOOL_CLASS[d], `classification for ${d}`);
+  for (const [k, v] of Object.entries(TOOL_CLASS)) {
+    if (v.cls === "derived_reference") assert.match(v.claim, /断定しない|未検証/, k);
+  }
+  assert.equal(TOOL_CLASS["combo-calc"].cls, "hold");
+});
+
+test("tool pages never state a guaranteed punish or damage as fact", () => {
+  for (const d of ["punish", "matchup", "pressure"]) {
+    const s = readFileSync(new URL(`../src/app/tools/${d}/page.tsx`, import.meta.url), "utf8");
+    assert.doesNotMatch(s, /確定します|必ず確定|確定反撃が入ります/, d);
+  }
+});

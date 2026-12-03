@@ -32,7 +32,7 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
   return (
     <div className="site-shell page-stack">
       <AnalysisHero tag="MATCHUP GUIDE" title="キャラ対策ガイド">
-        自分と相手のキャラを選ぶと、「相手のどの技をガードしたら反撃できるか」と「自分のどの技が反撃されるか」を公式フレーム表から並べます。{PATCH_NOTE}
+        自分と相手のキャラを選ぶと、「相手のどの技をガードしたら反撃の候補があるか」と「自分のどの技が反撃の候補を受けるか」を公式フレーム表の数値から並べます（成立を保証するものではありません）。{PATCH_NOTE}
       </AnalysisHero>
       <form method="get" className="info-panel" style={{ display: "grid", gap: 12 }}>
         <CharSelect name="me" label="自分のキャラ" value={me} options={characterOptions()} />
@@ -42,16 +42,16 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
       {ok ? (
         <>
           <section className="info-panel" aria-live="polite">
-            <h2>{name(opp)}の技をガードしたら（{name(me)}の反撃）</h2>
+            <h2>{name(opp)}の技をガードしたとき（{name(me)}の反撃候補）</h2>
             <ol>{mine.map(({ m, best, note }: any) => (
-              <li key={m.key}><strong>{m.name}</strong>（ガード時 {m.block?.raw ?? m.block?.min ?? "?"}）→ {best ? `${best.name}（発生${best.startup}F・余裕${best.margin}F）` : note ?? "間に合う反撃なし"}</li>
+              <li key={m.key}><strong>{m.name}</strong>（ガード時 {m.block?.raw ?? m.block?.min ?? "?"}）→ {best ? `${best.name}（発生${best.startup}F・余裕${best.margin}F）` : note ?? "表の数値上は候補なし"}</li>
             ))}</ol>
             {mine.length === 0 ? <p>該当する技がありません。</p> : null}
           </section>
           <section className="info-panel">
-            <h2>{name(me)}の技で反撃されやすいもの（{name(opp)}の反撃）</h2>
+            <h2>{name(me)}の技が反撃候補を受けるもの（{name(opp)}側の候補）</h2>
             <ol>{theirs.map(({ m, best, note }: any) => (
-              <li key={m.key}><strong>{m.name}</strong>（ガード時 {m.block?.raw ?? m.block?.min ?? "?"}）→ {best ? `${best.name}（発生${best.startup}F）` : note ?? "間に合う反撃なし"}</li>
+              <li key={m.key}><strong>{m.name}</strong>（ガード時 {m.block?.raw ?? m.block?.min ?? "?"}）→ {best ? `${best.name}（発生${best.startup}F）` : note ?? "表の数値上は候補なし"}</li>
             ))}</ol>
           </section>
           <section className="info-panel">
@@ -62,7 +62,7 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
               <li><Link href="/matchup-card">対策カード</Link></li>
             </ul>
           </section>
-          <Notes items={["反撃の候補は公式表の数値から計算した参考値です。距離・ヒットバック・移動を含まない密着想定です。", "操作タイプはクラシックで計算しています。"]} />
+          <Notes items={["反撃の候補は公式表の数値から計算した参考値で、実際に成立するとは限りません。距離・ヒットバック・移動・入力の難しさを含みません（密着想定）。資料の対応Patchは未確認です。", "操作タイプはクラシックで計算しています。"]} />
         </>
       ) : <p className="info-panel">自分と相手のキャラを選んでください。</p>}
     </div>
