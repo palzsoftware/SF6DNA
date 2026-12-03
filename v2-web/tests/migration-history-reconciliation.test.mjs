@@ -21,8 +21,9 @@ test("all current Remote history versions have unique 14-digit Local markers", (
   //  20261120120000 source boundary REVOKE). They must be applied together, in this order.
   // 2026-11-26 (V26): + 20261126100000 entity_videos public target boundary (independent candidate, not applied).
   //  Production DDL check 2026-11-26: 115000 is also safe on its own (no grant change); 116000 is only needed before 120000.
-  assert.equal(remoteAligned.length, 201);
-  assert.equal(new Set(versions).size, 201);
+  // 2026-11-30 (V66): + 20261130100000 move_frame_data public read current-patch only (F-1, independent candidate, not applied).
+  assert.equal(remoteAligned.length, 202);
+  assert.equal(new Set(versions).size, 202);
 });
 
 test("Prod-only ledger versions are back-ported to Git and Git-only versions are explicit candidates", () => {
