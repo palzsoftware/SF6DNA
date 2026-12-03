@@ -33,6 +33,9 @@ export function makeSourceLoader(overrides = {}) {
     new Function('module','exports','require',compiled.outputText)(loadedModule,loadedModule.exports,name=>{
       if (Object.hasOwn(overrides,name)) return overrides[name];
       if (name==='react' || name==='react/jsx-runtime' || name==='next/link') return require(name);
+      // Client-only auth SDK: pulled in transitively by personalization hooks; effects never run in static markup, so a throwing stub proves it is not invoked.
+      if (name==='next/navigation') return {usePathname:()=>'/',useRouter:()=>({push(){},replace(){},refresh(){},back(){}}),useSearchParams:()=>new URLSearchParams(),redirect(){throw Error('redirect during static render');},notFound(){throw Error('notFound during static render');}};
+      if (name==='@supabase/ssr') return new Proxy({}, {get:(_,key)=>key==='__esModule'?true:()=>{throw Error('@supabase/ssr must not be called during static render');}});
       if (name.endsWith('.module.css')) return {default:new Proxy({},{get:(_,key)=>String(key)}),__esModule:true};
       if (name.startsWith('@/')) return load(name.slice(2));
       if (name.startsWith('.')) return load(posix.join(posix.dirname(path),name));
