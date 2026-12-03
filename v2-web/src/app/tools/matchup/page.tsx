@@ -22,6 +22,8 @@ function punishTable(index: any, attacker: string, defender: string) {
 }
 
 type Row = { m: any; best: any; note: string | null };
+const TYPE_LABEL: Record<string, string> = { SPECIAL: "必殺技", SUPER: "SA・CA", NORMAL: "通常技", THROW: "投げ", DRIVE: "ドライブ技", UNIQUE: "特殊技", TARGET_COMBO: "ターゲットコンボ" };
+const typeLabel = (t: unknown) => TYPE_LABEL[String(t).toUpperCase()] ?? String(t);
 const blockText = (m: any) => String(m.block?.raw ?? m.block?.min ?? "?");
 
 function MoveRow({ r, side }: { r: Row; side: "me" | "opp" }) {
@@ -30,7 +32,7 @@ function MoveRow({ r, side }: { r: Row; side: "me" | "opp" }) {
     <li className={`mu-row mu-row--${side}`}>
       <div className="mu-move">
         <strong className="mu-move__name">{m.name}</strong>
-        {m.type ? <span className="mu-tag">{String(m.type)}</span> : null}
+        {m.type ? <span className="mu-tag">{typeLabel(m.type)}</span> : null}
       </div>
       <div className="mu-stat" aria-label="ガード時フレーム">
         <span className="mu-stat__label">ガード時</span>
@@ -100,7 +102,7 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
           </p>
           <div className="mu-filters" role="group" aria-label="絞り込み">
             <Link href={q({ kind: "" })} className={!kind ? "is-active" : ""}>すべて</Link>
-            {kinds.map((k) => <Link key={k} href={q({ kind: k })} className={kind === k ? "is-active" : ""}>{k}</Link>)}
+            {kinds.map((k) => <Link key={k} href={q({ kind: k })} className={kind === k ? "is-active" : ""}>{typeLabel(k)}</Link>)}
             <span className="mu-sep" aria-hidden="true" />
             {[0, 5, 8].map((n) => <Link key={n} href={q({ min: n ? String(n) : "" })} className={minGuard === n ? "is-active" : ""}>{n ? `不利${n}F以上` : "不利すべて"}</Link>)}
           </div>
