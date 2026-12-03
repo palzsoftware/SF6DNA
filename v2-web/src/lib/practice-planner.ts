@@ -12,7 +12,7 @@
 import type { CharacterLearningRoadmap, LearningItem, GenericCheck, LearningStageId } from "@/lib/character-learning-roadmap";
 
 export type PlannerBlock = {
-  slot: 1 | 2 | 3;
+  slot: number;
   minutes: number;
   /** 学習項目の key。振り返りは "review"。 */
   key: string;
@@ -54,14 +54,21 @@ export function planPracticeSession(roadmap: CharacterLearningRoadmap, done: Rea
     || (roadmap.recommendedStage && take((c) => c.stageId === roadmap.recommendedStage))
     || take(() => true);
   const second = take((c) => c.stageId === "basic_combos") || take((c) => c.stageId !== first?.stageId) || take(() => true);
+  // 15分=2枠（従来どおり）、30分=3枠、60分=5枠。追加枠は未完了の項目を段階の異なるものから順に選ぶ。
+  const mainSlots = total <= 20 ? 2 : total <= 40 ? 3 : 5;
+  const picked = [first, second].filter((c): c is Candidate => c !== null);
+  while (picked.length < mainSlots) {
+    const next = take((c) => !picked.some((p) => p.stageId === c.stageId)) || take(() => true);
+    if (!next) break;
+    picked.push(next);
+  }
 
   const reviewMinutes = Math.max(3, Math.round(total / 5));
   const mainMinutes = total - reviewMinutes;
-  const picked = [first, second].filter((c): c is Candidate => c !== null);
   const each = picked.length ? Math.floor(mainMinutes / picked.length) : 0;
 
   const blocks: PlannerBlock[] = picked.map((c, i) => ({
-    slot: (i + 1) as 1 | 2,
+    slot: i + 1,
     minutes: i === picked.length - 1 ? mainMinutes - each * (picked.length - 1) : each,
     key: c.key,
     title: c.title,
@@ -71,7 +78,7 @@ export function planPracticeSession(roadmap: CharacterLearningRoadmap, done: Rea
       : c.stageId === "basic_combos" ? "まだ完了していない基本コンボです" : "まだ完了していない項目です",
   }));
   blocks.push({
-    slot: 3, minutes: picked.length ? reviewMinutes : total, key: "review", title: "できたこと・できなかったことを1つずつ書き出す",
+    slot: picked.length + 1, minutes: picked.length ? reviewMinutes : total, key: "review", title: "できたこと・できなかったことを1つずつ書き出す",
     stageId: "review", reason: "次回の練習を決めるための振り返りです",
   });
   return { totalMinutes: total, blocks, note: PLANNER_NOTE };

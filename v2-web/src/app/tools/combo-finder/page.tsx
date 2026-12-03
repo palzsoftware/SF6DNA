@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdZone } from "@/components/ad-zone";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { characterOptions } from "@/lib/analysis/punish-data";
 import { createComboFinder } from "@/lib/analysis/combo-finder.mjs";
@@ -49,6 +50,7 @@ export default async function ComboFinderPage({ searchParams }: { searchParams: 
           {out.count === 0 ? <Notes items={["該当なし。空欄が多いデータのため、条件を減らして再検索してください。"]} /> : null}
         </section>
       ) : <p className="info-panel">キャラを選んで検索してください。</p>}
+      <AdZone page="analysis-tools" slot="tools-bottom" />
     </div>
   );
 }

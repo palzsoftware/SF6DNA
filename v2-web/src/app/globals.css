@@ -192,3 +192,8 @@ html { scroll-padding-block-start: 5rem; }
 @media (max-width: 640px) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea { font-size: max(16px, 1em) !important; }
 }
+
+/* Ad zones: no layout cost when empty; device-specific slots */
+.ad-zone { margin: 16px 0; contain: layout; }
+@media (max-width: 767px) { .ad-pc-only { display: none !important; } }
+@media (min-width: 768px) { .ad-mobile-only { display: none !important; } }

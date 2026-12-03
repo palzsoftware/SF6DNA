@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdZone } from "@/components/ad-zone";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { characterOptions, getFrameIndex } from "@/lib/analysis/punish-data";
 import { findOki } from "@/lib/analysis/oki-finder.mjs";
@@ -40,6 +41,7 @@ export default async function OkiPage({ searchParams }: { searchParams: Promise<
           <Notes items={result.warnings} />
         </section>
       ) : null}
+      <AdZone page="analysis-tools" slot="tools-bottom" />
     </div>
   );
 }

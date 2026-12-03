@@ -1,4 +1,5 @@
 import { VideoSearchForm, VideoSearchResults } from "@/components/video-search-panel";
+import { AdZone } from "@/components/ad-zone";
 import { parseVideoSearchFilters, type VideoSearchParams } from "@/lib/video-search-filters";
 import { Suspense } from "react";
 import { AutoVideoLoading } from "@/components/auto-youtube-videos";
@@ -78,6 +79,7 @@ export default async function VideosPage({ searchParams }: {
       </details>
 
       <Suspense fallback={null}><LatestYouTubeVideos /></Suspense>
+      <AdZone page="videos" slot="videos-bottom" />
 
 
     </div>

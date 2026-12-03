@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AdZone } from "@/components/ad-zone";
 import Image from "next/image";
 import Link from "next/link";
 import { CharacterMoveExplorer } from "./character-move-explorer";
@@ -289,6 +290,7 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
     <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="setplay" characterSlug={character.slug} />
     <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="sequence" characterSlug={character.slug} />
     <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="counter" characterSlug={character.slug} />
+    <AdZone page="character" slot="character-lower" />
     <section id="sources" tabIndex={-1} className={styles.section}><h2>情報源</h2><SourceLinks sources={character.sources} /></section>
     {/* Strategy reference media is retained in source, hidden for Ver.1.0. */}
   </div>;

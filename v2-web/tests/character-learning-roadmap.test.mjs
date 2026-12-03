@@ -226,3 +226,18 @@ test("共通チェックは攻略の根拠ではないと明示する", () => {
   assert.ok(roadmapLib.GENERIC_CHECKS.every((g) => g.attackStrategyEvidence === false));
   assert.match(roadmapLib.GENERIC_CHECKS_LABEL, /攻略の根拠ではありません/);
 });
+
+test("practice planner: 15 / 30 / 60 minutes keep totals and grow the number of slots", () => {
+  const items = (n) => Array.from({ length: n }, (_, i) => ({ key: `move:t-${i}`, title: `項目${i}`, area: undefined }));
+  const stages = ["basics", "basic_combos", "pressure", "advanced"].map((id, k) => ({ id, items: items(3).map((x) => ({ ...x, key: `${x.key}-${k}` })), generic: [] }));
+  const roadmap = { characterSlug: "t-char", stages, recommendedArea: null, recommendedStage: null };
+  const counts = {};
+  for (const m of [15, 30, 60]) {
+    const plan = plannerLib.planPracticeSession(roadmap, new Set(), { minutes: m });
+    assert.equal(plan.blocks.reduce((a, b) => a + b.minutes, 0), m);
+    assert.equal(new Set(plan.blocks.map((b) => b.key)).size, plan.blocks.length);
+    counts[m] = plan.blocks.length;
+  }
+  assert.equal(counts[15], 3); // 2 items + review: unchanged from before
+  assert.ok(counts[30] > counts[15] && counts[60] > counts[30]);
+});

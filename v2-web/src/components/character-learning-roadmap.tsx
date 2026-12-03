@@ -23,6 +23,7 @@ export function CharacterLearningRoadmapView({ roadmap, owner, characterName }: 
 }) {
   const [done, setDone] = useState<ReadonlySet<string>>(new Set());
   const [saveError, setSaveError] = useState(false);
+  const [minutes, setMinutes] = useState(15);
 
   useEffect(() => {
     const store = readLearningProgress(owner);
@@ -31,7 +32,7 @@ export function CharacterLearningRoadmapView({ roadmap, owner, characterName }: 
     setDone(new Set(store?.[roadmap.characterSlug]?.done ?? []));
   }, [owner, roadmap.characterSlug]);
 
-  const plan = useMemo(() => planPracticeSession(roadmap, done), [roadmap, done]);
+  const plan = useMemo(() => planPracticeSession(roadmap, done, { minutes }), [roadmap, done, minutes]);
   const ready = isReadyForStepUp(roadmap, done);
 
   function toggle(key: string, value: boolean) {
@@ -48,6 +49,9 @@ export function CharacterLearningRoadmapView({ roadmap, owner, characterName }: 
 
     <section className={styles.planner} aria-label="今日の練習プラン">
       <h3>今日の練習プラン（{plan.totalMinutes}分）</h3>
+      <div role="group" aria-label="練習時間">
+        {[15, 30, 60].map((m) => <button key={m} type="button" aria-pressed={minutes === m} onClick={() => setMinutes(m)}>{m}分</button>)}
+      </div>
       <ol>
         {plan.blocks.map((b) => <li key={`${b.slot}-${b.key}`}>
           <strong>{b.minutes}分：</strong>{b.title}

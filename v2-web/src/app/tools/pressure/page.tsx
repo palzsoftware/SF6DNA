@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdZone } from "@/components/ad-zone";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { characterOptions, getFrameIndex } from "@/lib/analysis/punish-data";
 import { analyzePressure, GAP_LABEL, OPTION_LABEL } from "@/lib/analysis/pressure-checker.mjs";
@@ -53,6 +54,7 @@ export default async function PressurePage({ searchParams }: { searchParams: Pro
           <Notes items={result.warnings} />
         </section>
       ) : null}
+      <AdZone page="analysis-tools" slot="tools-bottom" />
     </div>
   );
 }

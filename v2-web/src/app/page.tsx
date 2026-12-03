@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 
 import Image from "next/image";
 import Link from "next/link";
+import { AdZone } from "@/components/ad-zone";
 import { listCharacters } from "@/lib/characters";
 import { pickRandomHeroCharacters } from "@/lib/home-hero";
 
@@ -210,6 +211,7 @@ export default async function HomePage() {
         </div>
         <Link className="inline-button button-secondary" href="/changelog">更新履歴をすべて見る</Link>
       </section>
+      <AdZone page="home" slot="home-bottom" />
 
 
     </div>

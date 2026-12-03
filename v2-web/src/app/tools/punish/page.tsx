@@ -1,4 +1,5 @@
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
+import { AdZone } from "@/components/ad-zone";
 import type { Metadata } from "next";
 import { getFrameIndex } from "@/lib/analysis/punish-data";
 import { DISTANCES, DISTANCE_LABEL, findPunishes, listUnsafeMoves } from "@/lib/analysis/punish-finder.mjs";
@@ -68,6 +69,7 @@ export default async function PunishFinderPage({ searchParams }: { searchParams:
           ))}</ol>
         </section>
       ) : null}
+      <AdZone page="analysis-tools" slot="tools-bottom" />
     </div>
   );
 }
