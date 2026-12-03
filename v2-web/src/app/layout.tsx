@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DnaGlyph } from "@/components/brand-graphics";
+import { SiteNav } from "@/components/site-nav";
 import { MobileDock } from "@/components/mobile-dock";
 import { MobileGlobalMenu } from "@/components/mobile-global-menu";
 import { AppearanceSelector, ThemeSelector } from "@/components/theme-selector";
@@ -72,15 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <header className="site-header">
           <div className="site-shell site-header__inner">
             <Link className="site-brand" href="/" aria-label="SF6DNA ホーム"><DnaGlyph /><span className="site-brand__word">SF6<b>DNA</b></span></Link>
-            <nav className="site-nav desktop-global-nav" aria-label="主要ナビゲーション">
-              <Link href="/characters">キャラクター</Link>
-              <Link href="/diagnosis">診断</Link>
-              <Link href="/me/training">15分練習</Link>
-              <Link href="/search">検索</Link>
-              <Link href="/players">プレイヤー</Link>
-              <Link href="/videos">動画</Link>
-              <Link href="/auth">ログイン・アカウント</Link>
-            </nav>
+            <SiteNav />
             <MobileGlobalMenu>
             <nav className="site-nav" aria-label="モバイル探索メニュー">
               <Link href="/characters">キャラクター</Link>

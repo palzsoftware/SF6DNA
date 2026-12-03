@@ -100,8 +100,16 @@ export default async function HomePage() {
           <div className="home-hero__actions">
             <Link className="button-primary" href="/me/training">今日の15分練習を始める</Link>
             <Link className="button-secondary" href="/diagnosis">自分の課題を診断する</Link>
-
           </div>
+          <form className="home-hero__search" action="/search" role="search">
+            <div className="visual-search-control"><VisualIcon kind="search" /><input className="visual-search-field" name="q" placeholder="キャラクター・プレイヤー・動画を検索（例：JP / 翔）" aria-label="キャラクター・プレイヤー・動画を検索" /></div>
+            <button type="submit">検索</button>
+          </form>
+          <ul className="home-hero__facts" aria-label="SF6DNAでできること">
+            {characters.length ? <li><b>{characters.length}</b>キャラクター</li> : null}
+            <li><b>15</b>分で終わる練習</li>
+            <li><b>診断</b>から課題を整理</li>
+          </ul>
         </div>
         <div className="home-hero__visual" role="group" aria-label="SF6キャラクター">
           <div className="lab-dna" aria-hidden="true">{[0,1,2,3,4,5].map((node) => <i key={node} />)}</div>
@@ -198,15 +206,6 @@ export default async function HomePage() {
           <h2 id="browse-title">情報を探す</h2>
           <p>{characters.length ? `${characters.length}キャラクターの情報や、プレイヤー・動画・情報源を探せます。` : "キャラクター、プレイヤー、動画、情報源を探せます。"}</p>
         </div>
-      <section className="home-command-center" aria-label="SF6DNAを検索">
-        <div className="home-command-search">
-          <strong>キャラクター・プレイヤー・動画を検索</strong>
-          <form className="search-form" action="/search">
-            <div className="visual-search-control"><VisualIcon kind="search" /><input className="visual-search-field" name="q" placeholder="例：JP / 翔" aria-label="キャラクター・プレイヤー・動画を検索" /></div>
-            <button type="submit">検索</button>
-          </form>
-        </div>
-      </section>
 
         <nav className="home-public-nav" aria-label="情報を探す">
           {browseLinks.map(([icon, title, description, href]) => (

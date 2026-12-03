@@ -63,3 +63,10 @@ test("per-character accent CSS matches the TS map and covers all 32 characters; 
   assert.doesNotMatch(g, /<image|href=|src=/);
   assert.equal((g.match(/aria-hidden="true"/g) ?? []).length >= 3, true);
 });
+
+test("desktop nav marks the current section (aria-current) and keeps one primary action", () => {
+  const nav = readFileSync(new URL("../src/components/site-nav.tsx", import.meta.url), "utf8");
+  assert.match(nav, /aria-current=/);
+  assert.equal((nav.match(/cta: true/g) ?? []).length, 1);
+  for (const href of ["/characters", "/diagnosis", "/me/training", "/search", "/players", "/videos", "/auth"]) assert.ok(nav.includes(href), href);
+});

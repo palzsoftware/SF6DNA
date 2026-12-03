@@ -111,3 +111,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .frame-bar i { display: block; height: 100%; background: var(--sf-char-a); }
 .frame-bar i:nth-child(2) { background: var(--accent); }
 .frame-bar i:nth-child(3) { background: var(--muted); opacity: .6; }
+
+/* ---- v110: navigation + HOME first view ---- */
+.desktop-global-nav { align-items: center; gap: 4px 6px; }
+.desktop-global-nav a { position: relative; padding: 8px 10px; border-radius: 6px; font-weight: 700; }
+.desktop-global-nav a[aria-current="page"] { color: var(--text); }
+.desktop-global-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 3px; background: var(--accent); transform: skewX(-18deg); }
+.desktop-global-nav a:hover { background: var(--surface-hover, rgba(255,255,255,.06)); color: var(--text); }
+.desktop-global-nav .nav-cta { background: var(--accent); color: var(--accent-contrast, #15100c); padding-inline: 14px; }
+.desktop-global-nav .nav-cta:hover { background: var(--accent-hover, var(--accent)); color: var(--accent-contrast, #15100c); }
+.desktop-global-nav .nav-cta[aria-current="page"]::after { background: var(--accent-contrast, #15100c); }
+.nav-sep { width: 1px; height: 20px; background: var(--border); margin-inline: 6px; }
+.home-hero__search { display: flex; gap: 8px; margin-top: 18px; max-width: 560px; }
+.home-hero__search .visual-search-control { flex: 1; min-width: 0; }
+.home-hero__search button { min-height: 44px; padding-inline: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-weight: 800; }
+.home-hero__search button:hover { border-color: var(--accent); }
+.home-hero__facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .9rem; }
+.home-hero__facts li { display: flex; align-items: baseline; gap: 6px; padding-left: 12px; border-left: 3px solid var(--accent); }
+.home-hero__facts b { color: var(--text); font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+.home-hero__copy h1 { font-weight: 900; }
+@media (max-width: 720px) { .home-hero__search { flex-direction: column; } .home-hero__search button { width: 100%; } }
