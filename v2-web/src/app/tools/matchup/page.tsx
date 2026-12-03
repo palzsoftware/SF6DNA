@@ -6,7 +6,7 @@ import { findPunishes, listUnsafeMoves } from "@/lib/analysis/punish-finder.mjs"
 import "./matchup.css";
 import { CounterplayPanel } from "@/components/counterplay-panel";
 import counterplayEntries from "@/data/counterplay-entries.json";
-import { entriesFor, groupByKind } from "@/lib/analysis/counterplay-schema.mjs";
+import { applyConditions, entriesFor, groupByKind } from "@/lib/analysis/counterplay-schema.mjs";
 import { AnalysisHero, CharSelect, Notes, PATCH_NOTE, one, type SP } from "../_components/analysis";
 
 export const metadata: Metadata = { title: "キャラ対策ガイド（プレビュー）", robots: { index: false, follow: false } };
@@ -76,6 +76,11 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
   const minGuard = Number(one(sp.min)) || 0;
   const shown = (view === "attack" ? mine : theirs).filter((r) =>
     (!kind || String(r.m.type ?? "") === kind) && (minGuard === 0 || Number(r.m.guaranteed) >= minGuard));
+  const dist = one(sp.dist), pos = one(sp.pos), saW = one(sp.sa), drW = one(sp.drive);
+  const want = { distance: ["near", "mid", "far"].includes(dist) ? dist : undefined, position: ["center", "corner"].includes(pos) ? pos : undefined,
+    sa: /^[0-3]$/.test(saW) ? Number(saW) : undefined, drive: /^([0-9]|10)$/.test(drW) ? Number(drW) : undefined };
+  const cpMatched = ok ? applyConditions(entriesFor(counterplayEntries as any[], me, opp), want) : [];
+  const cpStates: Record<string, "match" | "unknown"> = Object.fromEntries(cpMatched.map((x) => [x.e.id, x.m]));
   const q = (o: Record<string, string>) => `?${new URLSearchParams({ me, opp, view, ...(kind ? { kind } : {}), ...(minGuard ? { min: String(minGuard) } : {}), ...o }).toString()}`;
   return (
     <div className="site-shell page-stack mu">
@@ -113,7 +118,15 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
             {shown.map((r) => <MoveRow key={r.m.key} r={r} side={view === "attack" ? "me" : "opp"} />)}
           </ol>
           {shown.length === 0 ? <p className="info-panel">この条件に該当する技がありません。</p> : null}
-          <CounterplayPanel groups={groupByKind(entriesFor(counterplayEntries as any[], me, opp))} />
+          <form method="get" className="mu-cond" aria-label="実戦対策の条件">
+            <input type="hidden" name="me" value={me} /><input type="hidden" name="opp" value={opp} /><input type="hidden" name="view" value={view} />
+            <label>距離<select name="dist" defaultValue={dist}><option value="">指定なし</option><option value="near">近距離</option><option value="mid">中距離</option><option value="far">遠距離</option></select></label>
+            <label>画面位置<select name="pos" defaultValue={pos}><option value="">指定なし</option><option value="center">画面中央</option><option value="corner">画面端</option></select></label>
+            <label>SAゲージ（本数）<select name="sa" defaultValue={saW}><option value="">指定なし</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+            <button type="submit" className="primary-button">条件を反映</button>
+            <Link href={`/tools/combo-finder?character=${me}`}>{name(me)}のコンボ検索へ</Link>
+          </form>
+          <CounterplayPanel groups={groupByKind(cpMatched.map((x) => x.e))} states={cpStates} />
           <section className="info-panel mu-links">
             <h2>関連ページ</h2>
             <ul>

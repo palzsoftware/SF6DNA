@@ -47,4 +47,9 @@ declare module "*/counterplay-schema.mjs" {
   export function validateEntry(entry: unknown): string[];
   export function groupByKind(entries: any[]): Record<string, any[]>;
   export function entriesFor(entries: any[], me: string, opp: string): any[];
+  export const DISTANCES: string[];
+  export const POSITIONS: string[];
+  export function matchConditions(entry: any, want?: { distance?: string; position?: string; sa?: number; drive?: number }): "match" | "mismatch" | "unknown";
+  export function applyConditions(entries: any[], want: any): Array<{ e: any; m: "match" | "unknown" }>;
+  export function routeSteps(route: unknown): string[];
 }
