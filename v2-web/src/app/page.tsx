@@ -9,6 +9,14 @@ import Link from "next/link";
 import { AdZone } from "@/components/ad-zone";
 import { listCharacters } from "@/lib/characters";
 import { pickRandomHeroCharacters } from "@/lib/home-hero";
+import { isAnalysisPreviewAllowed } from "@/lib/analysis/preview-guard";
+
+const analysisTools = [
+  ["FRAMES", "フレームデータ検索", "全キャラの技を発生・ガード時・持続で絞り込み", "/tools/frames"],
+  ["MATCHUP", "キャラ対策ガイド", "自分と相手を選んで、ガード後の反撃候補を確認", "/tools/matchup"],
+  ["PUNISH", "確反検索", "相手の技ごとに間に合う反撃の候補を探す", "/tools/punish"],
+  ["COMBO", "コンボ検索", "参考攻略カードを始動・位置・条件で絞り込み", "/tools/combo-finder"],
+] as const;
 
 const todayActions = [
   {
@@ -133,6 +141,21 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {isAnalysisPreviewAllowed() ? (
+        <section className="home-tools" aria-labelledby="tools-title">
+          <div className="section-heading">
+            <h2 id="tools-title">分析ツール（プレビュー）</h2>
+            <p>公式フレーム表をもとにした比較ツールです。対応Patchは未確認のため、結果は参考値です。</p>
+          </div>
+          <div className="home-tools__grid">
+            {analysisTools.map(([tag, title, body, href]) => (
+              <Link className="home-tool" href={href} key={href}><small>{tag}</small><b>{title}</b><span>{body}</span></Link>
+            ))}
+          </div>
+          <Link className="inline-button button-secondary" href="/tools/analysis">分析ツールの一覧へ</Link>
+        </section>
+      ) : null}
 
       <section className="experience-learn" aria-labelledby="learn-title">
         <div className="section-heading">

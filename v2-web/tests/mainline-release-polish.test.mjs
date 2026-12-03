@@ -133,6 +133,7 @@ test('Home return journey describes the character-only favorites destination', a
   const { default: HomePage } = load('app/page.tsx', {
     '@/lib/characters': { listCharacters: async () => [] },
     '@/lib/home-hero': { pickRandomHeroCharacters: () => [] },
+    '@/lib/analysis/preview-guard': { isAnalysisPreviewAllowed: () => false },
     'next/link': { __esModule: true, default: 'a' },
   });
   const tree = await HomePage();

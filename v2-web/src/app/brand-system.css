@@ -1,0 +1,54 @@
+/* SF6DNA brand layer (v106). Loaded last. Tokens + a few shared patterns; no new libraries, no external assets.
+   Unofficial fan-made site: own SVG motif and palette only. */
+:root {
+  --sf-slash: 14px;               /* diagonal cut used by headings/buttons */
+  --sf-ease: cubic-bezier(.2,.7,.2,1);
+  --sf-char-a: #4da3ff;            /* "me" side */
+  --sf-char-b: #ff6b4a;            /* "opponent" side */
+  --sf-grid: rgba(255,255,255,.045);
+}
+/* Section headings: bold slab with a slanted accent bar (fighting-game scoreboard feel) */
+.section-heading h2 { position: relative; padding-left: 18px; font-weight: 900; letter-spacing: -.01em; }
+.section-heading h2::before { content: ""; position: absolute; left: 0; top: .12em; bottom: .12em; width: 6px; background: var(--accent); transform: skewX(-18deg); }
+/* Hero depth: faint grid + diagonal slash lines behind the existing hero content */
+.home-hero, .hero { position: relative; isolation: isolate; }
+.home-hero::before, .hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background:
+    linear-gradient(115deg, transparent 0 58%, rgba(255,107,0,.10) 58% 58.4%, transparent 58.4% 64%, rgba(255,107,0,.06) 64% 64.3%, transparent 64.3%),
+    linear-gradient(var(--sf-grid) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, var(--sf-grid) 1px, transparent 1px) 0 0 / 36px 36px;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%); mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+}
+/* Primary actions: slanted edge + press feedback */
+.button-primary, .primary-button, .inline-button { transition: transform 120ms var(--sf-ease), filter 120ms var(--sf-ease); }
+.button-primary:hover, .primary-button:hover { filter: brightness(1.08); }
+.button-primary:active, .primary-button:active, .button-secondary:active, .inline-button:active { transform: translateY(1px) scale(.985); }
+/* Cards: consistent lift on hover/focus */
+.daily-card, .home-learn-card, .home-public-link, .tool-link-card, .info-panel a.tool-link-card { transition: transform 160ms var(--sf-ease), border-color 160ms var(--sf-ease), box-shadow 160ms var(--sf-ease); }
+.daily-card:hover, .home-learn-card:hover, .home-public-link:hover, .daily-card:focus-visible, .home-learn-card:focus-visible, .home-public-link:focus-visible { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 22px -14px var(--accent); }
+/* One consistent, visible focus ring */
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Header/nav feedback */
+.site-nav a, .site-header a { transition: color 120ms var(--sf-ease); }
+.mobile-dock a { transition: background-color 140ms var(--sf-ease), color 140ms var(--sf-ease); }
+.mobile-dock a:active { transform: scale(.96); }
+/* HOME: analysis tools band (Preview only; see page.tsx) */
+.home-tools { display: grid; gap: 14px; }
+.home-tools__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.home-tool { position: relative; display: grid; gap: 6px; padding: 16px 16px 16px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.home-tool::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent); transform: skewX(-12deg) translateX(-2px); }
+.home-tool b { font-size: 1.05rem; font-weight: 900; }
+.home-tool span { color: var(--muted); font-size: .9rem; }
+.home-tool small { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
+@media (max-width: 900px) { .home-tools__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .home-tools__grid { grid-template-columns: 1fr; } }
+/* Entrance: one light fade-up, only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .home-hero__copy, .daily-card, .home-tool { animation: sf-rise 420ms var(--sf-ease) both; }
+  .daily-card:nth-child(2), .home-tool:nth-child(2) { animation-delay: 60ms; }
+  .daily-card:nth-child(3), .home-tool:nth-child(3) { animation-delay: 120ms; }
+  .home-tool:nth-child(4) { animation-delay: 180ms; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -41,3 +41,14 @@ test("advanced search labels the move section as official table with unconfirmed
   assert.match(s, /2026-10-23取得/);
   assert.match(s, /対応Patchは未確認/);
 });
+
+test("HOME introduces analysis tools only behind the Preview guard; brand layer respects reduced motion", () => {
+  const home = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
+  assert.match(home, /isAnalysisPreviewAllowed\(\) \? \(/);
+  assert.ok(home.indexOf("isAnalysisPreviewAllowed()") < home.indexOf('className="home-tools"'));
+  const layout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
+  assert.ok(layout.lastIndexOf('import "./brand-system.css"') > layout.indexOf('import "./unified-design.css"'));
+  const css = readFileSync(new URL("../src/app/brand-system.css", import.meta.url), "utf8");
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.doesNotMatch(css, /url\(\s*['"]?https?:/);
+});
