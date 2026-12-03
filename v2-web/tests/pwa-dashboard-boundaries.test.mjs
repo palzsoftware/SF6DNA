@@ -45,3 +45,9 @@ test("collection items link only to plain-slug pages and videos get a Preview-on
   const add = readFileSync(new URL("../src/components/collection-add.tsx", import.meta.url), "utf8");
   assert.match(add, /isAnalysisPreviewAllowed\(\)\) return null/);
 });
+
+test("combo finder results offer a Preview-only collection save for combo cards", () => {
+  const s = readFileSync(new URL("../src/app/tools/combo-finder/page.tsx", import.meta.url), "utf8");
+  assert.match(s, /assertAnalysisPreview\(\)/);
+  assert.match(s, /<AddToCollectionButton kind="combo"/);
+});

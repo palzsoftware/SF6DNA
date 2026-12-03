@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AddToCollectionButton } from "@/components/add-to-collection-button";
 import { AdZone } from "@/components/ad-zone";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { characterOptions } from "@/lib/analysis/punish-data";
@@ -45,7 +46,7 @@ export default async function ComboFinderPage({ searchParams }: { searchParams: 
               条件: {r.card.condition || "未記載"}{r.facets.damage !== null ? ` ／ ダメージ ${r.facets.damage}（${r.damageSource === "verified" ? "検証済み" : "報告値"}）` : ""}
               ／ 参照版: {r.patch.referenceDate ?? "未確認"} ／ 難度: {r.difficulty.level}
               {r.missing.length ? <><br />未記載: {r.missing.join("・")}</> : null}
-              <br /><em>{r.notice ?? "参考攻略・実機未検証"}</em></li>
+              <br /><em>{r.notice ?? "参考攻略・実機未検証"}</em><br /><AddToCollectionButton kind="combo" refId={String(r.id)} label={String(r.title).slice(0, 80)} /></li>
           ))}</ol>
           {out.count === 0 ? <Notes items={["該当なし。空欄が多いデータのため、条件を減らして再検索してください。"]} /> : null}
         </section>
