@@ -155,7 +155,7 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   'src/components/daily-training-quality-card.tsx': '1a825515c3b8e012f1686f0685c003685ab616bc55a2f8d0ca782b574275ff37',
   'src/components/diagnosis-guide-notes.tsx': '110131293b8cec73c8adacce42d28d05cea4efe20f9e0b6a422f561c49dc6432',
   // V70（ユーザー承認）：保存先の説明文の書き換え（表示のみ）。
-  'src/components/daily-training-planner.tsx': '1922e83c23e70643f489721569ac784297f8ddefe2cb398a54b87504101996ee',
+  'src/components/daily-training-planner.tsx': 'e3503956ab3cdde8d90ebe6ad679cbd31513bbcf0b0951220b835753ffbb2c09',
   // V76（ユーザー承認・統合監査COPY-02）：診断一覧の空表示の文言（表示のみ）。
   // V115（ユーザー指示 2026-12-03「診断のデザイン刷新」）：DNAキービジュアルと3ステップ表示の追加のみ（診断一覧の取得・リンク・文言は不変）。
   'src/app/diagnosis/page.tsx': 'dc9c15f218c2f6da2c1d4391f21050c523fbd87d4a7c99146ee36c8b42c0dbbc',
@@ -179,7 +179,7 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V123（ユーザー指示 2026-12-04「診断結果・15分トレモ体験刷新」）：結果画面の構成替えと進捗表示の追加（表示のみ。質問・採点・推薦・保存は不変）。
   'src/components/diagnosis-result-parts.tsx': 'b0a6e0c7cf7a6fe0f6691b7f160467b655299e91dc2adc69059da7af00edbfd2',
   'src/components/diagnosis-result-parts.module.css': 'f86e8fe3b2c9255c185a83deffb9114b6b6b7504a0bb313a20323e7a6c6ed9de',
-  'src/components/daily-training-planner.module.css': 'ae493515950fc115bb2beebff672569f88d993dce0b702967f531bd10c9270dd',
+  'src/components/daily-training-planner.module.css': '21a13f2c8400978185a2fb3255bb05fedf90d3726c4c3015577bc5d3cbc78d7d',
 };
 const webDir = new URL('..', import.meta.url);
 const git = (...args) => execFileSync('git', args, { cwd: webDir, encoding: 'utf8' }).trim();

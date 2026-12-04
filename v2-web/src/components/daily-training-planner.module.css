@@ -79,7 +79,8 @@
 
 /* V123: mission strip + completion mark (display only) */
 .mission{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mission li{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--border,#30363d);border-radius:12px;background:var(--surface,#161b22);min-width:0}
+.mission li{border:1px solid var(--border,#30363d);border-radius:12px;background:var(--surface,#161b22);min-width:0}
+.missionButton{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;padding:10px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:12px}
 .mission li[aria-current="step"]{border-color:var(--accent,#ff6b00)}
 .mission li[data-done="true"]{border-color:#3fb950;background:color-mix(in srgb,#3fb950 14%,transparent)}
 .missionIcon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);font-weight:800}
@@ -87,4 +88,14 @@
 .missionText{display:grid;min-width:0}.missionText small{font-size:.7rem;color:var(--muted,#9da7b3)}
 .missionText strong{font-size:.86rem;line-height:1.3;overflow-wrap:anywhere}.missionText em{font-style:normal;font-size:.72rem;color:var(--muted,#9da7b3)}
 .completeMark{margin:0 0 4px;font-weight:800;letter-spacing:.1em;color:#3fb950;font-size:1rem}
-@media (max-width:520px){.mission{grid-template-columns:1fr}}
+
+
+/* V123b: phone = three compact tiles in one row; the current one is outlined, completed ones are green with a check */
+@media (max-width:520px){
+  .mission{gap:6px}
+  .missionButton{flex-direction:column;justify-content:flex-start;gap:4px;padding:8px 4px;text-align:center}
+  .missionText{justify-items:center}
+  .missionText small{font-size:.62rem}
+  .missionText strong{font-size:.7rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .missionText em{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
