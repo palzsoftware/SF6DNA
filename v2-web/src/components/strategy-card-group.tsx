@@ -18,7 +18,10 @@ export function StrategyCardGroup({ kind, title, routes: children, references = 
 }) {
   const groupId = useId();
   const [selected, setSelected] = useState(children[0].id);
-  const axes = useMemo(() => availableAxes(children), [children]);
+  // An axis whose values map one-to-one onto the routes (e.g. 弱/中/強 when each route is one strength) would only repeat the
+  // route switcher, so it is dropped: the strength is chosen in exactly one place.
+  const axes = useMemo(() => availableAxes(children).filter(({ axis, values }) =>
+    !(values.length === children.length && values.every(value => children.filter(child => childMatches(child, axis, value)).length === 1))), [children]);
   const [filters, setFilters] = useState<Partial<Record<AxisKey, string>>>({});
   const multi = children.length > 1;
 

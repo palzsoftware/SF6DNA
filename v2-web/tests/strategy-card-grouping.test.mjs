@@ -104,3 +104,21 @@ test("SSR (synthetic data): reference video cards render only for the selected c
   assert.doesNotMatch(html, /javascript:|危険リンク/);
   assert.match(html, /<a href="https:\/\/www\.youtube\.com\/watch\?v=SYNTHETIC1" target="_blank" rel="noopener noreferrer"/);
 });
+
+test("SSR: Luke counter cards describe the OPPONENT's move (not the player's command) and the strength is chosen in one place only", () => {
+  const env = { ...process.env };
+  try {
+    Object.assign(process.env, { VERCEL_ENV: "preview", NODE_ENV: "production" });
+    const Slot = makeSourceLoader({ "server-only": {} })("components/character-strategy-slot.tsx").CharacterStrategySlot;
+    const html = renderToStaticMarkup(React.createElement(Slot, { kind: "counter", characterSlug: "luke" }));
+    assert.doesNotMatch(html, /対策コマンド/, "the opponent's move is never labelled as the player's counter command");
+    assert.match(html, /相手の行動/);
+    assert.match(html, /相手：ルーク/);
+    assert.match(html, /自分の対策（参考・未検証）/);
+    assert.match(html, /ルークの弱サンドブラスト/);
+    assert.match(html, /ガード後の相手F/);
+    assert.doesNotMatch(html, /相手ガード時/);
+    assert.equal((html.match(/aria-pressed=/g) || []).length, 0, "no second 弱/中/強 selector next to the route switcher");
+    assert.equal((html.match(/role="radio"/g) || []).length, 3);
+  } finally { for (const k of Object.keys(process.env)) if (!(k in env)) delete process.env[k]; Object.assign(process.env, env); }
+});

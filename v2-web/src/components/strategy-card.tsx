@@ -7,8 +7,10 @@ const KIND_LABEL: Record<StrategyCardKind, { command: string; body: string }> = 
   combo: { command: "コンボコマンド", body: "コンボ解説" },
   setplay: { command: "セットプレイ手順", body: "セットプレイ解説" },
   sequence: { command: "連携コマンド", body: "連携解説" },
-  counter: { command: "対策コマンド", body: "対策解説" },
+  counter: { command: "対策の手順（主体確認中）", body: "自分の対策（参考・未検証）" },
 };
+/** Counter cards: the move shown is the OPPONENT's (never the player's own input) when the data says so. */
+const COUNTER_OPPONENT_LABEL = { command: "相手の行動", body: "自分の対策（参考・未検証）" };
 
 export type StrategyCardMedia = { type: "gif" | "webp" | "video"; url: string; posterUrl?: string | null; loop?: boolean; credit?: string | null };
 
@@ -24,7 +26,7 @@ export function japaneseRouteFromRecipe(recipe: CardRecipe | null | undefined): 
  * 4 facts (damage, frame advantage, gauge use), 5 explanation, 6 conditions/patch/sources (collapsible).
  * Presentation only: it never decides publication.
  */
-export function StrategyCard({ kind, title, category, control, media, mediaAction, facts, commandIcons, commandJa, body, details, detailsExtra }: {
+export function StrategyCard({ kind, title, category, control, media, mediaAction, facts, commandIcons, commandJa, body, details, detailsExtra, opponent }: {
   kind: StrategyCardKind;
   title: string;
   category: string;
@@ -37,8 +39,10 @@ export function StrategyCard({ kind, title, category, control, media, mediaActio
   body?: string | null;
   details: readonly (readonly [string, ReactNode])[];
   detailsExtra?: ReactNode;
+  /** Counter only: the opponent character this card is about (the shown move is theirs). */
+  opponent?: string | null;
 }) {
-  const labels = KIND_LABEL[kind];
+  const labels = kind === "counter" && opponent ? COUNTER_OPPONENT_LABEL : KIND_LABEL[kind];
   return (
     <article className={styles.card} data-strategy-kind={kind}>
       <header className={styles.head}>
@@ -62,7 +66,7 @@ export function StrategyCard({ kind, title, category, control, media, mediaActio
       )}
 
       <section className={styles.block} aria-label={labels.command}>
-        <h4>{labels.command}</h4>
+        <h4>{labels.command}{kind === "counter" && opponent ? <span className={styles.opponentChip}>相手：{opponent}</span> : null}</h4>
         <div className={styles.icons}>{commandIcons ?? <span className={styles.muted}>コマンド確認中</span>}</div>
         <p className={styles.route}>{commandJa ?? "技名表記確認中"}</p>
       </section>
@@ -74,6 +78,7 @@ export function StrategyCard({ kind, title, category, control, media, mediaActio
       <section className={styles.block} aria-label={labels.body}>
         <h4>{labels.body}</h4>
         <p className={styles.body}>{body ?? "解説は追加予定です。"}</p>
+        {kind === "counter" && opponent ? <p className={styles.counterNote}>反撃技：自キャラ固有（未登録）／反撃コンボ：既存コンボIDを参照予定。確定反撃と接近・読み合いは区別して扱います。</p> : null}
       </section>
 
       <details className={styles.details}>
