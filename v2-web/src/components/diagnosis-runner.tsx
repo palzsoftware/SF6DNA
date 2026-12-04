@@ -519,7 +519,7 @@ function ResultList({ rows, label, diagnosis, answers }: {
       const task = label === "優先度" ? (inputIssue ? INPUT_ISSUE_PRACTICE[key] : undefined) ?? RESULT_PRACTICE[key] : undefined;
       return <li key={key} className="diagnosis-task-card">
         <header className="diagnosis-task-heading"><span className="diagnosis-task-symbol" aria-hidden="true"><AxisIcon axis={key} size={26} /></span><div><p className="diagnosis-task-kicker">{task ? "今日の練習候補" : "回答から見えた傾向"}</p><h3>{axisLabel(key)}</h3></div></header>
-        {task ? <div className="diagnosis-task-plan"><section><h4>つまずきやすい場面</h4><strong>{task.scene}</strong><details className="diagnosis-task-fold"><summary>リプレイで確認すること</summary><p>{task.observe}</p></details></section><section><h4>最初に試す改善</h4><p>{task.practice}</p><p className="diagnosis-task-goal">目標：場面を1つ確認して、次に試す対応を1つ決めたら、今日の15分練習へ進みましょう。</p></section></div> : null}
+        {task ? <div className="diagnosis-task-plan"><section><h4>つまずきやすい場面</h4><strong>{task.scene}</strong><details className="diagnosis-task-fold"><summary>リプレイで確認すること</summary><p>{task.observe}</p></details></section><section><h4>トレモで最初に試すこと</h4><p>{task.practice}</p><p className="diagnosis-task-goal">目標：場面を1つ確認して、次に試す対応を1つ決めたら、今日の15分練習へ進みましょう。</p></section></div> : null}
         <details className="diagnosis-task-details"><summary>{label === "優先度" ? "選ばれた理由・回答を見る" : "この傾向の理由・回答を見る"}</summary>
         <p className="diagnosis-result-reason"><strong>{label === "優先度" ? "練習候補に選ばれた理由" : "この傾向が出た理由"}</strong></p>
         <p>次の回答が、この項目の診断点に加算されています。</p>

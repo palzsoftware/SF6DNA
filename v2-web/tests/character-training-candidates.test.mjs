@@ -149,7 +149,7 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V41：検索リンク生成の2行＋補助関数のみ変更（11be0977… → e14010e5…）。変更範囲は下の「Aの案内原稿…」テストが基準版34051280…との一致で別途固定している。
   // A V43（承認済み）：傾向12軸の説明部品の挿入（import 1行＋表示2か所）。A V45：履歴ボタンを SaveAwareHistoryLink に置換（import 1行＋2か所）。下の「Aの案内原稿…」テストで除去後の一致を固定。
   // V70（ユーザー承認）：補足文を選択肢の下へ移動、結果ページの案内文を課題ごとの文章に書き直し（表示のみ）。
-  'src/components/diagnosis-runner.tsx': 'acc645dfb2c380e2963a9ef50358d9b6506b40980a378c175f83582bf45d9846',
+  'src/components/diagnosis-runner.tsx': '04b1e9a13b9ee831d443e14ebf9186895ab8c41a9364d27cea9c8bd70970bb6c',
   // A V43（承認待ち）：初心者向け補足 PracticeBeginnerGoalNote の挿入のみ（import 1行＋表示1行）。
   // V70（ユーザー承認）：見出しと並び順の変更、タイマー注意書きの折りたたみ（表示のみ）。
   'src/components/daily-training-quality-card.tsx': '1a825515c3b8e012f1686f0685c003685ab616bc55a2f8d0ca782b574275ff37',
