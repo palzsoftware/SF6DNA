@@ -5,7 +5,8 @@ import { matchesMoveScheme, matchesMoveSearch, type MoveSchemeFilter, type Searc
 import { resolveMoveCardReference, focusMoveCardReference } from "@/lib/move-card-reference";
 import styles from "./character-move-explorer.module.css";
 
-type MoveItem = SearchableMove & { id: string; content: ReactNode; anchorId?: string; aliasAnchorIds?: string[] };
+type MoveItem = SearchableMove & { id: string; content: ReactNode; anchorId?: string; aliasAnchorIds?: string[]; strength?: string };
+const STRENGTHS = ["弱", "中", "強", "OD"] as const;
 type MoveGroup = { type: string; label: string; items: MoveItem[] };
 
 export function CharacterMoveExplorer({ groups, groupClassName, listClassName, className, table = false, enabled = true, categories }: {
@@ -21,6 +22,7 @@ export function CharacterMoveExplorer({ groups, groupClassName, listClassName, c
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [scheme, setScheme] = useState<MoveSchemeFilter>("all");
+  const [strength, setStrength] = useState("all");
   const [navigation, setNavigation] = useState<{ hash: string } | null>(null);
   const [deepLinkTarget, setDeepLinkTarget] = useState<{ id: string; anchorId: string } | null>(null);
   const handledNavigation = useRef<typeof navigation>(null);
@@ -55,6 +57,7 @@ export function CharacterMoveExplorer({ groups, groupClassName, listClassName, c
     setQuery("");
     setCategory("all");
     setScheme("all");
+    setStrength("all");
     setDeepLinkTarget({ id: referenceId, anchorId: referenceAnchor });
   }, [navigation, referenceId, referenceAnchor]);
 
@@ -72,11 +75,12 @@ export function CharacterMoveExplorer({ groups, groupClassName, listClassName, c
     return () => window.cancelAnimationFrame(frame);
   }, [deepLinkTarget, referenceId, referenceAnchor, groups]);
   const filtered = groups.filter(group => !enabled || category === "all" || category === group.type)
-    .map(group => ({ ...group, items: group.items.filter(item => !enabled || (matchesMoveSearch(item, query) && matchesMoveScheme(item, scheme))) }))
+    .map(group => ({ ...group, items: group.items.filter(item => !enabled || (matchesMoveSearch(item, query) && matchesMoveScheme(item, scheme) && (strength === "all" || item.strength === strength))) }))
     .filter(group => group.items.length > 0);
   const total = groups.reduce((count, group) => count + group.items.length, 0);
   const count = filtered.reduce((sum, group) => sum + group.items.length, 0);
-  const active = enabled && (Boolean(query.trim()) || category !== "all" || scheme !== "all");
+  const active = enabled && (Boolean(query.trim()) || category !== "all" || scheme !== "all" || strength !== "all");
+  const hasStrength = groups.some(group => group.items.some(item => item.strength));
 
   return <div className={[styles.explorer, className].filter(Boolean).join(" ")}>
     {enabled ? <div className={styles.controls}>
@@ -90,6 +94,15 @@ export function CharacterMoveExplorer({ groups, groupClassName, listClassName, c
           )}
         </div>
       </div>
+      {hasStrength ? <div className={styles.filterBlock}>
+        <span>強度</span>
+        <div className={styles.categories} role="group" aria-label="技の強度">
+          {[["all", "すべて"], ...STRENGTHS.map(value => [value, value] as const)].map(([value, label]) =>
+            <button type="button" key={value} aria-pressed={strength === value} onClick={() => setStrength(value)}>{label}</button>
+          )}
+        </div>
+        <small>弱・中・強・OD の区別がない技（SA・投げなど）は、強度を選ぶと表示されません。</small>
+      </div> : null}
       <div className={styles.filterBlock}>
         <span>操作タイプ</span>
         <div className={styles.categories} role="group" aria-label="操作タイプ">
@@ -100,7 +113,7 @@ export function CharacterMoveExplorer({ groups, groupClassName, listClassName, c
         <small>操作タイプ未確定・共通扱いの技は絞り込みで除外しません。</small>
       </div>
       <div className={styles.result}><p role="status" aria-live="polite">{count} / {total} 技</p>
-        {active ? <button type="button" onClick={() => { setQuery(""); setCategory("all"); setScheme("all"); }}>絞り込みを解除</button> : null}
+        {active ? <button type="button" onClick={() => { setQuery(""); setCategory("all"); setScheme("all"); setStrength("all"); }}>絞り込みを解除</button> : null}
       </div>
     </div> : null}
     {/* V74: カテゴリは既定で閉じる（スマホで先頭グループだけで約10,000pxになるため）。検索・カテゴリ選択・ページ内リンク（hash）では該当グループを開く。 */}

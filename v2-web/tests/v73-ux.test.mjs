@@ -56,7 +56,7 @@ test("V74 move explorer: categories start closed, and search / category / deep l
   const src = read("src/components/character-move-explorer.tsx");
   assert.ok(src.includes("open={active || (!enabled && index === 0) || group.items.some("), "no group is open by default while the explorer is enabled");
   // opening paths are unchanged: an active search/category/scheme filter, and a resolved deep-link target
-  assert.match(src, /const active = enabled && \(Boolean\(query\.trim\(\)\) \|\| category !== "all" \|\| scheme !== "all"\);/);
+  assert.match(src, /const active = enabled && \(Boolean\(query\.trim\(\)\) \|\| category !== "all" \|\| scheme !== "all" \|\| strength !== "all"\);/);
   assert.match(src, /visibleTarget && item\.id === visibleTarget\.id && item\.anchorId === visibleTarget\.anchorId/);
   assert.match(src, /focusMoveCardReference\(current, document\)/);
   // each group keeps its name and move count visible while closed

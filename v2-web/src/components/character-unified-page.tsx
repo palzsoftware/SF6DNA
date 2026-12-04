@@ -66,6 +66,7 @@ function frameDisplayUnit(value: string, field: string): string {
 }
 const fields = [["startup", "発生"], ["active", "持続"], ["recovery", "硬直"], ["total", "全体"],
   ["onHit", "ヒット時"], ["onBlock", "ガード時"], ["damage", "ダメージ"]] as const;
+const moveStrength = (name: string) => /^OD(?=[\s　ァ-ヶー])/.test(name) ? "OD" : name.match(/^(?:しゃがみ|立ち|ジャンプ)?(弱|中|強)(?=[PK\s　]|[ァ-ヶー]|$)/)?.[1];
 const publicText = (value: string | null | undefined, fallback: string) =>
   value?.trim() && !isInternalMoveNote(value) ? normalizePublicCopy(value) : fallback;
 
@@ -251,11 +252,6 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
         <div className={styles.strength}><h3>強み</h3><p>{publicText(copy?.guide?.strong ?? character.strengthsSummary, "強みは確認中です。")}</p></div>
         <div className={styles.caution}><h3>注意点</h3><p>{publicText(copy?.guide?.weak ?? character.weaknessesSummary, "注意点は確認中です。")}</p></div>
       </div>
-      <dl className={styles.facts}>
-        <div><dt>得意距離</dt><dd>{publicText(character.rangeLabel, "確認中")}</dd></div>
-        <div><dt>タイプ</dt><dd>{publicText(character.archetypeLabel, "確認中")}</dd></div>
-        <div><dt>難易度</dt><dd>{character.difficulty !== null && character.difficulty >= 1 && character.difficulty <= 5 ? `${character.difficulty} / 5` : "確認中"}</dd></div>
-      </dl>
     </section>
     {copy?.firstSteps?.length ? <section id="character-first-steps" tabIndex={-1} className={`${styles.section} ${styles.firstSteps}`} aria-labelledby="character-first-steps-title">
       <h2 id="character-first-steps-title">最初にやること</h2>
@@ -273,7 +269,7 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
       {groups.length ? <CharacterMoveExplorer className={styles.explorer} groupClassName={styles.moveGroup} listClassName={styles.moveGrid}
         categories={officialCategories}
         groups={groups.map(([kind, items]) => ({ type: kind, label: labels[kind] ?? "分類確認中", items: items.map(entry => ({
-          id: entry.move.id, name: entry.move.name, anchorId: moveCardAnchorId(entry.move.slug) ?? undefined,
+          id: entry.move.id, name: entry.move.name, strength: moveStrength(entry.move.name), anchorId: moveCardAnchorId(entry.move.slug) ?? undefined,
           aliasAnchorIds: entry.variants.slice(1).map(move => moveCardAnchorId(move.slug)).filter((id): id is string => Boolean(id)),
           schemes: [...new Set(entry.variants.flatMap(unifiedMoveFilterSchemes))],
           commands: entry.variants.flatMap(move => (move.commands ?? []).filter(row => row.moveId === move.id)
