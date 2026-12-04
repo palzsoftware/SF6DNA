@@ -5,7 +5,7 @@
  */
 export type StrategyTagId =
   | "throw" | "strike" | "shimmy" | "vjump" | "overhead" | "low" | "fuzzy" | "wait" | "antiMash" | "pressure" | "mixup" | "fShiki"
-  | "guard" | "parry" | "justParry" | "punish" | "interrupt" | "antiAir" | "projectile" | "cornerEscape";
+  | "meter" | "guard" | "parry" | "justParry" | "punish" | "interrupt" | "antiAir" | "projectile" | "cornerEscape";
 
 export type StrategyTag = { id: StrategyTagId; label: string; group: "offense" | "defense" };
 
@@ -18,6 +18,7 @@ const TAGS: readonly (StrategyTag & { keywords: readonly string[] })[] = [
   { id: "antiAir", label: "対空", group: "defense", keywords: ["対空"] },
   { id: "projectile", label: "弾抜け", group: "defense", keywords: ["弾抜け"] },
   { id: "cornerEscape", label: "画面端脱出", group: "defense", keywords: ["画面端脱出", "端脱出"] },
+  { id: "meter", label: "ゲージ管理", group: "defense", keywords: ["ゲージ管理"] },
   { id: "guard", label: "ガード", group: "defense", keywords: ["ガード"] },
   { id: "fShiki", label: "F式", group: "offense", keywords: ["F式"] },
   { id: "fuzzy", label: "詐欺飛び", group: "offense", keywords: ["詐欺飛び"] },

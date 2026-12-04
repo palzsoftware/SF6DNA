@@ -8,6 +8,7 @@ import { pauseTrainingTimer, remainingTrainingTime, resetTrainingTimer, startTra
 import { DailyTrainingReferences } from "./daily-training-references";
 import { createTrainingSound } from "../lib/daily-training-sound";
 import styles from "./daily-training-quality-card.module.css";
+import { AxisIcon } from "./diagnosis-result-parts";
 
 type Props = {
   item: DailyTrainingItem;
@@ -119,7 +120,7 @@ export function DailyTrainingQualityCard({ item, index, anchorId, expanded, comp
   const status = complete ? "完了に設定（保存状態は画面上部の案内をご確認ください）" : remaining === 0 ? "5分の目安に達しました。目標未達でも終了できます。" : running ? "計測中" : remaining < FIVE_MINUTES_MS ? "一時停止中" : "計測前";
   return <article id={anchorId} tabIndex={-1} className={styles.card} aria-labelledby={headingId}>
     <button className={styles.header} type="button" aria-expanded={expanded} aria-controls={panelId} onClick={() => { cancelSound(); onToggle(); }}>
-      <span className={styles.number}>{index + 1}</span>
+      <span className={styles.number}>{complete ? "✔" : <AxisIcon axis={item.id.split(":").pop() ?? ""} size={20} />}</span>
       <span><span className={styles.meta}>{complete ? "完了" : expanded ? "内容を表示中" : "内容を確認"}・5分</span><strong id={headingId}>{item.title}</strong></span>
       <span aria-hidden="true">{expanded ? "−" : "＋"}</span>
     </button>

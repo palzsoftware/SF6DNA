@@ -76,3 +76,15 @@
 .number { font-size: 1.9rem; letter-spacing: -.02em; }
 @media (hover: hover) { .card:hover { border-color: var(--card-accent); } }
 @media (prefers-reduced-motion: reduce) { .progressTrack span, .card { transition: none; } }
+
+/* V123: mission strip + completion mark (display only) */
+.mission{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mission li{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--border,#30363d);border-radius:12px;background:var(--surface,#161b22);min-width:0}
+.mission li[aria-current="step"]{border-color:var(--accent,#ff6b00)}
+.mission li[data-done="true"]{border-color:#3fb950;background:color-mix(in srgb,#3fb950 14%,transparent)}
+.missionIcon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);font-weight:800}
+.mission li[data-done="true"] .missionIcon{background:#3fb950;color:#0b0f14}
+.missionText{display:grid;min-width:0}.missionText small{font-size:.7rem;color:var(--muted,#9da7b3)}
+.missionText strong{font-size:.86rem;line-height:1.3;overflow-wrap:anywhere}.missionText em{font-style:normal;font-size:.72rem;color:var(--muted,#9da7b3)}
+.completeMark{margin:0 0 4px;font-weight:800;letter-spacing:.1em;color:#3fb950;font-size:1rem}
+@media (max-width:520px){.mission{grid-template-columns:1fr}}

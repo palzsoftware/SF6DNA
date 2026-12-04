@@ -14,6 +14,7 @@ const PATHS: Record<StrategyTagId, string> = {
   pressure: "M4 6h16M4 12h16M4 18h16",
   mixup: "M5 8h10l-3-3M19 16H9l3 3",
   fShiki: "M6 5h12M6 5v14M6 12h8",
+  meter: "M4 16a8 8 0 0116 0M12 16l4-6M6 20h12",
   guard: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
   parry: "M5 12a7 7 0 0114 0M5 12h14M12 5v14",
   justParry: "M12 3l2 5 5 .5-4 3.5 1.3 5L12 14.4 7.7 17l1.3-5L5 8.5 10 8z",

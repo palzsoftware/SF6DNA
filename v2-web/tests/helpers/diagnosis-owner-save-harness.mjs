@@ -107,6 +107,8 @@ function environment(options = {}) {
       // Display-only notes (A's draft 2026-11-25); not part of the save contract under test.
       "./diagnosis-guide-notes": { DiagnosisQuestionNotes: () => null, ImprovementResultGuide: () => null },
       "./style-axis-guide-notes": { StyleAxisGuideNotes: () => null },
+      // V123: display-only result/progress parts (no state, no save contract).
+      "./diagnosis-result-parts": { AxisIcon: () => null, QuestionProgress: () => null, ResultHero: ({ title }) => jsx.jsx("h2", { children: title }), ResultSection: ({ children }) => children, ScoreBars: () => null },
       // A V45：履歴ボタンの表示部品は本物を読み込み、既存の画面検査（履歴リンクの有無）をそのまま通す。
       "./save-aware-history-link": (() => {
         const linkModule = { exports: {} };

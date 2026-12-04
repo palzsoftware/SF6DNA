@@ -149,13 +149,13 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V41：検索リンク生成の2行＋補助関数のみ変更（11be0977… → e14010e5…）。変更範囲は下の「Aの案内原稿…」テストが基準版34051280…との一致で別途固定している。
   // A V43（承認済み）：傾向12軸の説明部品の挿入（import 1行＋表示2か所）。A V45：履歴ボタンを SaveAwareHistoryLink に置換（import 1行＋2か所）。下の「Aの案内原稿…」テストで除去後の一致を固定。
   // V70（ユーザー承認）：補足文を選択肢の下へ移動、結果ページの案内文を課題ごとの文章に書き直し（表示のみ）。
-  'src/components/diagnosis-runner.tsx': '4da8bb35961501d5c45cb9941d5bde2850d0536e544ae3a7c14e1679a9162488',
+  'src/components/diagnosis-runner.tsx': 'acc645dfb2c380e2963a9ef50358d9b6506b40980a378c175f83582bf45d9846',
   // A V43（承認待ち）：初心者向け補足 PracticeBeginnerGoalNote の挿入のみ（import 1行＋表示1行）。
   // V70（ユーザー承認）：見出しと並び順の変更、タイマー注意書きの折りたたみ（表示のみ）。
-  'src/components/daily-training-quality-card.tsx': 'bfe30f090d88dfe258fb8760f920a9385310c46bccfdc3745d5538232747366b',
+  'src/components/daily-training-quality-card.tsx': '1a825515c3b8e012f1686f0685c003685ab616bc55a2f8d0ca782b574275ff37',
   'src/components/diagnosis-guide-notes.tsx': '110131293b8cec73c8adacce42d28d05cea4efe20f9e0b6a422f561c49dc6432',
   // V70（ユーザー承認）：保存先の説明文の書き換え（表示のみ）。
-  'src/components/daily-training-planner.tsx': 'dda3656eb68ce3e9ac4f4c9d18784fe2abb77ac951ec9f32b143784489fb5f47',
+  'src/components/daily-training-planner.tsx': '1922e83c23e70643f489721569ac784297f8ddefe2cb398a54b87504101996ee',
   // V76（ユーザー承認・統合監査COPY-02）：診断一覧の空表示の文言（表示のみ）。
   // V115（ユーザー指示 2026-12-03「診断のデザイン刷新」）：DNAキービジュアルと3ステップ表示の追加のみ（診断一覧の取得・リンク・文言は不変）。
   'src/app/diagnosis/page.tsx': 'dc9c15f218c2f6da2c1d4391f21050c523fbd87d4a7c99146ee36c8b42c0dbbc',
@@ -176,7 +176,10 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   'src/lib/diagnosis-history-cloud.ts': '9d0e7c79c21c23718040d045cf1317404bef9de23123daf16a91dab045e7d82b',
   // V115（ユーザー指示 2026-12-03）：デザイン刷新のCSS追記のみ（既存規則は不変・末尾への追加）。
   'src/app/diagnosis/diagnosis-entry.module.css': 'e0b9380ea4c76d830edefc3910cce53109625ba427c4a179b2bcaa530f1eb728',
-  'src/components/daily-training-planner.module.css': '26b05f2be7e353798b9524dd71171050cc6e4468515e0c439d5176232ae3bb5a',
+  // V123（ユーザー指示 2026-12-04「診断結果・15分トレモ体験刷新」）：結果画面の構成替えと進捗表示の追加（表示のみ。質問・採点・推薦・保存は不変）。
+  'src/components/diagnosis-result-parts.tsx': '66b5e001c1780901ab9591e42542ad92c260c792293c8a488627fc544c5a4fe6',
+  'src/components/diagnosis-result-parts.module.css': 'f86e8fe3b2c9255c185a83deffb9114b6b6b7504a0bb313a20323e7a6c6ed9de',
+  'src/components/daily-training-planner.module.css': 'ae493515950fc115bb2beebff672569f88d993dce0b702967f531bd10c9270dd',
 };
 const webDir = new URL('..', import.meta.url);
 const git = (...args) => execFileSync('git', args, { cwd: webDir, encoding: 'utf8' }).trim();

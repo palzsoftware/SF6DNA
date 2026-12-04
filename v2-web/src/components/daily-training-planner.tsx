@@ -15,6 +15,7 @@ import type { DailyTrainingContext } from "@/lib/daily-training-data";
 import styles from "./daily-training-planner.module.css";
 import { DailyTrainingQualityCard as TrainingCard } from "./daily-training-quality-card";
 import { DailyTrainingSetupGuide } from "./daily-training-setup-guide";
+import { AxisIcon } from "./diagnosis-result-parts";
 
 type PlannerProps = { dateKey: string; request: DailyTrainingRequest | null; context: DailyTrainingContext; sessionId?: string | null; fresh?: boolean };
 export function DailyTrainingPlanner(props: PlannerProps) {
@@ -181,9 +182,13 @@ function DailyTrainingPlannerOwned({ dateKey, request, context, sessionId = null
       {session && notice.includes("保存できませんでした") ? <button className="button-secondary" type="button" disabled={saving || !isCurrent()} onClick={() => { if (pending.current) void persist(pending.current, session); }}>再度保存する</button> : null}
       {!checkingHistory && plan.source === "default" && (context.state === "unavailable" || local.unavailable) ? <p>{context.state === "unavailable" ? (local.unavailable ? "診断履歴と対戦の課題を読み込めなかったため、基本メニューを表示しています。" : "対戦の課題を読み込めなかったため、基本メニューを表示しています。") : "診断履歴を読み込めなかったため、基本メニューを表示しています。"}</p> : null}
     </section>
+    <ol className={styles.mission} aria-label="今日のミッション" data-mission="v123">{plan.items.map((item, index) => <li key={item.id} data-done={activeCompletedIds.has(item.id)} aria-current={activeExpandedId === item.id ? "step" : undefined}>
+      <span className={styles.missionIcon} aria-hidden="true">{activeCompletedIds.has(item.id) ? "✔" : <AxisIcon axis={item.id.split(":").pop() ?? ""} size={22} />}</span>
+      <span className={styles.missionText}><small>ミッション{index + 1}・5分</small><strong>{item.title}</strong><em>{activeCompletedIds.has(item.id) ? "完了" : "未完了"}</em></span>
+    </li>)}</ol>
     <section className={styles.cards} aria-label="今日の練習項目">{plan.items.map((item, index) => <TrainingCard key={`${session?.id ?? "draft"}:${item.id}`} item={item} index={index} anchorId={cardAnchor(index)} expanded={activeExpandedId === item.id} complete={activeCompletedIds.has(item.id)} enabled={loaded && !checkingHistory && !saving && isCurrent()}
       onToggle={() => setExpandedId(activeExpandedId === item.id ? null : item.id)} onComplete={() => completeItem(item.id)} />)}</section>
-    {completed ? <section className={styles.completion} aria-live="polite"><p className={styles.sectionLabel}>15 / 15分</p><h2>15分メニュー完了</h2><p>おつかれさまでした。次の対戦では、まず1つだけ試してみましょう。</p>{completionFocus ? <p><strong>実戦テーマ：</strong>{completionFocus}</p> : null}<div className="diagnosis-actions"><Link className="button-primary" href="/me/training/history">練習履歴を見る</Link><Link className="button-secondary" href={session ? `${practiceHref(session.id)}&new=1` : "/me/training?new=1"}>もう一度練習する</Link><Link className="button-secondary" href="/">Homeへ戻る</Link></div></section> : null}
+    {completed ? <section className={styles.completion} aria-live="polite"><p className={styles.completeMark} aria-hidden="true">✔ MISSION COMPLETE</p><p className={styles.sectionLabel}>15 / 15分</p><h2>15分メニュー完了</h2><p>おつかれさまでした。次の対戦では、まず1つだけ試してみましょう。</p>{completionFocus ? <p><strong>実戦テーマ：</strong>{completionFocus}</p> : null}<div className="diagnosis-actions"><Link className="button-primary" href="/me/training/history">練習履歴を見る</Link><Link className="button-secondary" href={session ? `${practiceHref(session.id)}&new=1` : "/me/training?new=1"}>もう一度練習する</Link><Link className="button-secondary" href="/">Homeへ戻る</Link></div></section> : null}
     </div>
     <aside className={styles.progressSidebar} aria-labelledby="daily15-progress-title">
       <div className={styles.progressCard}>
