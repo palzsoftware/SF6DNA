@@ -3,6 +3,8 @@ import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { AddToCollectionButton } from "./add-to-collection-button";
 import { AXIS_LABEL, availableAxes, childMatches, type AxisKey, type RouteChild } from "@/lib/strategy-card-grouping";
 import type { StrategyCardKind } from "./strategy-card";
+import { StrategyTagIcon } from "./strategy-tag-icon";
+import { strategyTagFor } from "@/lib/strategy-tags";
 import styles from "./strategy-card-group.module.css";
 
 export type GroupChild = RouteChild & { node: ReactNode };
@@ -61,7 +63,7 @@ export function StrategyCardGroup({ kind, title, routes: children, references = 
         {children.map(child => {
           const hidden = !visible.includes(child);
           return <button type="button" role="radio" key={child.id} aria-checked={child.id === current.id} disabled={hidden}
-            data-route-id={child.id} onClick={() => choose(child.id)}>{child.label}</button>;
+            data-route-id={child.id} onClick={() => choose(child.id)}>{(() => { const tag = strategyTagFor(child.label); return tag ? <StrategyTagIcon id={tag.id} /> : null; })()}{child.label}</button>;
         })}
       </div>
     </div> : null}

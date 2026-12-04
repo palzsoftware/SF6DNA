@@ -29,6 +29,7 @@ export function CharacterStrategyResearchGrid({ characterSlug, kind, moveLinks, 
             control={display.controlLabel}
             media={null}
             facts={display.metrics.map(metric => [kind === "counter" && metric.label === "相手ガード時" ? "ガード後の相手F" : metric.label, metric.value] as const)}
+            keyCondition={display.condition && display.condition !== "未確認" ? display.condition : null}
             opponent={kind === "counter" && display.commandRole.startsWith("相手") ? card.characterName : null}
             // Upper row: icons from official commands (HOLD → "コマンド確認中"). Lower row: Japanese move names.
             commandIcons={display.iconSteps?.length ? <StrategyCommandIcons steps={display.iconSteps} names={display.commandJapanese} /> : null}

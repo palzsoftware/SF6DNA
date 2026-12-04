@@ -9,7 +9,7 @@
 .credit { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.6); font-size: .72rem; }
 .mediaPending { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px dashed var(--line, rgba(255,255,255,.2)); border-radius: 10px; font-size: .82rem; color: var(--muted, #aab3c0); }
 .pendingAction { flex: none; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px 14px; margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); }
 .facts div, .details div { min-width: 0; }
 .facts dt { font-size: .74rem; color: var(--muted, #aab3c0); }
 .facts dd { margin: 2px 0 0; font-weight: 700; font-size: .98rem; overflow-wrap: anywhere; }
@@ -27,3 +27,6 @@
 
 .opponentChip{margin-left:8px;padding:2px 8px;border-radius:99px;border:1px solid var(--char-accent,#ff6b00);font-size:.72rem;font-weight:700}
 .counterNote{margin:6px 0 0;font-size:.75rem;color:var(--muted,#9fb0c3)}
+.keyCond{margin:0;padding:8px 10px;border-left:3px solid var(--char-accent,#ff6b00);border-radius:0 8px 8px 0;background:rgba(255,255,255,.04);font-size:.86rem;line-height:1.6}.keyCond strong{margin-right:8px;font-size:.74rem;color:var(--muted,#aab3c0)}
+.fold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:.84rem;color:var(--char-accent,#ff6b00)}
+.mediaPending{min-height:36px;padding:4px 10px}

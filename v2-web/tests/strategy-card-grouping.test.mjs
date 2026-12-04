@@ -122,3 +122,31 @@ test("SSR: Luke counter cards describe the OPPONENT's move (not the player's com
     assert.equal((html.match(/role="radio"/g) || []).length, 3);
   } finally { for (const k of Object.keys(process.env)) if (!(k in env)) delete process.env[k]; Object.assign(process.env, env); }
 });
+
+import { strategyTagFor, STRATEGY_TAGS } from "../src/lib/strategy-tags.ts";
+
+test("strategy tags: assigned only from literal keywords in the route's own text, never guessed", () => {
+  assert.equal(strategyTagFor("DRシミー")?.id, "shimmy");
+  assert.equal(strategyTagFor("DR投げ")?.id, "throw");
+  assert.equal(strategyTagFor("ジャスパ後の反撃")?.id, "justParry");
+  assert.equal(strategyTagFor("パリィ")?.id, "parry");
+  assert.equal(strategyTagFor("弱")?.id, undefined, "a bare 弱/中/強 label gets no icon");
+  assert.equal(strategyTagFor("端・詐欺飛び")?.id, "fuzzy");
+  assert.equal(strategyTagFor("通常ヒット・Drive消費")?.id, undefined);
+  assert.equal(strategyTagFor(null), null);
+  assert.equal(new Set(STRATEGY_TAGS.map(t => t.id)).size, STRATEGY_TAGS.length);
+  assert.ok(STRATEGY_TAGS.every(t => t.label.length > 0), "every tag has a Japanese label");
+});
+
+test("SSR: Luke setplay shows tag icons + Japanese labels on route chips, the key condition stays visible and the long explanation is folded", () => {
+  const env = { ...process.env };
+  try {
+    Object.assign(process.env, { VERCEL_ENV: "preview", NODE_ENV: "production" });
+    const Slot = makeSourceLoader({ "server-only": {} })("components/character-strategy-slot.tsx").CharacterStrategySlot;
+    const html = renderToStaticMarkup(React.createElement(Slot, { kind: "setplay", characterSlug: "luke" }));
+    for (const label of ["DR打撃", "DR投げ", "DRシミー"]) assert.match(html, new RegExp(`role="radio"[^>]*><svg[^>]*aria-hidden="true"[^>]*>.*?</svg>${label}<`));
+    assert.match(html, /class="keyCond"|keyCond/);
+    assert.match(html, /<details[^>]*><summary>用途・解説・注意を開く<\/summary>/);
+    assert.doesNotMatch(html, /undefined|NaN/);
+  } finally { for (const k of Object.keys(process.env)) if (!(k in env)) delete process.env[k]; Object.assign(process.env, env); }
+});

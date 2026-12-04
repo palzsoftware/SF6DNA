@@ -26,7 +26,7 @@ export function japaneseRouteFromRecipe(recipe: CardRecipe | null | undefined): 
  * 4 facts (damage, frame advantage, gauge use), 5 explanation, 6 conditions/patch/sources (collapsible).
  * Presentation only: it never decides publication.
  */
-export function StrategyCard({ kind, title, category, control, media, mediaAction, facts, commandIcons, commandJa, body, details, detailsExtra, opponent }: {
+export function StrategyCard({ kind, title, category, control, media, mediaAction, facts, commandIcons, commandJa, body, details, detailsExtra, opponent, keyCondition }: {
   kind: StrategyCardKind;
   title: string;
   category: string;
@@ -41,6 +41,8 @@ export function StrategyCard({ kind, title, category, control, media, mediaActio
   detailsExtra?: ReactNode;
   /** Counter only: the opponent character this card is about (the shown move is theirs). */
   opponent?: string | null;
+  /** The condition needed for the route to work: always visible (never folded away). */
+  keyCondition?: string | null;
 }) {
   const labels = kind === "counter" && opponent ? COUNTER_OPPONENT_LABEL : KIND_LABEL[kind];
   return (
@@ -75,9 +77,12 @@ export function StrategyCard({ kind, title, category, control, media, mediaActio
         {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>
 
+      {keyCondition ? <p className={styles.keyCond}><strong>成立条件</strong>{keyCondition}</p> : null}
+
       <section className={styles.block} aria-label={labels.body}>
         <h4>{labels.body}</h4>
-        <p className={styles.body}>{body ?? "解説は追加予定です。"}</p>
+        {kind === "counter" ? <p className={styles.body}>{body ?? "解説は追加予定です。"}</p>
+          : <details className={styles.fold}><summary>用途・解説・注意を開く</summary><p className={styles.body}>{body ?? "解説は追加予定です。"}</p></details>}
         {kind === "counter" && opponent ? <p className={styles.counterNote}>反撃技：自キャラ固有（未登録）／反撃コンボ：既存コンボIDを参照予定。確定反撃と接近・読み合いは区別して扱います。</p> : null}
       </section>
 
