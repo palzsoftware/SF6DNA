@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { getLatestVideoShelves } from "@/lib/latest-youtube-videos";
-import { YouTubeConsentPrompt } from "@/components/youtube-consent-prompt";
+import { YouTubeConsentPrompt, YouTubeConsentWithdraw } from "@/components/youtube-consent-prompt";
 import { latestVideoEnabled } from "@/lib/latest-youtube-core";
 import { YOUTUBE_CONSENT_COOKIE, youtubeConsentGranted } from "@/lib/youtube-consent";
 import type { LatestVideoShelf } from "@/lib/latest-youtube-core";
@@ -32,5 +32,5 @@ export async function LatestYouTubeVideos() {
   if (!youtubeConsentGranted(jar.get(YOUTUBE_CONSENT_COOKIE)?.value)) return <section aria-label="新着動画"><h2>新着動画</h2><YouTubeConsentPrompt /></section>;
   const shelves = await getLatestVideoShelves();
   if (!shelves) return null;
-  return <section aria-label="新着動画"><h2>新着動画</h2>{shelves.map(shelf => <LatestVideoShelfView key={shelf.category} shelf={shelf} />)}</section>;
+  return <section aria-label="新着動画"><h2>新着動画</h2><YouTubeConsentWithdraw />{shelves.map(shelf => <LatestVideoShelfView key={shelf.category} shelf={shelf} />)}</section>;
 }

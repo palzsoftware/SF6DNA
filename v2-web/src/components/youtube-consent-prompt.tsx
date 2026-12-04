@@ -23,3 +23,13 @@ export function YouTubeConsentPrompt() {
     </section>
   );
 }
+
+/** Shown with the shelf once consented. Removes the consent cookie and reloads, so the shelf returns to the pre-consent state. */
+export function YouTubeConsentWithdraw() {
+  const router = useRouter();
+  function withdraw() {
+    document.cookie = `${YOUTUBE_CONSENT_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`;
+    router.refresh();
+  }
+  return <p className={styles.note}>新着動画の表示に同意済みです。<button type="button" className={styles.more} onClick={withdraw}>同意を撤回して非表示にする</button></p>;
+}
