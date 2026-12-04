@@ -23,16 +23,19 @@ export function AxisIcon({ axis, size = 22 }: { axis: string; size?: number }) {
   return tag ? <StrategyTagIcon id={tag} size={size} /> : <span aria-hidden="true" className={styles.dot} />;
 }
 
-export function ResultHero({ headingRef, title, topLabel, topAxis, kicker, note }: {
+export function ResultHero({ headingRef, title, topLabel, topAxis, kicker, note, tiedLabels }: {
   headingRef?: React.Ref<HTMLHeadingElement>;
   title: string; topLabel: string | null; topAxis: string | null; kicker: string; note: string;
+  /** Labels sharing the highest score. 2+ means the order is not a ranking, so no single item is promoted. */
+  tiedLabels?: string[];
 }) {
+  const tied = tiedLabels && tiedLabels.length > 1;
   return <header className={styles.hero} data-result-hero="v123">
     <p className={styles.complete}><span aria-hidden="true">✔</span> 診断完了</p>
     <h2 ref={headingRef} tabIndex={-1} className={styles.heroTitle}>{title}</h2>
     {topLabel ? <div className={styles.top}>
-      <span className={styles.topIcon}>{topAxis ? <AxisIcon axis={topAxis} size={34} /> : null}</span>
-      <div><p className={styles.topKicker}>{kicker}</p><p className={styles.topLabel}>{topLabel}</p></div>
+      <span className={styles.topIcon}>{!tied && topAxis ? <AxisIcon axis={topAxis} size={34} /> : <span aria-hidden="true">＝</span>}</span>
+      <div><p className={styles.topKicker}>{tied ? "同点で並んだ課題（順位ではありません）" : kicker}</p><p className={styles.topLabel}>{tied ? tiedLabels.join("・") : topLabel}</p></div>
     </div> : null}
     <p className={styles.note}>{note}</p>
   </header>;

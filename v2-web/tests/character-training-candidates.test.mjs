@@ -149,7 +149,7 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V41：検索リンク生成の2行＋補助関数のみ変更（11be0977… → e14010e5…）。変更範囲は下の「Aの案内原稿…」テストが基準版34051280…との一致で別途固定している。
   // A V43（承認済み）：傾向12軸の説明部品の挿入（import 1行＋表示2か所）。A V45：履歴ボタンを SaveAwareHistoryLink に置換（import 1行＋2か所）。下の「Aの案内原稿…」テストで除去後の一致を固定。
   // V70（ユーザー承認）：補足文を選択肢の下へ移動、結果ページの案内文を課題ごとの文章に書き直し（表示のみ）。
-  'src/components/diagnosis-runner.tsx': '04b1e9a13b9ee831d443e14ebf9186895ab8c41a9364d27cea9c8bd70970bb6c',
+  'src/components/diagnosis-runner.tsx': 'fbfbafc99d9e52e4ef18ab9a5d3a955881ff222dd70ac2e7db3db2581a977712',
   // A V43（承認待ち）：初心者向け補足 PracticeBeginnerGoalNote の挿入のみ（import 1行＋表示1行）。
   // V70（ユーザー承認）：見出しと並び順の変更、タイマー注意書きの折りたたみ（表示のみ）。
   'src/components/daily-training-quality-card.tsx': '1a825515c3b8e012f1686f0685c003685ab616bc55a2f8d0ca782b574275ff37',
@@ -177,7 +177,7 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V115（ユーザー指示 2026-12-03）：デザイン刷新のCSS追記のみ（既存規則は不変・末尾への追加）。
   'src/app/diagnosis/diagnosis-entry.module.css': 'e0b9380ea4c76d830edefc3910cce53109625ba427c4a179b2bcaa530f1eb728',
   // V123（ユーザー指示 2026-12-04「診断結果・15分トレモ体験刷新」）：結果画面の構成替えと進捗表示の追加（表示のみ。質問・採点・推薦・保存は不変）。
-  'src/components/diagnosis-result-parts.tsx': '66b5e001c1780901ab9591e42542ad92c260c792293c8a488627fc544c5a4fe6',
+  'src/components/diagnosis-result-parts.tsx': 'b0a6e0c7cf7a6fe0f6691b7f160467b655299e91dc2adc69059da7af00edbfd2',
   'src/components/diagnosis-result-parts.module.css': 'f86e8fe3b2c9255c185a83deffb9114b6b6b7504a0bb313a20323e7a6c6ed9de',
   'src/components/daily-training-planner.module.css': 'ae493515950fc115bb2beebff672569f88d993dce0b702967f531bd10c9270dd',
 };
