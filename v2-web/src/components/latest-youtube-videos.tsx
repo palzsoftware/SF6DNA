@@ -1,4 +1,8 @@
+import { cookies } from "next/headers";
 import { getLatestVideoShelves } from "@/lib/latest-youtube-videos";
+import { YouTubeConsentPrompt } from "@/components/youtube-consent-prompt";
+import { latestVideoEnabled } from "@/lib/latest-youtube-core";
+import { YOUTUBE_CONSENT_COOKIE, youtubeConsentGranted } from "@/lib/youtube-consent";
 import type { LatestVideoShelf } from "@/lib/latest-youtube-core";
 import styles from "./auto-youtube-videos.module.css";
 
@@ -22,6 +26,10 @@ export function LatestVideoShelfView({ shelf }: { shelf: LatestVideoShelf }) {
 
 /** Server component. Renders nothing unless enabled server-side (Preview/Production need separate approval). */
 export async function LatestYouTubeVideos() {
+  if (!latestVideoEnabled(process.env)) return null;
+  // Consent first: without it nothing is fetched and no API-derived data reaches the HTML/RSC payload.
+  const jar = await cookies();
+  if (!youtubeConsentGranted(jar.get(YOUTUBE_CONSENT_COOKIE)?.value)) return <section aria-label="新着動画"><h2>新着動画</h2><YouTubeConsentPrompt /></section>;
   const shelves = await getLatestVideoShelves();
   if (!shelves) return null;
   return <section aria-label="新着動画"><h2>新着動画</h2>{shelves.map(shelf => <LatestVideoShelfView key={shelf.category} shelf={shelf} />)}</section>;

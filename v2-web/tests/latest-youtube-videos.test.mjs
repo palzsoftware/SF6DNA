@@ -84,7 +84,7 @@ test('API failure falls back to registered videos; disabled renders nothing',asy
     const lib=server({search:async()=>{throw Error('YOUTUBE_UPSTREAM_ERROR');},videos:async()=>registered});
     const shelves=await lib.getLatestVideoShelves();
     assert.ok(shelves.slice(0,4).every(s=>s.state==='FALLBACK'&&s.items[0].videoId==='rrrrrrrrrrr'));
-    const view=makeSourceLoader({'@/lib/latest-youtube-videos':{getLatestVideoShelves:async()=>shelves}})('components/latest-youtube-videos.tsx');
+    const view=makeSourceLoader({'@/lib/latest-youtube-videos':{getLatestVideoShelves:async()=>shelves},'next/headers':{cookies:async()=>({get:()=>undefined})},'@/components/youtube-consent-prompt':{YouTubeConsentPrompt:()=>null},'@/lib/latest-youtube-core':{latestVideoEnabled:()=>true},'@/lib/youtube-consent':{YOUTUBE_CONSENT_COOKIE:'c',youtubeConsentGranted:()=>false}})('components/latest-youtube-videos.tsx');
     const html=renderToStaticMarkup(React.createElement(view.LatestVideoShelfView,{shelf:shelves[0]}));
     assert.match(html,/新着動画を取得できなかったため、SF6DNA掲載動画を表示しています/);
     assert.doesNotMatch(html,/\bk\b.*key|YOUTUBE_DATA_API_KEY/);
