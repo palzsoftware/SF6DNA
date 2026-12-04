@@ -142,9 +142,9 @@ const DIAGNOSIS_PATHS = [
   'src/components/daily-training*', 'src/components/diagnosis*', 'src/app/diagnosis', 'src/app/training',
 ];
 const APPROVED_DIAGNOSIS_CHANGES = {
-  'src/app/diagnosis/history/page.tsx': '6daedbe7bab2123b8c682cc071edb028333796586c3769363536fa9c636b24c2',
+  'src/app/diagnosis/history/page.tsx': 'c476a286bb4f83fa55940112f8180d8a74ed4cad49140e01be534fb36f6ffda8',
   // 2026-11-25 案B：表示文言の統一（「上位傾向」→「上位の結果」、上達課題診断の空表示、「録画」→「レコード」）。
-  'src/components/diagnosis-history-tool.tsx': 'ab3224cf24441d72293ea923fb56035509c42f7313abfce07a245d08b9e2f917',
+  'src/components/diagnosis-history-tool.tsx': 'f073c623ccaa769eeda89a8631058b0cd23952c000402dfae21359fe2e0b7505',
   // 2026-11-25: Aの案内原稿（SF6DNA_DIAG_TRAINING_UX_DRAFT_20261125 の A1〜A4）を表示だけで追加。質問・選択肢・採点・推薦・保存は不変。
   // V41：検索リンク生成の2行＋補助関数のみ変更（11be0977… → e14010e5…）。変更範囲は下の「Aの案内原稿…」テストが基準版34051280…との一致で別途固定している。
   // A V43（承認済み）：傾向12軸の説明部品の挿入（import 1行＋表示2か所）。A V45：履歴ボタンを SaveAwareHistoryLink に置換（import 1行＋2か所）。下の「Aの案内原稿…」テストで除去後の一致を固定。
@@ -179,6 +179,7 @@ const APPROVED_DIAGNOSIS_CHANGES = {
   // V123（ユーザー指示 2026-12-04「診断結果・15分トレモ体験刷新」）：結果画面の構成替えと進捗表示の追加（表示のみ。質問・採点・推薦・保存は不変）。
   'src/components/diagnosis-result-parts.tsx': 'b0a6e0c7cf7a6fe0f6691b7f160467b655299e91dc2adc69059da7af00edbfd2',
   'src/components/diagnosis-result-parts.module.css': 'f86e8fe3b2c9255c185a83deffb9114b6b6b7504a0bb313a20323e7a6c6ed9de',
+  // V129（ユーザー指示 2026-12-04「マイページ関連6画面・デザイン全面改善」）：診断履歴の表示のみ刷新（取得・削除・Owner判定は不変）。ハッシュは現行内容に更新。
   'src/components/daily-training-planner.module.css': '21a13f2c8400978185a2fb3255bb05fedf90d3726c4c3015577bc5d3cbc78d7d',
 };
 const webDir = new URL('..', import.meta.url);

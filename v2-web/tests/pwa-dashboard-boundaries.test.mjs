@@ -30,10 +30,12 @@ test("GIF candidate set: unique move IDs, cut_reviewed only data, Elena recut re
 test("dashboard collection row shows per-kind counts and recent links without writing storage", async () => {
   const { readFileSync } = await import("node:fs");
   const s = readFileSync(new URL("../src/components/my-dashboard-summary.tsx", import.meta.url), "utf8");
-  assert.match(s, /collectionKinds/);
-  assert.match(s, /recentLinks/);
+  assert.match(s, /collectionGroups/); // per-kind counts (コンボ/セットプレイ/連携/対策/技/動画/Player), display-only grouping
+  assert.match(s, /collectionCount/);
   assert.doesNotMatch(s, /setItem|toggleCollectionItem|writeCollection/);
-  assert.match(s, /collectionHref/); // links only for plain-slug refs (checked in personal-extras)
+  const view = readFileSync(new URL("../src/lib/collection-view.ts", import.meta.url), "utf8");
+  assert.match(view, /\?tab=\$\{STRATEGY_TAB\[card\.category\]\}#route-/); // the saved child route is opened directly
+  assert.doesNotMatch(view, /setItem|localStorage/);
 });
 
 test("collection items link only to plain-slug pages and videos get a Preview-only save button", async () => {

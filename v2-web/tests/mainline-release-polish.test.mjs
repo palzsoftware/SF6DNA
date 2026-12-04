@@ -16,6 +16,7 @@ function load(file, overrides) {
     if (name in overrides) return overrides[name];
     if (name === '@/lib/public-page-metadata') return load('lib/public-page-metadata.ts', {});
     if (name === '@/components/visual-icon') return load('components/visual-icon.tsx', {});
+    if (name === '@/components/my-ui') return load('components/my-ui.tsx', { 'next/link': { __esModule: true, default: 'a' }, 'next/image': { __esModule: true, default: 'img' }, '@/lib/analysis/preview-guard': { isAnalysisPreviewAllowed: () => true }, './my-ui.module.css': { default: new Proxy({}, { get: (_, k) => k }), __esModule: true } });
     if (name === 'react/jsx-runtime' || name === 'react') return require(name);
     return {};
   });
@@ -102,7 +103,10 @@ test('favorite action exposes character and changing action while preserving sto
   const find = tree => {
     if (Array.isArray(tree)) return tree.map(find).find(Boolean);
     if (!React.isValidElement(tree)) return null;
-    return tree.type === 'button' ? tree : find(tree.props.children);
+    // The container renders a presentation component: expand it, then pick the favorite toggle (not the filter chips).
+    if (typeof tree.type === 'function') return find(tree.type(tree.props));
+    if (tree.type === 'button' && /お気に入り/.test(String(tree.props['aria-label'] ?? ''))) return tree;
+    return find(tree.props.children);
   };
   const previous = globalThis.window;
   globalThis.window = {
