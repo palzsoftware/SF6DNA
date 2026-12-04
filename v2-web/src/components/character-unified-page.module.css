@@ -213,3 +213,37 @@
 .stepTiles li { counter-increment: step; position: relative; padding: 44px 14px 14px; border: 1px solid var(--border); border-radius: 12px; line-height: 1.7; overflow-wrap: anywhere; }
 .stepTiles li::before { content: counter(step); position: absolute; left: 14px; top: 10px; font-size: 1.6rem; font-weight: 900; color: var(--char-accent, var(--accent)); font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) { .stepTiles { grid-template-columns: minmax(0, 1fr); } .stepTiles li { padding: 12px 14px 12px 52px; } .stepTiles li::before { top: 8px; } }
+
+/* v122 hero: portrait as a large background layer (ratio kept via object-fit: contain), name large, stats and lead in their own areas */
+.hero[data-hero="v122"] { display: block; position: relative; min-height: 320px; padding: clamp(20px, 4vw, 40px); }
+.heroArt { position: absolute; inset: 0 0 0 auto; width: min(58%, 620px); z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%); mask-image: linear-gradient(to right, transparent 0, #000 38%); }
+.heroArt .portrait { width: 100%; height: 108%; object-fit: contain; object-position: right bottom; }
+.hero[data-hero="v122"]::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--surface, #121923) 96%, transparent) 0 36%, transparent 78%), radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--char-accent, var(--accent)) 22%, transparent), transparent 55%); }
+.hero[data-hero="v122"] .heroCopy { max-width: min(560px, 62%); display: grid; gap: 10px; justify-items: start; }
+.hero[data-hero="v122"] .heroCopy h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; }
+.heroFav { position: absolute; top: 14px; right: 14px; z-index: 2; }
+.heroFav :global(.user-tool-actions) { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; padding: 6px; border-radius: 12px; background: color-mix(in srgb, var(--surface, #121923) 82%, transparent); backdrop-filter: blur(6px); }
+.heroStats { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; }
+.heroStats > div { min-width: 92px; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--char-accent, var(--accent)) 70%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--surface, #121923) 78%, transparent); }
+.heroStats dt { font-size: .7rem; letter-spacing: .08em; color: var(--muted, #b7bdc8); }
+.heroStats dd { margin: 2px 0 0; font-weight: 800; font-size: 1rem; }
+.heroLead { margin: 0; max-width: 46ch; padding: 12px 14px; border-left: 4px solid var(--char-accent, var(--accent)); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--surface, #121923) 82%, transparent); line-height: 1.75; }
+@media (max-width: 900px) {
+  .hero[data-hero="v122"] .heroCopy { max-width: 72%; }
+}
+@media (max-width: 640px) {
+  .hero[data-hero="v122"] { min-height: 0; padding: 0; overflow: hidden; }
+  .heroArt { position: relative; inset: auto; width: 100%; height: 210px; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+  .heroArt .portrait { object-position: 22% top; }
+  .hero[data-hero="v122"]::before { background: linear-gradient(180deg, transparent 0, transparent 120px, color-mix(in srgb, var(--surface, #121923) 96%, transparent) 230px), radial-gradient(circle at 70% 15%, color-mix(in srgb, var(--char-accent, var(--accent)) 24%, transparent), transparent 60%); }
+  .hero[data-hero="v122"] .heroCopy { max-width: none; margin-top: -64px; padding: 0 16px 16px; }
+  .hero[data-hero="v122"] .heroCopy h1 { font-size: clamp(2.2rem, 12vw, 3rem); text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .heroStats > div { flex: 1 1 28%; min-width: 0; padding: 8px 10px; }
+  .heroFav { top: 10px; right: 10px; }
+  .heroFav :global(.user-tool-actions) { flex-direction: column; align-items: flex-end; }
+  .heroLead { max-width: none; }
+  .imageFallback { margin: 16px 16px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .heroArt { transition: none; } }

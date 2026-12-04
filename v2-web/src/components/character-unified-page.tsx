@@ -228,17 +228,22 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
   const connectedPlayers = unifiedPlayers(character, players);
   const connectedVideos = videos.filter((video, index) => safeExternalUrl(video.url) && videos.findIndex(row => row.id === video.id) === index);
   return <div className={`site-shell ${styles.page}`} data-character-template="unified-v1" data-character-slug={character.slug}>
-    <section className={styles.hero} aria-labelledby="character-title">
+    <section className={styles.hero} aria-labelledby="character-title" data-hero="v122">
       <DnaKeyVisual />
-      <div className={styles.heroCopy}><p className="eyebrow">キャラクター</p><h1 id="character-title">{character.name}</h1><CollectionAdd kind="character" refId={character.slug} label={character.name} />
-        <p className={styles.english} aria-label="英名">{character.nameEn ?? "英名確認中"}</p>
-        {character.archetypeLabel || character.rangeLabel || character.difficulty ? <ul className={styles.heroChips} aria-label="キャラクターの特徴">{character.archetypeLabel ? <li>{character.archetypeLabel}</li> : null}{character.rangeLabel ? <li>得意距離 {character.rangeLabel}</li> : null}{character.difficulty !== null && character.difficulty >= 1 && character.difficulty <= 5 ? <li>難易度 {"★".repeat(character.difficulty)}{"☆".repeat(5 - character.difficulty)}</li> : null}</ul> : null}
-        <p>{publicText(character.shortDescription, "概要は確認中です。")}</p>
-        {showPreferences ? <CharacterPreferenceActions slug={character.slug} /> : null}
-      </div>
-      {character.imageUrl ? <Image src={character.imageUrl} alt={character.name} width={540} height={540}
-        sizes="(max-width: 640px) 180px, 280px" className={styles.portrait} priority />
+      {character.imageUrl ? <div className={styles.heroArt}><Image src={character.imageUrl} alt="" width={540} height={540}
+        sizes="(max-width: 640px) 100vw, 520px" className={styles.portrait} priority /></div>
         : <div className={styles.imageFallback} aria-label={`${character.name}の画像は準備中`}>キャラクター画像は準備中</div>}
+      {showPreferences ? <div className={styles.heroFav}><CharacterPreferenceActions slug={character.slug} /></div> : null}
+      <div className={styles.heroCopy}><p className="eyebrow">キャラクター</p><h1 id="character-title">{character.name}</h1>
+        <p className={styles.english} aria-label="英名">{character.nameEn ?? "英名確認中"}</p>
+        {character.archetypeLabel || character.rangeLabel || character.difficulty ? <dl className={styles.heroStats} aria-label="キャラクターの特徴">
+          {character.archetypeLabel ? <div><dt>タイプ</dt><dd>{character.archetypeLabel}</dd></div> : null}
+          {character.rangeLabel ? <div><dt>得意距離</dt><dd>{character.rangeLabel}</dd></div> : null}
+          {character.difficulty !== null && character.difficulty >= 1 && character.difficulty <= 5 ? <div><dt>難易度</dt><dd aria-label={`難易度 ${character.difficulty}／5`}>{"★".repeat(character.difficulty)}{"☆".repeat(5 - character.difficulty)}</dd></div> : null}
+        </dl> : null}
+        <p className={styles.heroLead}>{publicText(character.shortDescription, "概要は確認中です。")}</p>
+        <CollectionAdd kind="character" refId={character.slug} label={character.name} />
+      </div>
     </section>
     {tab ? <CharacterDetailTabs basePath={`/characters/${character.slug}`} active={tab} className={styles.tabs} linkClassName={styles.tab} activeClassName={styles.tabActive} /> : <nav className={styles.navigation} aria-label="キャラクターページ内の移動">
       {copy?.firstSteps?.length ? <a href="#character-first-steps">最初にやること</a> : null}
