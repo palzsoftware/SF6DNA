@@ -21,7 +21,7 @@ export function MyNav({ current, showMe = isAnalysisPreviewAllowed() }: { curren
     { href: "/diagnosis/history", label: "診断履歴", icon: "diagnosis" },
     { href: "/me/training/history", label: "練習履歴", icon: "history" },
   ];
-  return <nav aria-label="マイ機能"><ul className={styles.nav}>{items.filter(i => showMe || !i.me).map(i =>
+  return <nav aria-label="マイ機能" className={styles.navWrap}><ul className={styles.nav}>{items.filter(i => showMe || !i.me).map(i =>
     <li key={i.href}><Link href={i.href} aria-current={current === i.href ? "page" : undefined}><VisualIcon kind={i.icon} />{i.label}</Link></li>)}</ul></nav>;
 }
 

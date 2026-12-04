@@ -67,3 +67,11 @@ test('light/dark: shared my-screen styles use theme variables only',()=>{
   assert.doesNotMatch(css,/#0[0-9a-f]{5}\b|#1[0-9a-f]{5}\b|@media \(prefers-color-scheme/i);
   assert.match(css,/var\(--surface\)/);assert.match(css,/var\(--border\)/);assert.match(css,/var\(--accent\)/);
 });
+
+test('V134 regression: the my-pages nav row is confined to the page width (it widened the whole page to 778px on phones)', () => {
+  const css = readFileSync(new URL('../src/components/my-ui.module.css', import.meta.url), 'utf8');
+  const tsx = readFileSync(new URL('../src/components/my-ui.tsx', import.meta.url), 'utf8');
+  assert.match(css, /\.navWrap \{ min-width: 0; max-width: 100%; \}/);
+  assert.match(css, /\.nav \{ display: flex; min-width: 0; max-width: 100%; gap: 6px; overflow-x: auto;/);
+  assert.match(tsx, /<nav aria-label="マイ機能" className=\{styles\.navWrap\}>/);
+});
