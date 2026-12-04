@@ -107,7 +107,7 @@ test('quick start links to five existing sections and the public Daily15 route, 
 test('fresh Home and mobile dock retain intended return routes', async () => {
   const link = { default: props => React.createElement('a', props), __esModule: true };
   const imports = { 'next/link': link, 'next/image': { default: 'img', __esModule: true },
-    '@/components/ad-zone': { AdZone: () => null }, '@/lib/characters': { listCharacters: async () => [] }, '@/lib/home-hero': { pickRandomHeroCharacters: () => [] }, '@/lib/analysis/preview-guard': { isAnalysisPreviewAllowed: () => false }, '@/components/brand-graphics': { DnaGlyph: () => null, DnaKeyVisual: () => null, FrameBarGraphic: () => null },
+    '@/components/ad-zone': { AdZone: () => null }, '@/components/home-start-guide': { HomeStartGuide: () => null }, '@/lib/characters': { listCharacters: async () => [] }, '@/lib/home-hero': { pickRandomHeroCharacters: () => [] }, '@/lib/analysis/preview-guard': { isAnalysisPreviewAllowed: () => false }, '@/components/brand-graphics': { DnaGlyph: () => null, DnaKeyVisual: () => null, FrameBarGraphic: () => null },
     '@/components/theme-selector': { ThemeSelector: () => null, AppearanceSelector: () => null },
     '@/components/mobile-dock': load('components/mobile-dock.tsx', { 'next/link': link, 'next/navigation': { usePathname: () => '/' } }),
     '@/components/mobile-global-menu': load('components/mobile-global-menu.tsx', { 'next/navigation': { usePathname: () => '/' } }),

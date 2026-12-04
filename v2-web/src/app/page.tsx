@@ -1,6 +1,7 @@
 import { publicPageMetadata } from "@/lib/public-page-metadata";
 export const metadata = publicPageMetadata("/", {});
 import { PracticeContinue } from "@/components/practice-history";
+import { HomeStartGuide } from "@/components/home-start-guide";
 import { VisualIcon, destinationIcon } from "@/components/visual-icon";
 export const dynamic = "force-dynamic";
 
@@ -132,6 +133,8 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      <HomeStartGuide />
 
       <section className="daily-section" aria-labelledby="today-title">
         <div className="section-heading">
