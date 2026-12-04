@@ -5,7 +5,7 @@
 .switcher{display:grid;gap:6px}
 .axis,.routes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .axis>span{font-size:.75rem;color:var(--muted,#9fb0c3);min-width:4.5em}
-.axis button,.routes button{min-height:40px;padding:4px 12px;border-radius:99px;border:1px solid #30363d;background:#161b22;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+.axis button,.routes button{min-height:44px;min-width:44px;padding:4px 14px;border-radius:99px;border:1px solid #30363d;background:#161b22;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
 .routes button[aria-checked="true"],.axis button[aria-pressed="true"]{background:var(--char-accent,#ff6b00);border-color:var(--char-accent,#ff6b00);color:#000;font-weight:700}
 .routes button:disabled{opacity:.35;cursor:not-allowed}
 .foot{display:flex;justify-content:flex-end}
