@@ -1,4 +1,6 @@
 import { StrategyCardScroll } from "./strategy-card-scroll";
+import { StrategyCardGroup } from "./strategy-card-group";
+import { groupStrategyCards } from "@/lib/strategy-card-grouping";
 import { StrategyCard } from "./strategy-card";
 import { StrategyCommandIcons } from "./strategy-command-icons";
 import { strategyResearchDisplay } from "@/lib/strategy-research-display";
@@ -14,10 +16,7 @@ export type StrategyMoveLinks = Readonly<Record<string, readonly { name: string;
 export function CharacterStrategyResearchGrid({ characterSlug, kind, moveLinks, reviewDescriptions, reviewedCards = [] }: { characterSlug: string; kind: StrategySlotKind; moveLinks?: StrategyMoveLinks; reviewDescriptions?: Readonly<Record<string, string>>; reviewedCards?: readonly StrategyResearchCard[] }) {
   const cards = [...listStrategyResearchCards(characterSlug, kind), ...reviewedCards];
   if (!cards.length) return null;
-  return <div data-strategy-research-reference="true">
-    <p>参考攻略（実機未検証）。数値は参考資料の記載値です。現行バージョンの成立や操作方式は確認中です。</p>
-    <StrategyCardScroll label={cards[0].categoryLabel} count={cards.length}>
-      {cards.map(card => {
+  const renderCard = (card: (typeof cards)[number]) => {
         const display = strategyResearchDisplay(card);
         const description = reviewDescriptions?.[card.id] ?? display.description;
         const links = moveLinks?.[card.id];
@@ -47,7 +46,16 @@ export function CharacterStrategyResearchGrid({ characterSlug, kind, moveLinks, 
             ]}
           />
         </div>;
-      })}
-    </StrategyCardScroll>
+  };
+  return <div data-strategy-research-reference="true">
+    <p>参考攻略（実機未検証）。数値は参考資料の記載値です。現行バージョンの成立や操作方式は確認中です。</p>
+    {(() => {
+      const byId = new Map(cards.map(card => [card.id, card] as const));
+      const groups = groupStrategyCards(cards);
+      return <StrategyCardScroll label={cards[0].categoryLabel} count={groups.length}>
+        {groups.map(group => <StrategyCardGroup key={group.key} kind={kind} title={group.title}
+          routes={group.children.map(child => ({ ...child, node: renderCard(byId.get(child.id)!) }))} />)}
+      </StrategyCardScroll>;
+    })()}
   </div>;
 }

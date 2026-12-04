@@ -1,0 +1,90 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { groupStrategyCards, availableAxes, childMatches, parentKey } from "../src/lib/strategy-card-grouping.ts";
+
+const cards = JSON.parse(readFileSync(new URL("../src/lib/strategy-research-cards-20261118.json", import.meta.url), "utf8"));
+const hold = new Set(JSON.parse(readFileSync(new URL("../src/lib/strategy-reference-source-hold-20261120.json", import.meta.url), "utf8")).holdCardIds);
+const shown = cards.filter(card => !hold.has(card.id));
+const byChar = (slug, category) => shown.filter(card => card.characterSlug === slug && card.category === category);
+
+test("grouping never drops, duplicates or renames a record id (all 32 characters, 4 kinds)", () => {
+  for (const slug of new Set(shown.map(card => card.characterSlug))) {
+    for (const category of ["combo", "setplay", "pressure", "counter"]) {
+      const input = byChar(slug, category);
+      const ids = groupStrategyCards(input).flatMap(group => group.children.map(child => child.id));
+      assert.deepEqual([...ids].sort(), input.map(card => card.id).sort(), `${slug} ${category}`);
+    }
+  }
+});
+
+test("Luke counter cards for the three Sand Blast strengths become one parent with 弱/中/強 children", () => {
+  const groups = groupStrategyCards(byChar("luke", "counter"));
+  assert.equal(groups.length, 1);
+  assert.deepEqual(groups[0].children.map(child => child.label), ["弱", "中", "強"]);
+  assert.deepEqual(groups[0].children.map(child => child.id), ["guide-ref:LK26-COUNTER-001", "guide-ref:LK26-COUNTER-002", "guide-ref:LK26-COUNTER-003"]);
+  assert.equal(groups[0].title, "相手のサンドブラスト");
+});
+
+test("Luke 弱ナックル締め set-plays are one parent; distinct combos stay separate", () => {
+  const setplay = groupStrategyCards(byChar("luke", "setplay"));
+  const input = byChar("luke", "setplay");
+  assert.equal(setplay.length, 1);
+  assert.equal(setplay[0].children.length, input.length, "every shown record is a child; none is dropped");
+  assert.ok(input.length >= 2);
+  assert.equal(groupStrategyCards(byChar("luke", "combo")).length, byChar("luke", "combo").length);
+});
+
+test("axis chips list only values that exist and only when there is a real choice", () => {
+  const [group] = groupStrategyCards(byChar("luke", "counter"));
+  assert.deepEqual(availableAxes(group.children), [{ axis: "strength", values: ["弱", "中", "強"] }]);
+  assert.ok(childMatches(group.children[0], "strength", "弱"));
+  assert.ok(!childMatches(group.children[0], "strength", "OD"), "OD does not exist for this parent, so it is not selectable");
+  assert.deepEqual(availableAxes([group.children[0]]), []);
+});
+
+test("SA finish and hit state are read only from the record's own text", () => {
+  const base = { id: "t", category: "combo", title: "x", commandJapanese: "", condition: "", position: "" };
+  const [sa2] = groupStrategyCards([{ ...base, commandJapanese: "立ち強P → 弱FN → SA2" }]);
+  assert.equal(sa2.children[0].traits.finish, "SA2");
+  const [none] = groupStrategyCards([{ ...base, commandJapanese: "立ち強P → 弱FN → 中ライジングアッパー" }]);
+  assert.equal(none.children[0].traits.finish, "必殺技");
+  assert.equal(none.children[0].traits.hit, undefined, "no hit state is invented");
+  assert.equal(parentKey({ ...base, category: "setplay", title: "単独タイトル" }), "", "a set-play without a parent/child title is never grouped");
+});
+
+test("the research grid renders groups through StrategyCardGroup, keeps per-card anchors and the collection saves the selected child", () => {
+  const grid = readFileSync(new URL("../src/components/character-strategy-research-grid.tsx", import.meta.url), "utf8");
+  assert.match(grid, /groupStrategyCards\(cards\)/);
+  assert.match(grid, /data-reference-card-id=/);
+  const group = readFileSync(new URL("../src/components/strategy-card-group.tsx", import.meta.url), "utf8");
+  assert.match(group, /refId=\{current\.id\}/);
+  assert.match(group, /hidden=\{child\.id !== current\.id\}/);
+  assert.match(group, /disabled=\{hidden\}/);
+  assert.match(group, /#route-/);
+});
+
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { makeSourceLoader } from "./helpers/ws12-render-contract.mjs";
+
+test("SSR: Luke counter slot renders one parent with a 弱/中/強 radio switch, every child anchored, and no empty frame", () => {
+  const env = { ...process.env };
+  try {
+    Object.assign(process.env, { VERCEL_ENV: "preview", NODE_ENV: "production" });
+    const Slot = makeSourceLoader({ "server-only": {} })("components/character-strategy-slot.tsx").CharacterStrategySlot;
+    const html = renderToStaticMarkup(React.createElement(Slot, { kind: "counter", characterSlug: "luke" }));
+    assert.match(html, /role="radiogroup"/);
+    assert.match(html, /相手のサンドブラスト/);
+    for (const label of ["弱", "中", "強"]) assert.match(html, new RegExp(`role="radio"[^>]*>${label}<`));
+    for (const id of ["LK26-COUNTER-001", "LK26-COUNTER-002", "LK26-COUNTER-003"]) {
+      assert.match(html, new RegExp(`data-reference-card-id="guide-ref:${id}"`));
+      assert.match(html, new RegExp(`id="route-guide-ref:${id}"`));
+    }
+    assert.equal((html.match(/data-route-panel=/g) || []).length, 3);
+    assert.equal((html.match(/ hidden=""/g) || []).length, 2, "only the selected child is visible");
+    assert.doesNotMatch(html, /今後のアップデートで追加予定|undefined|NaN/);
+    const single = renderToStaticMarkup(React.createElement(Slot, { kind: "combo", characterSlug: "luke" }));
+    assert.doesNotMatch(single, /role="radiogroup"/, "a single-route card shows no switcher");
+  } finally { for (const k of Object.keys(process.env)) if (!(k in env)) delete process.env[k]; Object.assign(process.env, env); }
+});
