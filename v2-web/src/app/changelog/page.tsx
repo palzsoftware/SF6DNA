@@ -1,3 +1,5 @@
+import styles from "@/components/site-info-ui.module.css";
+
 export const metadata = { title: "更新履歴" };
 
 const entries = [
@@ -18,9 +20,9 @@ export default function ChangelogPage() {
   return (
     <div className="site-shell page-stack experience-changelog">
       <section className="hero"><p className="eyebrow">CHANGELOG</p><h1>更新履歴</h1><p>SF6DNAの主要な機能追加・品質改善をまとめています。</p></section>
-      <section className="guide-stack lab-changelog">
-        {entries.map((entry) => <article className="info-panel" key={`${entry.date}-${entry.title}`}><time className="eyebrow" dateTime={entry.date}>{entry.date}</time><h2>{entry.title}</h2><p>{entry.body}</p></article>)}
-      </section>
+      <ol className={styles.timeline} aria-label="更新履歴">
+        {entries.map((entry) => <li key={`${entry.date}-${entry.title}`}><time dateTime={entry.date}>{entry.date}</time><h2>{entry.title}</h2><p>{entry.body}</p></li>)}
+      </ol>
     </div>
   );
 }

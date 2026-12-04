@@ -1,0 +1,21 @@
+.form { display: grid; gap: 16px; margin: 0; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.form label.label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .92rem; font-weight: 800; color: var(--text); }
+.form label.label > span { color: inherit; font-size: .7rem; font-weight: 900; }
+.req, .opt { display: inline-flex; align-items: center; min-height: 20px; padding: 0 8px; border-radius: 999px; font-size: .7rem; font-weight: 900; }
+.req { background: color-mix(in srgb, #d1303a 18%, var(--surface)); border: 1px solid #d1303a; }
+.opt { border: 1px solid var(--border); color: var(--muted); }
+.hint { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+.control { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg, var(--surface)); color: var(--text); font: inherit; }
+textarea.control { min-height: 180px; resize: vertical; line-height: 1.7; }
+.control:focus { border-color: var(--accent); }
+.control[aria-invalid="true"] { border-color: #d1303a; }
+.error { margin: 0; color: #d1303a; font-size: .82rem; font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.count { color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.privacy { margin: 0; padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--muted); font-size: .82rem; line-height: 1.7; }
+.submit { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #111; font: inherit; font-weight: 900; cursor: pointer; }
+.submit:disabled { opacity: .6; cursor: progress; }
+.result { margin: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-weight: 700; line-height: 1.6; }
+.ok { border-color: #3aa65a; background: color-mix(in srgb, #3aa65a 14%, var(--surface)); }
+.ng { border-color: #d1303a; background: color-mix(in srgb, #d1303a 12%, var(--surface)); }

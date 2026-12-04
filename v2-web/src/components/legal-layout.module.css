@@ -1,0 +1,28 @@
+/* Legal / policy pages: plain, readable, trustworthy. No decoration beyond the shared hero. Theme variables only. */
+.layout { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 76px; display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: .88rem; }
+.toc strong { font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
+.toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a { display: flex; gap: 8px; min-height: 36px; align-items: center; padding: 0 6px; border-radius: 6px; color: var(--text); text-decoration: none; }
+.toc a::before { content: counter(toc) "."; min-width: 1.4em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc a:hover { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.doc { display: grid; gap: 28px; min-width: 0; max-width: 46rem; }
+.doc section { display: grid; gap: 8px; scroll-margin-top: 84px; }
+.doc h2 { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 1.2rem; }
+.doc p, .doc li { margin: 0; line-height: 1.9; }
+.doc ul { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.meta { color: var(--muted); font-size: .85rem; }
+.related { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.related a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: .85rem; font-weight: 800; text-decoration: none; }
+.related a:hover { border-color: var(--accent); }
+.related :global(.visual-icon) { width: 16px; height: 16px; }
+.mobileToc { display: none; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .toc { display: none; }
+  .mobileToc { display: block; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .mobileToc summary { min-height: 44px; display: flex; align-items: center; padding: 0 14px; font-weight: 800; cursor: pointer; }
+  .mobileToc ol { display: grid; margin: 0; padding: 0 14px 10px 34px; }
+  .mobileToc a { display: flex; min-height: 40px; align-items: center; color: var(--text); }
+}
