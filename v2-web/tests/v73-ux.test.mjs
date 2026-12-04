@@ -57,6 +57,13 @@ test("V74 move explorer: categories start closed, and search / category / deep l
   assert.ok(src.includes("open={active || (!enabled && index === 0) || group.items.some("), "no group is open by default while the explorer is enabled");
   // opening paths are unchanged: an active search/category/scheme filter, and a resolved deep-link target
   assert.match(src, /const active = enabled && \(Boolean\(query\.trim\(\)\) \|\| category !== "all" \|\| scheme !== "all" \|\| strength !== "all"\);/);
+  // compat guard for the strength filter: default is "all" (no filtering), the control is hidden unless some item carries a strength,
+  // deep links reset it, and the old filters (query/category/scheme) are still applied unchanged.
+  assert.match(src, /const \[strength, setStrength\] = useState\("all"\);/);
+  assert.match(src, /strength === "all" \|\| item\.strength === strength/);
+  assert.match(src, /matchesMoveSearch\(item, query\) && matchesMoveScheme\(item, scheme\)/);
+  assert.match(src, /hasStrength \? <div/);
+  assert.match(src, /setScheme\("all"\);\s+setStrength\("all"\);/);
   assert.match(src, /visibleTarget && item\.id === visibleTarget\.id && item\.anchorId === visibleTarget\.anchorId/);
   assert.match(src, /focusMoveCardReference\(current, document\)/);
   // each group keeps its name and move count visible while closed
