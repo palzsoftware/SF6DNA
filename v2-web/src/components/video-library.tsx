@@ -85,7 +85,11 @@ function FilterGroup({ title, values, selected, labels, unavailable: _unavailabl
   );
 }
 
-export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialPlayer, learningRecords = PUBLISHED_VIDEO_LEARNING }: { videos: VideoSummary[]; lockedCharacter?: string; initialPlayer?: string | null; learningRecords?: readonly VideoLearningAnnotation[] }) {
+type LibraryView = "latest" | "match" | "guide" | "library" | "all";
+const VIEW_LABEL: Record<LibraryView, string> = { latest: "新着", match: "対戦動画", guide: "攻略・解説", library: "マイライブラリ", all: "すべて" };
+const dateJa = (iso: string) => new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric" }).format(new Date(iso));
+
+export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialPlayer, learningRecords = PUBLISHED_VIDEO_LEARNING, defaultView, autoFetch }: { videos: VideoSummary[]; lockedCharacter?: string; initialPlayer?: string | null; learningRecords?: readonly VideoLearningAnnotation[]; defaultView?: "latest"; autoFetch?: "enabled" | "disabled" }) {
   const videos = useMemo(() => suppliedVideos.map(video => applyReviewedVideoMetadata(video, learningRecords)), [suppliedVideos, learningRecords]);
   const panelId = useId();
   const scopeId = useId();
@@ -93,7 +97,9 @@ export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialP
     ...EMPTY_FILTERS,
     players: initialPlayer ? new Set(videoInitialPlayerIds(videos, initialPlayer)) : new Set(),
   }));
-  const [sort, setSort] = useState<VideoSort>("recommended");
+  // 新着ビューは公開日の新しい順（おすすめ順では新しい動画が埋もれるため）。ほかの画面の既定は従来どおりおすすめ順。
+  const [view, setView] = useState<LibraryView>(defaultView === "latest" ? "latest" : "all");
+  const [sort, setSort] = useState<VideoSort>(defaultView === "latest" ? "newest" : "recommended");
   const [visible, setVisible] = useState(12);
   const preferences = useOwnedVideoPreferences();
   const preferenceReady = preferences.status === "ready";
@@ -159,9 +165,19 @@ export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialP
   function clearFilters() {
     setFilters(EMPTY_FILTERS);
     setYears(new Set());
-    setSort("recommended");
+    setSort(defaultView === "latest" ? "newest" : "recommended");
+    setView(defaultView === "latest" ? "latest" : "all");
     setVisible(12);
   }
+
+  /** Quick views only preset existing filters/sort; every detailed condition stays available below. */
+  function chooseView(next: LibraryView) {
+    setView(next);
+    setVisible(12);
+    setFilters(current => ({ ...current, modes: new Set(next === "match" ? ["match"] : next === "guide" ? ["guide"] : []), preference: new Set(next === "library" ? ["favorite"] : []) }));
+    setSort(next === "latest" || next === "match" || next === "guide" ? "newest" : next === "library" ? "favorite" : "recommended");
+  }
+  const newestPublished = useMemo(() => videos.reduce<string | null>((max, video) => video.publishedAt && (!max || video.publishedAt > max) ? video.publishedAt : max, null), [videos]);
 
   function toggle(group: keyof Pick<VideoFilters, "events" | "players" | "characters" | "controls" | "categories" | "levels" | "languages" | "modes" | "preference" | "learningTopics" | "targetRanks">, value: string) {
     setFilters((current) => {
@@ -175,6 +191,13 @@ export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialP
   return (
     <div className={`${styles.library} experience-video-library`}>
       <div className={styles.toolbar}>
+        <div className={styles.viewTabs} role="group" aria-label="動画の見かた">
+          {(Object.keys(VIEW_LABEL) as LibraryView[]).filter(key => key !== "library" || preferenceReady).map(key => <button type="button" key={key} aria-pressed={view === key} onClick={() => chooseView(key)}>{VIEW_LABEL[key]}</button>)}
+        </div>
+        <p className={styles.freshness} data-video-freshness={autoFetch ?? "n/a"}>
+          掲載動画の最新公開日：<strong>{newestPublished ? dateJa(newestPublished) : "未確認"}</strong>
+          {autoFetch === "disabled" ? "　／　YouTubeからの新着の自動取得：オフ（設定されていません）。ここに出る動画は、確認して掲載したものだけです。" : null}
+        </p>
         {/* The page's one main search box. Filters (collapsed) and sort are separate controls below it. */}
         <label className={styles.mainSearch}>動画を検索<input type="search" aria-describedby={scopeId} value={filters.query} onChange={(event) => { setFilters((current) => ({ ...current, query: event.target.value })); setVisible(12); }} placeholder="例：エレナ コンボ、ときど、初心者 モダン" /></label>
         <p id={scopeId} className={styles.searchScope}>タイトル・キャラ・選手・大会・内容で検索できます。</p>
@@ -190,7 +213,7 @@ export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialP
             <span aria-hidden="true">{filtersOpen ? "閉じる −" : "開く ＋"}</span>
           </button>
           <label className={styles.sort}>並び順<select value={sort} onChange={(event) => setSort(event.target.value as VideoSort)}>
-            <option value="recommended">おすすめ順</option><option value="newest">新しい順</option><option value="oldest">古い順</option>
+            <option value="recommended">おすすめ順（公開日順ではありません）</option><option value="newest">新しい順（公開日）</option><option value="oldest">古い順</option>
             <option value="view_count" disabled={!videos.some((video) => video.viewCount !== null)}>再生回数順</option>
             <option value="favorite" disabled={!preferenceReady}>お気に入り優先</option><option value="unwatched" disabled={!preferenceReady}>未視聴優先</option><option value="watched" disabled={!preferenceReady}>視聴済み優先</option>
             <option value="shortest" disabled={!videos.some((video) => video.durationSeconds !== null)}>短い順</option>
@@ -211,7 +234,7 @@ export function VideoLibrary({ videos: suppliedVideos, lockedCharacter, initialP
           <FilterGroup title="プレイヤー（1P / 2P）" values={options.players.map(ref => ref.id)} labels={Object.fromEntries(options.players.map(ref => [ref.id, ref.label]))} selected={filters.players} onToggle={(value) => toggle("players", value)} unavailable="出演を確認できた動画はまだありません。" searchPlaceholder="選手名で探す（例：ときど）" searchFirst />
           {lockedCharacter ? (
             <fieldset className={styles.filter}><legend>キャラクター</legend><p className={styles.unavailable}>{lockedCharacter}で自動絞り込み中</p></fieldset>
-          ) : <FilterGroup title="キャラクター（1P / 2P）" values={options.characters.map(ref => ref.id)} labels={Object.fromEntries(options.characters.map(ref => [ref.id, ref.label]))} selected={filters.characters} onToggle={(value) => toggle("characters", value)} searchPlaceholder="キャラ名で探す" />}
+          ) : <FilterGroup title="キャラクター（1P / 2P）" values={options.characters.map(ref => ref.id)} labels={Object.fromEntries(options.characters.map(ref => [ref.id, ref.label]))} selected={filters.characters} onToggle={(value) => toggle("characters", value)} searchPlaceholder="キャラ名で探す" searchFirst />}
           <FilterGroup title="大会・イベント" values={options.events.map(ref => ref.id)} labels={Object.fromEntries(options.events.map(ref => [ref.id, ref.label]))} selected={filters.events} onToggle={(value) => toggle("events", value)} unavailable="大会との関連を確認できた動画はまだありません。" searchPlaceholder="大会名で探す" searchFirst />
           <FilterGroup title="公開年" values={yearOptions} labels={Object.fromEntries(yearOptions.map(year => [year, `${year}年`]))} selected={years} onToggle={toggleYear} unavailable="公開日を確認できた動画はまだありません。" />
           <FilterGroup title="操作タイプ" values={options.controls} selected={filters.controls} labels={VIDEO_CONTROL_LABELS} onToggle={(value) => toggle("controls", value)} unavailable="クラシック・モダンの情報は順次追加予定です。" />

@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { PlayerEvidenceSections } from "@/components/player-evidence-sections";
 import { PlayerIdentity } from "@/components/player-identity";
 import { VideoCard } from "@/components/video-card";
+import { PlayerVideoExplorer } from "@/components/player-video-explorer";
+import type { PlayerVideoMatchFact } from "@/lib/player-video-match-facts";
 import { videoRetrievalMessage, type VideoRetrievalState } from "@/lib/video-retrieval-state";
 import { playerRegionLabel, playerSourceCta, safePlayerBio, playerBioSummary } from "@/lib/player-presentation";
 import { videoPlayerHref } from "@/lib/video-player-filter";
@@ -19,7 +21,7 @@ import { publicRecommendedVideos } from "@/lib/player-profile-contract";
 import { safePlayerDirectoryReturn } from "@/lib/player-directory-navigation";
 import { PlayerCharacterGroups } from "@/components/player-character-groups";
 
-export function PlayerProfile({ player, relatedVideos, relatedVideoError = false, relatedVideoState, directoryHref, automaticVideos, researchSection, recommendedVideoSection, profileSupplementSection }: { player: PlayerDetail; relatedVideos: VideoSummary[]; relatedVideoError?: boolean; relatedVideoState?: VideoRetrievalState; directoryHref?: string; automaticVideos?: ReactNode; researchSection?: ReactNode; recommendedVideoSection?: ReactNode; profileSupplementSection?: ReactNode }) {
+export function PlayerProfile({ player, relatedVideos, matchFacts = [], characterNames = {}, relatedVideoError = false, relatedVideoState, directoryHref, automaticVideos, researchSection, recommendedVideoSection, profileSupplementSection }: { player: PlayerDetail; relatedVideos: VideoSummary[]; matchFacts?: PlayerVideoMatchFact[]; characterNames?: Record<string, string>; relatedVideoError?: boolean; relatedVideoState?: VideoRetrievalState; directoryHref?: string; automaticVideos?: ReactNode; researchSection?: ReactNode; recommendedVideoSection?: ReactNode; profileSupplementSection?: ReactNode }) {
   const externalLinks = [["YouTubeチャンネルを見る", player.youtubeUrl], ["Twitchを見る", player.twitchUrl], ["本人のXを見る", player.xUrl], ["Webサイトを見る", player.websiteUrl]].filter((item): item is [string, string] => Boolean(item[1]));
   const safeIntake = player.profileIntake ? { ...player.profileIntake, recommendedVideos: player.profileIntake.recommendedVideos?.filter(row => row.relationConfirmed === true) } : undefined;
   const hasRecommendations = publicRecommendedVideos(safeIntake?.recommendedVideos).length > 0;
@@ -51,7 +53,7 @@ export function PlayerProfile({ player, relatedVideos, relatedVideoError = false
     {profileSupplementSection}
     {researchSection}
     {recommendedVideoSection ?? null}
-    <section id="player-videos" className={styles.section}><div className={styles.sectionHead}><div><p className="eyebrow">関連コンテンツ</p><h2>{player.displayName}の動画を見る</h2><p>公開済みの関連動画を掲載しています。</p></div><Link className="text-link" href={videoPlayerHref(player.displayName, player.id)}>すべての動画を見る</Link></div>{videoState !== "SUCCESS_WITH_RESULTS" ? <div className="empty-state" role={videoState === "API_ERROR" ? "alert" : "status"} aria-live="polite" aria-busy={videoState === "LOADING"} data-video-state={videoState}><p>{videoMessage}</p><Link href="/videos">動画一覧を見る</Link></div> : relatedVideos.length ? <div className={styles.videoRail} tabIndex={0} aria-label={`${player.displayName}の関連動画`}>{relatedVideos.map((video) => <VideoCard video={video} publishedDate={formatVideoPublishedDate(video.publishedAt)} key={video.id} />)}</div> : <div className="empty-state"><p>このプレイヤーの関連動画はまだ掲載していません。</p><Link className="inline-button button-secondary" href="/videos">動画一覧を見る</Link></div>}{automaticVideos}</section>
+    <section id="player-videos" className={styles.section}><div className={styles.sectionHead}><div><p className="eyebrow">関連コンテンツ</p><h2>{player.displayName}の動画を見る</h2><p>公開済みの関連動画を掲載しています。</p></div><Link className="text-link" href={videoPlayerHref(player.displayName, player.id)}>すべての動画を見る</Link></div>{videoState !== "SUCCESS_WITH_RESULTS" ? <div className="empty-state" role={videoState === "API_ERROR" ? "alert" : "status"} aria-live="polite" aria-busy={videoState === "LOADING"} data-video-state={videoState}><p>{videoMessage}</p><Link href="/videos">動画一覧を見る</Link></div> : relatedVideos.length ? <PlayerVideoExplorer playerName={player.displayName} videos={relatedVideos} facts={matchFacts} characterNames={characterNames} /> : <div className="empty-state"><p>このプレイヤーの関連動画はまだ掲載していません。</p><Link className="inline-button button-secondary" href="/videos">動画一覧を見る</Link></div>}{automaticVideos}</section>
     {bio && bio !== summary ? <details className="info-panel"><summary>プロフィールを詳しく読む</summary><p>{bio}</p></details> : null}
     <section className="info-panel"><h2>情報源</h2>{player.sources.length ? <ul className={styles.sourceList}>{player.sources.map((source) => <li key={`${source.id}:${source.relationship}`}><a href={source.url} target="_blank" rel="noopener noreferrer"><strong>{playerSourceCta(source)}</strong><span>{source.title}{source.publisher ? ` / ${source.publisher}` : ""}</span></a></li>)}</ul> : <p>確認できる公式情報を追加中です。</p>}</section>
   </div>;

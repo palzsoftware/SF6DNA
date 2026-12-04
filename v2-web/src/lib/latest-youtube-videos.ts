@@ -47,7 +47,7 @@ export async function getLatestVideoShelves(): Promise<LatestVideoShelf[] | null
       if (Date.now() - result.fetchedAt > 7 * 86400000) return fallback();
       // Registered videos are shown on their own shelf only.
       const items = result.items.filter(hit => !curatedIds.has(hit.videoId));
-      return { category, label, state: items.length ? "RESULTS" : "EMPTY", items };
+      return { category, label, state: items.length ? "RESULTS" : "EMPTY", items, fetchedAt: result.fetchedAt };
     } catch { return fallback(); }
   }));
   shelves.push({ category: "curated", label: LATEST_VIDEO_LABELS.curated, state: curated === null ? "ERROR" : curated.length ? "RESULTS" : "EMPTY", items: curated ?? [] });

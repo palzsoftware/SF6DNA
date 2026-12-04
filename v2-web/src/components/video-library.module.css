@@ -93,3 +93,13 @@
 /* Long option lists scroll inside their box instead of making the page very tall. */
 .optionsLong { max-height: 220px; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
 @media (max-width: 560px) { .sort { flex-basis: 100%; } }
+
+/* V126: quick views, freshness line, compact filter panel (no condition removed) */
+.viewTabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.viewTabs button { flex: 0 0 auto; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-strong, var(--border)); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-weight: 750; cursor: pointer; }
+.viewTabs button[aria-pressed="true"] { border-color: var(--accent, #ff6b00); background: color-mix(in srgb, var(--accent, #ff6b00) 14%, transparent); }
+.freshness { margin: 0; font-size: .78rem; line-height: 1.5; color: var(--copy-muted, var(--muted)); }
+.filters { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+.filter { padding: 6px 8px 8px; }
+.optionsLong { max-height: 132px; }
+@media (max-width: 560px) { .filters { grid-template-columns: 1fr; } .toolbar { gap: 8px; } }

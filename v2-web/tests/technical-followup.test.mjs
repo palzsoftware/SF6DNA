@@ -124,6 +124,9 @@ test('video loader API_ERROR preserves player page and forwards the error state'
       '@/components/auto-youtube-videos':{AutoYouTubeVideos:()=>null,AutoVideoLoading:()=>null},
       // 2026-11-25: registered YouTube data is empty here, so the DB error state must still be forwarded.
       '@/lib/registered-youtube-videos':{registeredYouTubeVideos:()=>[],mergeWithListedVideos:(listed,registered)=>[...listed,...registered]},
+      // V125: confirmed match facts + character names for the player video search (display only).
+      '@/lib/player-video-match-facts':{matchFactsForPlayer:()=>new Map()},
+      '@/data/character-videos/character-ids.json':{default:{characters:{}}},
       '@/components/player-profile':{PlayerProfile:({player,relatedVideos,relatedVideoState})=>{
         assert.deepEqual(relatedVideos, []);
         assert.equal(relatedVideoState, 'API_ERROR');

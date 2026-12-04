@@ -43,7 +43,8 @@ test("player relations exclude unpublished characters and support tournament res
 });
 
 test("related video cards reuse favorite, watched, and share controls", () => {
-  const page = read("src/app/players/[slug]/page.tsx") + read("src/components/player-profile.tsx");
+  // V125: the related-video list is the shared explorer, which renders the same VideoCard.
+  const page = read("src/app/players/[slug]/page.tsx") + read("src/components/player-profile.tsx") + read("src/components/player-video-explorer.tsx");
   const card = read("src/components/video-card.tsx");
   assert.match(page, /<VideoCard/);
   for (const marker of ["お気に入り", "視聴済み", "共有"]) assert.match(card, new RegExp(marker));

@@ -28,7 +28,7 @@ export type LatestVideoHit = {
   watchUrl: string; thumbnailUrl: string;
 };
 export type LatestVideoState = "RESULTS" | "EMPTY" | "FALLBACK" | "UNAVAILABLE" | "ERROR";
-export type LatestVideoShelf = { category: LatestVideoCategory | "curated"; label: string; state: LatestVideoState; items: LatestVideoHit[] };
+export type LatestVideoShelf = { category: LatestVideoCategory | "curated"; label: string; state: LatestVideoState; items: LatestVideoHit[]; /** Epoch ms of the last successful YouTube fetch behind this shelf (RESULTS/EMPTY only). */ fetchedAt?: number | null };
 
 const ID = /^[A-Za-z0-9_-]{11}$/;
 

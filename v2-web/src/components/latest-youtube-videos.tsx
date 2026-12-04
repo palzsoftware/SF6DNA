@@ -6,9 +6,10 @@ const dateLabel = (iso: string) => new Intl.DateTimeFormat("ja-JP", { timeZone: 
 
 export function LatestVideoShelfView({ shelf }: { shelf: LatestVideoShelf }) {
   return <section className={styles.panel} data-latest-video-category={shelf.category} data-latest-video-state={shelf.state}>
-    <h3>{shelf.label}</h3>
+    <h3>{shelf.state === "FALLBACK" ? `${shelf.label}（自動取得できず：登録済み動画の表示）` : shelf.label}</h3>
+    {shelf.fetchedAt ? <p className={styles.note}>最終取得：{new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", dateStyle: "medium", timeStyle: "short" }).format(new Date(shelf.fetchedAt))}（JST）</p> : null}
     {shelf.category !== "curated" ? <p className={styles.note}>YouTubeから自動取得した新着動画です（1日1回更新）。内容や人物の一致を保証するものではありません。</p> : null}
-    {shelf.state === "FALLBACK" ? <p role="status">新着動画を取得できなかったため、SF6DNA掲載動画を表示しています。</p> : null}
+    {shelf.state === "FALLBACK" ? <p role="status">新着動画を取得できなかったため、SF6DNA掲載動画を表示しています。これは自動取得した新着ではなく、公開日が古い動画を含みます。</p> : null}
     {shelf.items.length ? <ul className={styles.grid}>{shelf.items.slice(0, 12).map(video => <li key={video.videoId}>
       <a className={styles.card} href={video.watchUrl} target="_blank" rel="noopener noreferrer">
         {/* eslint-disable-next-line @next/next/no-img-element -- YouTube thumbnail, not an optimized asset. */}

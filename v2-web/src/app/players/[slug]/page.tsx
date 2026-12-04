@@ -10,6 +10,8 @@ import { PlayerProfile } from "@/components/player-profile";
 import { notFound } from "next/navigation";
 import { safePlayerDirectoryReturn } from "@/lib/player-directory-navigation";
 import { registeredYouTubeVideos, mergeWithListedVideos } from "@/lib/registered-youtube-videos";
+import { matchFactsForPlayer } from "@/lib/player-video-match-facts";
+import characterIds from "@/data/character-videos/character-ids.json";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -36,5 +38,9 @@ export default async function PlayerDetailPage({ params, searchParams }: { param
   const relatedVideos = mergeWithListedVideos(listed, registered);
   const relatedVideoState = relatedVideos.length ? "SUCCESS_WITH_RESULTS" as const : related.state;
   const displayPlayer = attachPlayerTeamResults(player, researchEnvironment, undefined, preview);
-  return <PlayerProfile {...supplements} automaticVideos={<Suspense fallback={<AutoVideoLoading />}><AutoYouTubeVideos names={[player.displayName]} /></Suspense>} player={displayPlayer} relatedVideos={relatedVideos} relatedVideoState={relatedVideoState} directoryHref={directoryHref} />;
+  // Confirmed match facts only, and only for videos that are already in this player's approved list.
+  const shownIds = new Set(relatedVideos.map(v => v.id.startsWith("youtube:") ? v.id.slice(8) : ""));
+  const matchFacts = [...matchFactsForPlayer(player.slug).values()].flat().filter(f => shownIds.has(f.youtubeId));
+  const characterNames = Object.fromEntries(Object.entries((characterIds as { characters: Record<string, { name: string }> }).characters).map(([slug, c]) => [slug, c.name]));
+  return <PlayerProfile {...supplements} matchFacts={matchFacts} characterNames={characterNames} automaticVideos={<Suspense fallback={<AutoVideoLoading />}><AutoYouTubeVideos names={[player.displayName]} /></Suspense>} player={displayPlayer} relatedVideos={relatedVideos} relatedVideoState={relatedVideoState} directoryHref={directoryHref} />;
 }

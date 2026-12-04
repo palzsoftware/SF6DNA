@@ -16,6 +16,7 @@ import { videoPlayerFromQuery, videoEntityIdFromQuery } from "@/lib/video-player
 import { headers } from "next/headers";
 import { playerLocalPreviewEnabled } from "@/lib/player-local-preview";
 import { registeredYouTubeVideos, mergeWithListedVideos } from "@/lib/registered-youtube-videos";
+import { latestVideoEnabled } from "@/lib/latest-youtube-core";
 
 export const metadata = publicPageMetadata("/videos", { title: "動画" });
 
@@ -62,10 +63,12 @@ export default async function VideosPage({ searchParams }: {
       {hasServerFilters || invalidFilter ? (
         <p>{invalidFilter ? "指定された条件を確認できませんでした。" : "指定された条件で表示しています。"} <Link href="/videos">指定条件を解除</Link></p>
       ) : null}
+      {/* 新着（自動取得）は有効なときだけ描画される。ページ下部に埋もれないよう掲載動画より前に置く。 */}
+      <Suspense fallback={null}><LatestYouTubeVideos /></Suspense>
       {/* The listed videos carry the page's one main search box. */}
       <section id="listed-videos" aria-labelledby="listed-videos-title"><h2 id="listed-videos-title">掲載動画</h2>
       {libraryVideos.length && (listedOk || registered.length) ? (
-        <VideoLibrary videos={libraryVideos} learningRecords={getRegisteredVideoLearning(libraryVideos)} initialPlayer={playerId ? null : player} key={[player, playerId, characterId, tournamentId].join(":")} />
+        <VideoLibrary videos={libraryVideos} learningRecords={getRegisteredVideoLearning(libraryVideos)} initialPlayer={playerId ? null : player} defaultView={hasServerFilters || player ? undefined : "latest"} autoFetch={latestVideoEnabled(process.env) && Boolean(process.env.YOUTUBE_DATA_API_KEY?.trim()) ? "enabled" : "disabled"} key={[player, playerId, characterId, tournamentId].join(":")} />
       ) : result.state === "SUCCESS_EMPTY" ? <p>掲載動画は準備中です。下の「YouTube全体から探す」もご利用ください。</p>
         : <VideoRetrievalStatus state={result.state} invalidFilter={invalidFilter} />}
       </section>
@@ -78,7 +81,6 @@ export default async function VideosPage({ searchParams }: {
         exact={{ playerId, characterId, tournamentId, player, invalidFilter }} /></Suspense>
       </details>
 
-      <Suspense fallback={null}><LatestYouTubeVideos /></Suspense>
       <AdZone page="videos" slot="videos-bottom" />
 
 
