@@ -21,6 +21,9 @@ type Props = {
   onComplete: () => void;
 };
 
+/** Display-only kind label for the four "decision" items whose content is not a Training Mode drill. Wording follows each item's actual steps (replay is optional in all four). */
+export const PRACTICE_KIND_LABELS: Readonly<Record<string, string>> = { meter: "ゲージ管理の実践", knowledge: "技性能・知識の確認", habit: "癖の確認・改善", review: "練習の振り返り" };
+
 function Lines({ lines }: { lines: readonly string[] }) {
   if (lines.length === 0) return <p>この項目の説明は保存されていません。</p>;
   return <ul>{lines.map((line, i) => <li key={`${i}:${line}`}>{line}</li>)}</ul>;
@@ -121,7 +124,7 @@ export function DailyTrainingQualityCard({ item, index, anchorId, expanded, comp
   return <article id={anchorId} tabIndex={-1} className={styles.card} aria-labelledby={headingId}>
     <button className={styles.header} type="button" aria-expanded={expanded} aria-controls={panelId} onClick={() => { cancelSound(); onToggle(); }}>
       <span className={styles.number}>{complete ? "✔" : <AxisIcon axis={item.id.split(":").pop() ?? ""} size={20} />}</span>
-      <span><span className={styles.meta}>{complete ? "完了" : expanded ? "内容を表示中" : "内容を確認"}・5分</span><strong id={headingId}>{item.title}</strong></span>
+      <span><span className={styles.meta}>{complete ? "完了" : expanded ? "内容を表示中" : "内容を確認"}・5分{PRACTICE_KIND_LABELS[item.id.split(":").pop() ?? ""] ? <>・<em className={styles.replay}>{PRACTICE_KIND_LABELS[item.id.split(":").pop() ?? ""]}</em></> : null}</span><strong id={headingId}>{item.title}</strong></span>
       <span aria-hidden="true">{expanded ? "−" : "＋"}</span>
     </button>
     <div id={panelId} hidden={!expanded} className={styles.body}>

@@ -49,3 +49,4 @@
   .body { padding-inline: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .card *, .card *::before, .card *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+.replay { font-style: normal; font-weight: 800; color: var(--accent); }

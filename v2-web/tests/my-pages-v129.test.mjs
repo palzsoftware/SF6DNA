@@ -75,3 +75,11 @@ test('V134 regression: the my-pages nav row is confined to the page width (it wi
   assert.match(css, /\.nav \{ display: flex; min-width: 0; max-width: 100%; gap: 6px; overflow-x: auto;/);
   assert.match(tsx, /<nav aria-label="マイ機能" className=\{styles\.navWrap\}>/);
 });
+
+test('V136 15-min practice: the four non-drill items get a kind label that matches their steps (not a blanket replay label); timer, completion and text untouched', () => {
+  const card = readFileSync(new URL('../src/components/daily-training-quality-card.tsx', import.meta.url), 'utf8');
+  for (const label of ["ゲージ管理の実践", "技性能・知識の確認", "癖の確認・改善", "練習の振り返り"]) assert.ok(card.includes(label), label);
+  assert.doesNotMatch(card, /リプレイの確認が必要|REPLAY_FOCUSES/);
+  assert.doesNotMatch(card, /localStorage|fetch\(|supabase/);
+  assert.match(card, /onComplete\(\)/); assert.match(card, /resetTrainingTimer/);
+});
