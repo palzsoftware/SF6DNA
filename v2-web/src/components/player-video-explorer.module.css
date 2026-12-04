@@ -14,3 +14,6 @@
 .facts{margin:0;padding:0;list-style:none;font-size:.78rem;line-height:1.5}
 .facts a{color:var(--accent,#ff6b00)}
 .unconfirmed{margin:0;font-size:.74rem;color:var(--muted,#9da7b3)}
+
+.basis { display: inline-block; margin-right: 6px; padding: 1px 8px; border: 1px solid var(--line-strong, var(--border)); border-radius: 999px; font-size: .72rem; font-weight: 750; }
+.basis[data-basis="official_metadata"] { border-style: dashed; }

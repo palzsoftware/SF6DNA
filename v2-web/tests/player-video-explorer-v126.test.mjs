@@ -80,3 +80,31 @@ test("video list: quick views, freshness line and filters are additive (no exist
   const page = readFileSync(new URL("src/app/videos/page.tsx", root), "utf8").replace(/\r\n/g, "\n");
   assert.ok(page.indexOf("<LatestYouTubeVideos />") < page.indexOf('id="listed-videos"') + 400 && page.indexOf("<LatestYouTubeVideos />") < page.indexOf("<VideoLibrary"), "the 新着 shelf is above the library");
 });
+
+test("official_metadata is its own tier: needs official channel + exact title + opponent name + single-match clip, and is never shown as video-confirmed", () => {
+  const TITLE = "カワノ（ルーク/C/AWAY）vs ときど（JP/C/HOME）「Division F 第2節 Team Match 2 大将戦」【SFL JAPAN 2026】";
+  const om = (o = {}) => F({ youtubeId: "AAAAAAAAAAA", basis: "official_metadata", titleEvidence: TITLE, opponentName: "カワノ", opponentCharacterSlug: "luke", ...o });
+  assert.equal(facts.isAcceptedFact(om()), true);
+  assert.equal(facts.isAcceptedFact(om({ titleEvidence: undefined })), false, "title evidence is mandatory");
+  assert.equal(facts.isAcceptedFact(om({ opponentName: undefined })), false);
+  assert.equal(facts.isAcceptedFact(om({ startSeconds: 120 })), false, "no timestamp is claimed from a title");
+  assert.equal(facts.isAcceptedFact(om({ approval: "PENDING" })), false);
+  assert.equal(facts.BASIS_LABEL.official_metadata.includes("映像は未確認"), true);
+  assert.notEqual(facts.BASIS_LABEL.official_metadata, facts.BASIS_LABEL.video_confirmed);
+  // a video with two facts cannot be explained by its title -> the title-based fact is dropped (long archive / multi-match)
+  assert.equal(facts.matchFactsForPlayer("tokido", [om(), F({ basis: "video_confirmed", opponentCharacterSlug: "ryu" })]).size, 0);
+  assert.equal(facts.matchFactsForPlayer("tokido", [om()]).size, 1);
+  // runtime consistency: official channel + the very same title
+  const official = { ...V("AAAAAAAAAAA", TITLE), channelName: "Capcom Fighters JP" };
+  const third = { ...V("AAAAAAAAAAA", TITLE), channelName: "第三者チャンネル" };
+  const renamed = { ...V("AAAAAAAAAAA", TITLE + "（編集版）"), channelName: "Capcom Fighters JP" };
+  const map = new Map([["AAAAAAAAAAA", [om()]]]);
+  assert.equal(ex.toRows([official], map, ex.youtubeIdOf)[0].facts.length, 1);
+  assert.equal(ex.toRows([third], map, ex.youtubeIdOf)[0].facts.length, 0, "third-party video is never confirmed from its title");
+  assert.equal(ex.toRows([renamed], map, ex.youtubeIdOf)[0].facts.length, 0);
+  // separate filter by tier
+  const rows = ex.toRows([official, V("BBBBBBBBBBB", "映像確認")], new Map([["AAAAAAAAAAA", [om()]], ["BBBBBBBBBBB", [F({ youtubeId: "BBBBBBBBBBB" })]]]), ex.youtubeIdOf);
+  assert.equal(ex.filterRows(rows, { ...ex.EMPTY_CRITERIA, basis: "video_confirmed" }).length, 1);
+  assert.equal(ex.filterRows(rows, { ...ex.EMPTY_CRITERIA, basis: "official_metadata" }).length, 1);
+  assert.equal(ex.facetOptions(rows, {}).basis.length, 2);
+});

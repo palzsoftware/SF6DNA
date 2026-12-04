@@ -3,12 +3,13 @@
  * Auto-fetched YouTube hits are kept separate from registered (curated) DB videos:
  * they are never written back, never linked to characters/players, and never verified.
  */
-export const LATEST_VIDEO_CATEGORIES = ["latest", "pro", "guide"] as const;
+export const LATEST_VIDEO_CATEGORIES = ["latest", "pro", "guide", "ranked"] as const;
 export type LatestVideoCategory = typeof LATEST_VIDEO_CATEGORIES[number];
 export const LATEST_VIDEO_LABELS: Record<LatestVideoCategory | "curated", string> = {
   latest: "最新スト6動画",
   pro: "プロ対戦・大会",
   guide: "攻略・解説",
+  ranked: "ランクマリプレイ",
   curated: "SF6DNA厳選動画",
 };
 /** Fixed queries only: user input never reaches the scheduled fetch. */
@@ -16,12 +17,24 @@ export const LATEST_VIDEO_QUERIES: Record<LatestVideoCategory, string> = {
   latest: "スト6",
   pro: "スト6 大会",
   guide: "スト6 攻略 解説",
+  ranked: "スト6 ランクマ リプレイ",
 };
 export const LATEST_VIDEO_CACHE_SECONDS = 86400;
 export const LATEST_VIDEO_LOOKBACK_DAYS = 30;
 export const LATEST_VIDEO_MAX_PER_CATEGORY = 24;
-/** search.list = 100 units + videos.list = 1 unit; 30 refreshes/day ≈ 3,030 of the 10,000 default quota. */
-export const LATEST_VIDEO_DAILY_FETCH_LIMIT = 30;
+/**
+ * YouTube Data API quota (Google, granular quota system from 2026-06-01; resets at midnight Pacific Time):
+ *  - search.list has its OWN bucket: 100 calls/day, 1 unit per call (an extra result page costs again). This site never pages.
+ *  - every other method (videos.list used for the availability check) shares 10,000 units/day, 1 unit per call.
+ * Plan: 1 refresh per category per day = 4 search.list + 4 videos.list. The per-instance cap allows 2 retries per category (12).
+ * With up to 5 instances that is at most 60 of the 100 search calls, leaving headroom for other use of the same project.
+ * User-typed searches never call the API on Vercel (auto-youtube-videos is local-only), so they take no part of this budget.
+ */
+export const YOUTUBE_SEARCH_BUCKET_PER_DAY = 100;
+export const YOUTUBE_OTHER_BUCKET_UNITS_PER_DAY = 10000;
+export const LATEST_VIDEO_RETRIES_PER_CATEGORY = 2;
+export const LATEST_VIDEO_DAILY_FETCH_LIMIT = LATEST_VIDEO_CATEGORIES.length * (1 + LATEST_VIDEO_RETRIES_PER_CATEGORY);
+export const LATEST_VIDEO_ASSUMED_INSTANCES = 5;
 
 export type LatestVideoHit = {
   videoId: string; title: string; channelTitle: string | null; publishedAt: string;

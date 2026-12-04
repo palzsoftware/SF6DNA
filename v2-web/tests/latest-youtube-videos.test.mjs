@@ -32,7 +32,14 @@ test('quota guard caps daily upstream refreshes and resets per UTC day',()=>{
   let now=Date.parse('2026-11-18T01:00:00Z');const g=core.createQuotaGuard(2,()=>now);
   assert.equal(g.tryConsume(),true);assert.equal(g.tryConsume(),true);assert.equal(g.tryConsume(),false);assert.equal(g.remaining(),0);
   now=Date.parse('2026-11-19T00:00:01Z');assert.equal(g.remaining(),2);assert.equal(g.tryConsume(),true);
-  assert.ok(core.LATEST_VIDEO_DAILY_FETCH_LIMIT*101<10000);
+  // 2026-06-01 granular quota: search.list = own bucket of 100 calls/day (1 unit each); everything else shares 10,000 units/day.
+  assert.equal(core.YOUTUBE_SEARCH_BUCKET_PER_DAY,100);
+  assert.equal(core.LATEST_VIDEO_CATEGORIES.length,4);
+  const planned=core.LATEST_VIDEO_CATEGORIES.length;               // 1 refresh per category per day
+  assert.ok(planned<=core.LATEST_VIDEO_DAILY_FETCH_LIMIT);
+  assert.ok(core.LATEST_VIDEO_DAILY_FETCH_LIMIT*core.LATEST_VIDEO_ASSUMED_INSTANCES<=core.YOUTUBE_SEARCH_BUCKET_PER_DAY*0.6,'worst case stays under 60% of the search bucket');
+  assert.ok(core.LATEST_VIDEO_DAILY_FETCH_LIMIT*2<core.YOUTUBE_OTHER_BUCKET_UNITS_PER_DAY);
+  assert.doesNotMatch(read('lib/latest-youtube-core.ts'),/100 units|3,030/,'the old 101-unit calculation is gone');
 });
 test('YouTube ID extraction accepts only YouTube hosts',()=>{
   assert.equal(core.youtubeIdFromUrl('https://www.youtube.com/watch?v=DCxaiOe37QE'),'DCxaiOe37QE');
@@ -67,16 +74,16 @@ test('shelves keep auto-fetched and registered videos separate',async()=>withEnv
   const calls=[];
   const lib=server({search:async(q,n,o)=>{calls.push([q,o.order]);return [row('aaaaaaaaaaa','2026-11-10T00:00:00Z'),row('rrrrrrrrrrr','2026-11-11T00:00:00Z')];},videos:async()=>registered});
   const shelves=await lib.getLatestVideoShelves();
-  assert.deepEqual(shelves.map(s=>s.category),['latest','pro','guide','curated']);
+  assert.deepEqual(shelves.map(s=>s.category),['latest','pro','guide','ranked','curated']);
   assert.deepEqual(shelves[0].items.map(h=>h.videoId),['aaaaaaaaaaa']);
-  assert.deepEqual(shelves[3].items.map(h=>h.videoId),['rrrrrrrrrrr']);
-  assert.ok(calls.every(([,order])=>order==='date'));assert.equal(calls.length,3);
+  assert.deepEqual(shelves[4].items.map(h=>h.videoId),['rrrrrrrrrrr']);
+  assert.ok(calls.every(([,order])=>order==='date'));assert.equal(calls.length,4);
 }));
 test('API failure falls back to registered videos; disabled renders nothing',async()=>{
   await withEnv({SF6DNA_LATEST_VIDEO_ENABLED:'1',YOUTUBE_DATA_API_KEY:'k',VERCEL_ENV:'preview'},async()=>{
     const lib=server({search:async()=>{throw Error('YOUTUBE_UPSTREAM_ERROR');},videos:async()=>registered});
     const shelves=await lib.getLatestVideoShelves();
-    assert.ok(shelves.slice(0,3).every(s=>s.state==='FALLBACK'&&s.items[0].videoId==='rrrrrrrrrrr'));
+    assert.ok(shelves.slice(0,4).every(s=>s.state==='FALLBACK'&&s.items[0].videoId==='rrrrrrrrrrr'));
     const view=makeSourceLoader({'@/lib/latest-youtube-videos':{getLatestVideoShelves:async()=>shelves}})('components/latest-youtube-videos.tsx');
     const html=renderToStaticMarkup(React.createElement(view.LatestVideoShelfView,{shelf:shelves[0]}));
     assert.match(html,/新着動画を取得できなかったため、SF6DNA掲載動画を表示しています/);
@@ -131,7 +138,7 @@ test('Production slot shows reference cards only with the switch; DB strategy st
 test('without an API key the shelves fall back to registered videos without calling YouTube',async()=>withEnv({SF6DNA_LATEST_VIDEO_ENABLED:'1',YOUTUBE_DATA_API_KEY:'',VERCEL_ENV:'preview'},async()=>{
   const lib=server({search:async()=>{throw Error('must not call');},videos:async()=>registered});
   const shelves=await lib.getLatestVideoShelves();
-  assert.ok(shelves.slice(0,3).every(s=>s.state==='FALLBACK'));assert.equal(shelves[3].state,'RESULTS');
+  assert.ok(shelves.slice(0,4).every(s=>s.state==='FALLBACK'));assert.equal(shelves[4].state,'RESULTS');
   const none=server({search:async()=>{throw Error('must not call');},videos:async()=>({state:'SUCCESS_EMPTY',items:[]})});
   assert.ok((await none.getLatestVideoShelves()).slice(0,3).every(s=>s.state==='UNAVAILABLE'));
 }));
