@@ -95,20 +95,25 @@ export default async function CharacterPage({
     return <CharacterUnifiedPage copy={getCharacterCopy(slug)} {...local} strategyMoveLinks={strategyMoveLinks} strategyReviewDescriptions={await getWs5StrategyReviewDescriptions(admission)} reviewedStrategyCards={await getWs5ReviewedStrategyCards(slug, admission)} playerDirectoryUrl={reviewPlayerDirectoryUrl(local.character.slug)} />;
   }
 
+  // Only the selected tab's data is fetched: each skipped lookup is a separate DB round trip.
+  const activeTab = normalizeCharacterTab(query.tab);
+  const needPlayers = activeTab === "players";
+  const needVideos = activeTab === "videos";
+  const needMoveMedia = activeTab === "moves";
   const [relatedPlayers, relatedVideos] = await Promise.all([
-    listCharacterSectionItems(character.id, "players"),
-    listCharacterSectionItems(character.id, "videos"),
+    needPlayers ? listCharacterSectionItems(character.id, "players") : Promise.resolve([]),
+    needVideos ? listCharacterSectionItems(character.id, "videos") : Promise.resolve([]),
   ]);
   const production = process.env.VERCEL_ENV === "production";
   const data = await resolveCharacterDetailData(character.id, character.slug, previewToken);
   const [allVideos, moveMedia] = await Promise.all([
-    listVideos({ characterId: character.id }),
-    production ? Promise.resolve([]) : getDevicePreviewMoveMotionMedia(character.id, previewToken),
+    needVideos ? listVideos({ characterId: character.id }) : Promise.resolve([]),
+    production ? Promise.resolve([]) : needMoveMedia ? getDevicePreviewMoveMotionMedia(character.id, previewToken) : Promise.resolve([]),
   ]);
   const bundle = data.bundle ? { ...data.bundle } : null;
   if (bundle) {
     const mediaByMove = new Map(moveMedia.map(media => [media.moveId, media]));
-    const confirmed = production ? new Map() : await getReleaseConfirmedMedia(character.slug, bundle.moves);
+    const confirmed = production ? new Map() : needMoveMedia ? await getReleaseConfirmedMedia(character.slug, bundle.moves) : new Map();
     const generatedCandidate = data.source === "fixture" &&
       ["c-viper", "elena", "sagat"].includes(character.slug);
     bundle.moves = bundle.moves.map(original => {
@@ -161,7 +166,7 @@ export default async function CharacterPage({
   let registeredEnvironment = "";
   try { registeredEnvironment = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname.split(".")[0]; } catch { /* unknown: nothing registered */ }
   const registeredGroups = characterRegisteredVideoGroups(character.slug, registeredEnvironment, registeredVideoPreview, videos.map(video => video.url));
-  return <CharacterUnifiedPage copy={getCharacterCopy(slug)} tab={normalizeCharacterTab(query.tab)} registeredVideoCount={registeredGroups.guide.length + registeredGroups.match.length} automaticVideos={<><CharacterRegisteredVideos characterSlug={character.slug} environment={registeredEnvironment} preview={registeredVideoPreview} listedUrls={videos.map(video => video.url)} /><Suspense fallback={<AutoVideoLoading />}><AutoYouTubeVideos names={[character.name]} englishNames={[character.nameEn || character.name]} /></Suspense></>} character={character} bundle={finalBundle} players={players} videos={videos}
+  return <CharacterUnifiedPage copy={getCharacterCopy(slug)} tab={activeTab} registeredVideoCount={registeredGroups.guide.length + registeredGroups.match.length} automaticVideos={<><CharacterRegisteredVideos characterSlug={character.slug} environment={registeredEnvironment} preview={registeredVideoPreview} listedUrls={videos.map(video => video.url)} /><Suspense fallback={<AutoVideoLoading />}><AutoYouTubeVideos names={[character.name]} englishNames={[character.nameEn || character.name]} /></Suspense></>} character={character} bundle={finalBundle} players={players} videos={videos}
     moveEvidence={combinedMoveEvidence}
     strategyMoveLinks={strategyMoveLinks} strategyReviewDescriptions={await getWs5StrategyReviewDescriptions(admission)} reviewedStrategyCards={await getWs5ReviewedStrategyCards(slug, admission)}
     playerDirectoryUrl={review ? reviewPlayerDirectoryUrl(character.slug) : undefined}
