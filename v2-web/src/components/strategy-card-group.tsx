@@ -42,7 +42,7 @@ export function StrategyCardGroup({ kind, title, routes: children, references = 
     const matches = children.filter(child => (Object.entries(next) as [AxisKey, string][]).every(([a, v]) => !v || childMatches(child, a, v)));
     if (matches.length && !matches.some(child => child.id === selected)) choose(matches[0].id);
   };
-  const refs = references[current.id] ?? [];
+  const refs = (references[current.id] ?? []).filter(video => /^https:\/\//i.test(video.url));
   const collectionKind = "combo" as const;
 
   return <section className={styles.group} data-strategy-group={groupId} data-strategy-group-kind={kind} data-route-count={children.length}>

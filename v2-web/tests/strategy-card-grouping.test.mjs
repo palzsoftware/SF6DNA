@@ -88,3 +88,19 @@ test("SSR: Luke counter slot renders one parent with a 弱/中/強 radio switch,
     assert.doesNotMatch(single, /role="radiogroup"/, "a single-route card shows no switcher");
   } finally { for (const k of Object.keys(process.env)) if (!(k in env)) delete process.env[k]; Object.assign(process.env, env); }
 });
+
+test("SSR (synthetic data): reference video cards render only for the selected child, open safely, and drop non-https links", () => {
+  const { StrategyCardGroup } = makeSourceLoader({ "server-only": {} })("components/strategy-card-group.tsx");
+  const traits = { strength: "弱" };
+  const routes = ["a", "b"].map(id => ({ id: `syn:${id}`, label: id, traits, node: React.createElement("p", null, `panel-${id}`) }));
+  const refs = { "syn:a": [
+    { id: "v1", title: "合成動画A", channel: "合成ch", url: "https://www.youtube.com/watch?v=SYNTHETIC1", timestamp: "0:30" },
+    { id: "v2", title: "危険リンク", url: "javascript:alert(1)" },
+  ], "syn:b": [{ id: "v3", title: "合成動画B", url: "https://www.youtube.com/watch?v=SYNTHETIC2" }] };
+  const html = renderToStaticMarkup(React.createElement(StrategyCardGroup, { kind: "counter", title: "合成親", routes, references: refs }));
+  assert.match(html, /aria-label="参考動画"/);
+  assert.match(html, /合成動画A/);
+  assert.doesNotMatch(html, /合成動画B/, "references follow the selected child only");
+  assert.doesNotMatch(html, /javascript:|危険リンク/);
+  assert.match(html, /<a href="https:\/\/www\.youtube\.com\/watch\?v=SYNTHETIC1" target="_blank" rel="noopener noreferrer"/);
+});
