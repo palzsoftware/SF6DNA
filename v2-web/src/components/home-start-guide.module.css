@@ -4,7 +4,7 @@
 .bubble::after { content: ""; position: absolute; left: 28px; bottom: -9px; width: 16px; height: 16px; border-right: 1px solid var(--accent); border-bottom: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); transform: rotate(45deg); }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .step { position: relative; display: grid; align-content: start; gap: 6px; min-width: 0; padding: 14px 14px 14px 52px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); counter-increment: step; }
-.step::before { content: counter(step); position: absolute; left: 14px; top: 14px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--bg, #fff); font-weight: 900; }
+.step::before { content: counter(step); position: absolute; left: 14px; top: 14px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-contrast, #fff); font-weight: 900; }
 .step h3 { margin: 0; font-size: 1rem; }
 .step p { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.6; }
 .step a { justify-self: start; font-size: .9rem; font-weight: 800; }
