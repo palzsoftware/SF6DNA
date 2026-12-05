@@ -5,12 +5,13 @@
  */
 export const LATEST_VIDEO_CATEGORIES = ["latest", "pro", "guide", "ranked"] as const;
 export type LatestVideoCategory = typeof LATEST_VIDEO_CATEGORIES[number];
-export const LATEST_VIDEO_LABELS: Record<LatestVideoCategory | "curated", string> = {
+export const LATEST_VIDEO_LABELS: Record<LatestVideoCategory | "curated" | "channels", string> = {
   latest: "最新スト6動画",
   pro: "プロ対戦・大会",
   guide: "攻略・解説",
   ranked: "ランクマリプレイ",
   curated: "SF6DNA厳選動画",
+  channels: "公式・厳選チャンネルの新着",
 };
 /** Fixed queries only: user input never reaches the scheduled fetch. */
 export const LATEST_VIDEO_QUERIES: Record<LatestVideoCategory, string> = {
@@ -41,7 +42,7 @@ export type LatestVideoHit = {
   watchUrl: string; thumbnailUrl: string;
 };
 export type LatestVideoState = "RESULTS" | "EMPTY" | "FALLBACK" | "UNAVAILABLE" | "ERROR";
-export type LatestVideoShelf = { category: LatestVideoCategory | "curated"; label: string; state: LatestVideoState; items: LatestVideoHit[]; /** Epoch ms of the last successful YouTube fetch behind this shelf (RESULTS/EMPTY only). */ fetchedAt?: number | null };
+export type LatestVideoShelf = { category: LatestVideoCategory | "curated" | "channels"; label: string; state: LatestVideoState; items: LatestVideoHit[]; /** Epoch ms of the last successful YouTube fetch behind this shelf (RESULTS/EMPTY only). */ fetchedAt?: number | null };
 
 const ID = /^[A-Za-z0-9_-]{11}$/;
 

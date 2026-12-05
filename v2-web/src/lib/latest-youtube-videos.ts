@@ -2,6 +2,8 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { searchYouTubeResearch } from "@/lib/youtube-research";
 import { listVideosResult } from "@/lib/event-media";
+import curatedChannelData from "@/data/curated-channels.json";
+import { adoptedChannels, curatedChannelShelfEnabled, mergeChannelHits, parsePlaylistItems, playlistItemsUrl } from "@/lib/curated-channels-core";
 import {
   LATEST_VIDEO_CACHE_SECONDS, LATEST_VIDEO_CATEGORIES, LATEST_VIDEO_LABELS, LATEST_VIDEO_MAX_PER_CATEGORY, LATEST_VIDEO_QUERIES,
   createQuotaGuard, latestVideoEnabled, normalizeLatestHits, publishedAfter, youtubeIdFromUrl,
@@ -21,6 +23,22 @@ async function fetchCategory(category: LatestVideoCategory): Promise<{ fetchedAt
   } catch (error) { quota.noteFailure(); throw error; }
   return { fetchedAt: Date.now(), items: normalizeLatestHits(rows) };
 }
+async function fetchChannels(): Promise<{ fetchedAt: number; items: LatestVideoHit[] }> {
+  const key = process.env.YOUTUBE_DATA_API_KEY?.trim();
+  if (!key) throw new Error("NO_API_KEY");
+  if (!quota.tryConsume()) throw new Error("LATEST_VIDEO_QUOTA_EXHAUSTED");
+  try {
+    const groups = await Promise.all(adoptedChannels(curatedChannelData).map(async (channel) => {
+      const url = playlistItemsUrl(channel.channelId);
+      if (!url) return [];
+      const res = await fetch(`${url}&key=${encodeURIComponent(key)}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`CHANNEL_FETCH_${res.status}`);
+      return parsePlaylistItems(await res.json(), channel.channelId);
+    }));
+    return { fetchedAt: Date.now(), items: mergeChannelHits(groups) };
+  } catch (error) { quota.noteFailure(); throw error; }
+}
+const cachedChannels = unstable_cache(fetchChannels, ["sf6dna-curated-channels-v1"], { revalidate: LATEST_VIDEO_CACHE_SECONDS, tags: [LATEST_VIDEO_CACHE_TAG] });
 const cachedCategory = unstable_cache(fetchCategory, ["sf6dna-latest-youtube-v1"], { revalidate: LATEST_VIDEO_CACHE_SECONDS, tags: [LATEST_VIDEO_CACHE_TAG] });
 
 /** Registered DB videos (curated), newest first. Never mixed with auto-fetched hits. */
@@ -50,6 +68,11 @@ export async function getLatestVideoShelves(): Promise<LatestVideoShelf[] | null
       return { category, label, state: items.length ? "RESULTS" : "EMPTY", items, fetchedAt: result.fetchedAt };
     } catch { return fallback(); }
   }));
+  if (curatedChannelShelfEnabled(process.env) && configured) {
+    // Off by default. Allowlisted (adopted) channels only; registered videos are excluded to keep shelves separate.
+    const channelShelf: LatestVideoShelf = await cachedChannels().then((r) => { const items = r.items.filter((hit) => !curatedIds.has(hit.videoId)); return { category: "channels" as const, label: LATEST_VIDEO_LABELS.channels, state: items.length ? "RESULTS" as const : "EMPTY" as const, items, fetchedAt: r.fetchedAt }; }).catch(() => ({ category: "channels" as const, label: LATEST_VIDEO_LABELS.channels, state: "ERROR" as const, items: [] }));
+    shelves.push(channelShelf);
+  }
   shelves.push({ category: "curated", label: LATEST_VIDEO_LABELS.curated, state: curated === null ? "ERROR" : curated.length ? "RESULTS" : "EMPTY", items: curated ?? [] });
   return shelves;
 }

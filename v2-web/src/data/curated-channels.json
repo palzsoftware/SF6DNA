@@ -1,0 +1,9 @@
+{
+  "generated": "2026-12-05",
+  "note": "チャンネル承認は取得元の承認であり、動画の掲載承認とは別。adoptedのみ取得対象。A/B/HOLDは含めない（個別のchannelIdと運営者根拠の確認後に本人承認で追加）。",
+  "channels": [
+    { "channelId": "UCu2Fxqf37DAZ0ZhIsd1FZwA", "name": "Capcom Fighters JP", "tier": "S", "status": "adopted" },
+    { "channelId": "UCPGuorlvarThSlwJpyTHOmQ", "name": "Capcom Fighters", "tier": "S", "status": "adopted" },
+    { "channelId": "UCVg9nCmmfIyP4QcGOnZZ9Qg", "name": "Street Fighter", "tier": "S", "status": "adopted" }
+  ]
+}
