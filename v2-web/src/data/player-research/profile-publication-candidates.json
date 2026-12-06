@@ -1,0 +1,1634 @@
+[
+ {
+  "playerSlug": "ryukichi",
+  "displayName": "りゅうきち",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "広島県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/ryukichi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "KADOKAWA FAV gaming",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "舞・ケン",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/ryukichi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "sako",
+  "displayName": "sako",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "鹿児島県生まれ大阪府育ち",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/sako/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "KADOKAWA FAV gaming",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "エレナ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/sako/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "fujimura",
+  "displayName": "藤村",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "香川県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/fujimura/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "KADOKAWA FAV gaming",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "C.ヴァイパー・舞",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/fujimura/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "moke",
+  "displayName": "もけ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "大阪府",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/moke/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "KADOKAWA FAV gaming",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "春麗・舞",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/moke/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "dogura",
+  "displayName": "どぐら",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "奈良県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/dogura/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Crazy Raccoon",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "エレナ・ベガ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/dogura/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "bonchan",
+  "displayName": "ボンちゃん",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "東京都",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/bonchan/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Crazy Raccoon",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "サガット・豪鬼",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/bonchan/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "kazunoko",
+  "displayName": "かずのこ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "埼玉県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/kazunoko/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Crazy Raccoon",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "C.ヴァイパー・キャミィ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/kazunoko/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "shuto",
+  "displayName": "Shuto",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "福島県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/shuto/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Crazy Raccoon",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "リュウ・豪鬼・ベガ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/shuto/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "cosa",
+  "displayName": "cosa",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "北海道",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/cosa/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Saishunkan Sol 熊本",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "豪鬼・ケン",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/cosa/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "machabo",
+  "displayName": "まちゃぼー",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "埼玉県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/machabo/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Saishunkan Sol 熊本",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "リュウ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/machabo/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "kobayan",
+  "displayName": "こばやん",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "栃木県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/kobayan/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Saishunkan Sol 熊本",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ザンギエフ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/kobayan/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "kincho-terry",
+  "displayName": "きんちょ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "愛媛県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/kincho-terry/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Saishunkan Sol 熊本",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "テリー",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/kincho-terry/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "momochi",
+  "displayName": "ももち",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "愛媛県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/momochi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "ZETA DIVISION Geekly",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "エド",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/momochi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "higuchi",
+  "displayName": "ひぐち",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "群馬県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/higuchi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "ZETA DIVISION Geekly",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ガイル",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/higuchi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "yamaguchi",
+  "displayName": "ヤマグチ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "神奈川県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/yamaguchi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "ZETA DIVISION Geekly",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "舞",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/yamaguchi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "menard",
+  "displayName": "MenaRD",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "ドミニカ共和国",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/menard/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "ZETA DIVISION Geekly（所属組織はWeibo Gaming。SFLはZETA DIVISIONへレンタル）",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ブランカ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/menard/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "acqua",
+  "displayName": "ACQUA",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "千葉県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/acqua/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "広島 TEAM iXA",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "JP・ブランカ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/acqua/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "hibiki",
+  "displayName": "ひびき",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "東京都",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/hibiki/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "広島 TEAM iXA",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "リリー",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/hibiki/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "akira-cammy",
+  "displayName": "あきら",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "広島県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/akira-cammy/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "広島 TEAM iXA",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "キャミィ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/akira-cammy/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "takepi",
+  "displayName": "takepi",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "広島県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/takepi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "広島 TEAM iXA",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "JP",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/takepi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "yanai",
+  "displayName": "ヤナイ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "福島県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/yanai/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "FUKUSHIMA IBUSHIGIN",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "サガット・ベガ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/yanai/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "johnny",
+  "displayName": "ジョニィ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "宮城県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/johnny/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "FUKUSHIMA IBUSHIGIN",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "エレナ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/johnny/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "torimeshi",
+  "displayName": "鶏めし",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "福島県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/torimeshi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "FUKUSHIMA IBUSHIGIN",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ダルシム",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/torimeshi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "2bassa",
+  "displayName": "2BASSA",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "福島県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/2bassa/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "FUKUSHIMA IBUSHIGIN",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ジュリ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/2bassa/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "tokido",
+  "displayName": "ときど",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "沖縄県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/tokido/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "VARREL",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "JP",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/tokido/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "mago",
+  "displayName": "マゴ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "神奈川県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/mago/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "VARREL",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "舞",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/mago/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "mizuha",
+  "displayName": "水派",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "神奈川県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/mizuha/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "VARREL",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "サガット・キャミィ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/mizuha/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "wabiichi",
+  "displayName": "わびいち",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "大阪府",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/wabiichi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "VARREL",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "テリー・リュウ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/wabiichi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "gachikun",
+  "displayName": "ガチくん",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "広島県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/gachikun/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Good 8 Squad",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ラシード",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/gachikun/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "kawano",
+  "displayName": "カワノ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "熊本県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/kawano/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Good 8 Squad",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "豪鬼",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/kawano/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "pugera",
+  "displayName": "ぷげら",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "福岡県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/pugera/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Good 8 Squad",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ジュリ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/pugera/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "sahara-ed",
+  "displayName": "さはら",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "愛知県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/sahara-ed/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "Good 8 Squad",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "エド",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/sahara-ed/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "itabashi-zangief",
+  "displayName": "板橋ザンギエフ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "東京都",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/itabashi-zangief/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "DetonatioN FocusMe",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ザンギエフ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/itabashi-zangief/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "keib",
+  "displayName": "KEI.B",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "愛知県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/keib/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "DetonatioN FocusMe",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "舞",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/keib/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "nauman",
+  "displayName": "ナウマン",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "東京都",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/nauman/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "DetonatioN FocusMe",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "舞・ケン",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/nauman/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "john-takeuchi",
+  "displayName": "竹内ジョン",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "東京都",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/john-takeuchi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "DetonatioN FocusMe",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ラシード・ジェイミー",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/john-takeuchi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "seiya",
+  "displayName": "Seiya",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "北海道",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/seiya/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "名古屋NTPOJA",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "春麗",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/seiya/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "raoyamu",
+  "displayName": "らおやむ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "奈良県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/raoyamu/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "名古屋NTPOJA",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ベガ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/raoyamu/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "otani",
+  "displayName": "大谷",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "富山県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/otani/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "名古屋NTPOJA",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "テリー・ケン",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/otani/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "mocchi",
+  "displayName": "もっちー",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "愛知県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/mocchi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "名古屋NTPOJA",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "豪鬼",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/mocchi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "daigo",
+  "displayName": "ウメハラ",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "青森県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/daigo/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "REJECT",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "豪鬼",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/daigo/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "fuudo",
+  "displayName": "ふ～ど",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "千葉県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/fuudo/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "REJECT",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "エド・ディージェイ・ダルシム・C.ヴァイパー",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/fuudo/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "yas",
+  "displayName": "YAS",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "東京都",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/yas/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "REJECT",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "リュウ・ヤスミン",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/yas/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "hinao",
+  "displayName": "ひなお",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "和歌山県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/hinao/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "REJECT",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "リュウ・サガット",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/hinao/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "takagi",
+  "displayName": "高木",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "東京都",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/takagi/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "RIDDLE ORDER",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ブランカ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/takagi/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "adelie",
+  "displayName": "あでりい",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "北海道",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/adelie/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "RIDDLE ORDER",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "エド",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/adelie/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "jr",
+  "displayName": "Jr.",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "福岡県",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/jr/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "RIDDLE ORDER",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "ザンギエフ",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/jr/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ },
+ {
+  "playerSlug": "hikaru-aki",
+  "displayName": "ひかる",
+  "approval": "PENDING",
+  "proposedPublic": {
+   "hometown": {
+    "value": "京都府",
+    "sourceField": "hometown",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/hikaru-aki/"
+   },
+   "country": {
+    "value": "日本",
+    "basis": "出身地が日本の都道府県のため（国籍ではない）"
+   },
+   "sflTeam": {
+    "value": "RIDDLE ORDER",
+    "sourceField": "sflTeam",
+    "sourceUrl": "https://saiganak.com/event/sfl-japan-2026-opening-date-division-announcement/amp/"
+   },
+   "sflRegisteredCharacters": {
+    "value": "A.K.I.",
+    "label": "開幕前の公式登録キャラ（現在のメイン・サブとは別）",
+    "sourceField": "sflRegisteredCharacters",
+    "sourceUrl": "https://sf.esports.capcom.com/sfl2026/player/hikaru-aki/"
+   }
+  },
+  "hold": {
+   "currentMainCharacter": "未確認（公式データに現在のメイン・サブの判定がない）",
+   "pastCharactersWiki": "HOLD(非公開)",
+   "perMatchCharacters": "HOLD(研究候補)",
+   "nationality": "未確認",
+   "activityRegion": "未確認"
+  }
+ }
+]
