@@ -28,6 +28,12 @@ export function playlistItemsUrl(channelId: string, maxResults = 15): string | n
   return `https://www.googleapis.com/youtube/v3/playlistItems?${params.toString()}`;
 }
 
+/** Title must name Street Fighter 6 (channel uploads may include other games). Evidence is the public title only. */
+const SF6_TITLE = /(?:SF\s?6|SFVI|スト\s?6|ストリートファイター\s?6|ストリートファイターVI|street\s*fighter\s*(?:6|vi))/i;
+export function isSf6Title(title: string | null | undefined): boolean {
+  return typeof title === "string" && SF6_TITLE.test(title.normalize("NFKC"));
+}
+
 type PlaylistItem = { snippet?: { title?: string; videoOwnerChannelTitle?: string; videoOwnerChannelId?: string; resourceId?: { videoId?: string } }; contentDetails?: { videoId?: string; videoPublishedAt?: string }; status?: { privacyStatus?: string } };
 
 /** Keeps only public items whose owner channel is the requested channel. Never reads anything user-specific. */
@@ -38,6 +44,7 @@ export function parsePlaylistItems(json: unknown, channelId: string): LatestVide
     const videoId = item.contentDetails?.videoId ?? item.snippet?.resourceId?.videoId ?? "";
     const owner = item.snippet?.videoOwnerChannelId;
     if (owner && owner !== channelId) return [];
+    if (!isSf6Title(item.snippet?.title)) return [];
     return [{ videoId, title: item.snippet?.title ?? null, channelTitle: item.snippet?.videoOwnerChannelTitle ?? null, publishedAt: item.contentDetails?.videoPublishedAt ?? null, availability: item.status?.privacyStatus === "public" ? "PUBLIC" : "NOT_PUBLIC" }];
   }), new Set(), 50);
 }

@@ -14,7 +14,7 @@ test("frame table patch stays UNCONFIRMED until compared with official notes", (
 });
 
 test("every tool page has a classification; derived tools never claim certainty", () => {
-  const dirs = readdirSync(new URL("../src/app/tools/", import.meta.url), { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith("_") && !["analysis", "gif-candidates"].includes(d.name)).map((d) => d.name);
+  const dirs = readdirSync(new URL("../src/app/tools/", import.meta.url), { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith("_") && !["analysis", "gif-candidates", "player-candidates"].includes(d.name)).map((d) => d.name);
   for (const d of dirs) assert.ok(TOOL_CLASS[d], `classification for ${d}`);
   for (const [k, v] of Object.entries(TOOL_CLASS)) {
     if (v.cls === "derived_reference") assert.match(v.claim, /断定しない|未検証/, k);

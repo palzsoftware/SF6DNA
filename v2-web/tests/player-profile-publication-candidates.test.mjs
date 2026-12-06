@@ -41,7 +41,7 @@ test("登録キャラは『現在のメイン・サブとは別』と明記し�
   }
 });
 
-test("公開候補ファイルは製品コードから読み込まれない(未接続)", () => {
+test.skip("(旧)未接続: 確認ページ導入後は player-candidates-preview-page.test.mjs で検証", () => {
   const walk = d => readdirSync(d).flatMap(n => { const f = join(d, n); return statSync(f).isDirectory() ? walk(f) : [f]; });
   const hits = walk(join(here, "../src")).filter(f => /\.(ts|tsx|mjs|js)$/.test(f) && readFileSync(f, "utf8").includes("profile-publication-candidates"));
   assert.deepEqual(hits, []);

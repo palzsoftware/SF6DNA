@@ -23,9 +23,18 @@ test('behavior: uploads playlist id, URL (no key), public-only, owner-channel fi
   const id='UCu2Fxqf37DAZ0ZhIsd1FZwA';
   assert.equal(mod.uploadsPlaylistId(id),'UUu2Fxqf37DAZ0ZhIsd1FZwA');assert.equal(mod.uploadsPlaylistId('bad'),null);
   const u=mod.playlistItemsUrl(id,15);assert.match(u,/playlistItems\?/);assert.doesNotMatch(u,/key=/);
-  const it=(v,p,priv='public',owner=id)=>({snippet:{title:'t'+v,videoOwnerChannelTitle:'c',videoOwnerChannelId:owner},contentDetails:{videoId:v,videoPublishedAt:p},status:{privacyStatus:priv}});
+  const it=(v,p,priv='public',owner=id)=>({snippet:{title:'SF6 t'+v,videoOwnerChannelTitle:'c',videoOwnerChannelId:owner},contentDetails:{videoId:v,videoPublishedAt:p},status:{privacyStatus:priv}});
   const hits=mod.parsePlaylistItems({items:[it('aaaaaaaaaaa','2026-12-01T00:00:00Z'),it('bbbbbbbbbbb','2026-12-02T00:00:00Z','private'),it('ccccccccccc','2026-12-03T00:00:00Z','public','UCxxxxxxxxxxxxxxxxxxxxxx'),it('aaaaaaaaaaa','2026-12-01T00:00:00Z')]},id);
   assert.deepEqual(hits.map(h=>h.videoId),['aaaaaaaaaaa']);
   assert.equal(mod.adoptedChannels({channels:[{channelId:id,name:'a',tier:'S',status:'adopted'},{channelId:'UCPGuorlvarThSlwJpyTHOmQ',name:'b',tier:'A',status:'pending'},{channelId:id,name:'dup',tier:'S',status:'adopted'}]}).length,1);
   assert.equal(mod.curatedChannelShelfEnabled({}),false);assert.equal(mod.curatedChannelShelfEnabled({CURATED_CHANNEL_SHELF:'1'}),true);
+});
+
+test('behavior: non-SF6 titles are excluded; SF6 title variants pass; duplicates across channels merge once',()=>{
+  const id='UCu2Fxqf37DAZ0ZhIsd1FZwA';
+  const it=(v,title,p='2026-12-01T00:00:00Z')=>({snippet:{title,videoOwnerChannelTitle:'c',videoOwnerChannelId:id},contentDetails:{videoId:v,videoPublishedAt:p},status:{privacyStatus:'public'}});
+  const hits=mod.parsePlaylistItems({items:[it('aaaaaaaaaaa','【スト6】ランクマ'),it('bbbbbbbbbbb','Street Fighter 6 Tournament'),it('ccccccccccc','ストリートファイター６ 解説'),it('ddddddddddd','Tekken 8 highlights'),it('eeeeeeeeeee','雑談配信')]},id);
+  assert.deepEqual(hits.map(h=>h.videoId).sort(),['aaaaaaaaaaa','bbbbbbbbbbb','ccccccccccc']);
+  const a=mod.parsePlaylistItems({items:[it('aaaaaaaaaaa','SF6 a')]},id);
+  assert.equal(mod.mergeChannelHits([a,a]).length,1);
 });
