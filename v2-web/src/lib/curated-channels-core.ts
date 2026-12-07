@@ -49,6 +49,12 @@ export function isAllowedTitle(title: string | null | undefined, kind: ChannelKi
   return kind === "official" && OFFICIAL_EVENT_TITLE.test(t);
 }
 
+/** SF6 launched 2023-06-02. A named-event title with no SF6 wording (e.g. "Street Fighter League", "World Warrior") published earlier belongs to an older game. */
+export const SF6_RELEASE_MS = Date.parse("2023-06-02T00:00:00Z");
+export function isEventOnlyTitle(title: string | null | undefined): boolean {
+  return typeof title === "string" && !SF6_TITLE.test(title.normalize("NFKC"));
+}
+
 type PlaylistItem = { snippet?: { title?: string; videoOwnerChannelTitle?: string; videoOwnerChannelId?: string; resourceId?: { videoId?: string } }; contentDetails?: { videoId?: string; videoPublishedAt?: string }; status?: { privacyStatus?: string } };
 
 /** Keeps only public items whose owner channel is the requested channel. Never reads anything user-specific. */
@@ -60,6 +66,8 @@ export function parsePlaylistItems(json: unknown, channelId: string, kind: Chann
     const owner = item.snippet?.videoOwnerChannelId;
     if (owner && owner !== channelId) return [];
     if (!isAllowedTitle(item.snippet?.title, kind)) return [];
+    // Event-only titles (no SF6 wording) must be dated on/after the SF6 launch; missing or invalid dates fail closed.
+    if (isEventOnlyTitle(item.snippet?.title) && !(Date.parse(item.contentDetails?.videoPublishedAt ?? "") >= SF6_RELEASE_MS)) return [];
     return [{ videoId, title: item.snippet?.title ?? null, channelTitle: item.snippet?.videoOwnerChannelTitle ?? null, publishedAt: item.contentDetails?.videoPublishedAt ?? null, availability: item.status?.privacyStatus === "public" ? "PUBLIC" : "NOT_PUBLIC" }];
   }), new Set(), 50);
 }

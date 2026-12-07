@@ -58,3 +58,13 @@ test('9-channel integration candidates file exists but is not loaded by the app'
   const lib=readFileSync(new URL('../src/lib/latest-youtube-videos.ts',import.meta.url),'utf8');
   assert.doesNotMatch(lib,/candidates-20261207/);
 });
+test('pre-SF6 event videos are blocked: event-only titles need a date on/after 2023-06-02, invalid dates fail closed',()=>{
+  const id='UCu2Fxqf37DAZ0ZhIsd1FZwA';
+  const it=(v,title,p)=>({snippet:{title,videoOwnerChannelTitle:'c',videoOwnerChannelId:id},contentDetails:{videoId:v,videoPublishedAt:p},status:{privacyStatus:'public'}});
+  const json={items:[
+    it('aaaaaaaaaaa','Street Fighter League Pro-US Season 2 Week 1','2021-03-01T00:00:00Z'),
+    it('bbbbbbbbbbb','Street Fighter League JAPAN 2026 Division S','2026-12-01T00:00:00Z'),
+    it('ccccccccccc','World Warrior Finals','not-a-date'),
+    it('ddddddddddd','Street Fighter 6 Reveal Trailer','2022-02-01T00:00:00Z')]};
+  assert.deepEqual(mod.parsePlaylistItems(json,id,'official').map(h=>h.videoId).sort(),['bbbbbbbbbbb','ddddddddddd']);
+});
