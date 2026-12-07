@@ -12,11 +12,13 @@ type Candidate = {
   proposedPublic: { hometown: { value: string }; sflTeam: { value: string }; sflRegisteredCharacters: { value: string } };
 };
 const NAME_ALIASES: Record<string, string> = { 舞: "mai" };
+/** The character table (and character pages) use "dee-jay"; the WS5 names file keys it "deejay". Players must link to the table slug. */
+const DB_SLUG: Record<string, string> = { deejay: "dee-jay" };
 
 export function characterSlugFromName(name: string, names: Record<string, string> = characterNames as Record<string, string>): string | null {
   if (NAME_ALIASES[name]) return NAME_ALIASES[name];
   const hit = Object.entries(names).find(([, ja]) => ja === name);
-  return hit ? hit[0] : null;
+  return hit ? (DB_SLUG[hit[0]] ?? hit[0]) : null;
 }
 
 export function candidatePlayerSummaries(source: readonly Candidate[] = candidates as unknown as Candidate[]): PlayerSummary[] {

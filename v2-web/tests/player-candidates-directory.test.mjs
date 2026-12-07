@@ -77,3 +77,7 @@ test('対面検索 page is admin-only Preview: guard order, noindex, read-only G
   assert.ok(s.indexOf('assertAnalysisPreview()')<s.indexOf('auth.getUser()')&&s.indexOf('auth.getUser()')<s.indexOf('role !== "admin"'));
   assert.match(s,/notFound\(\)/);assert.match(s,/noindex|index: false/);assert.match(s,/method="get"/);assert.doesNotMatch(s,/\.(insert|update|delete|upsert|rpc)\(/);
 });
+test('character slugs match the character table convention (dee-jay, not deejay)',()=>{
+  const all=mod.candidatePlayerSummaries().flatMap(p=>p.characters.map(c=>c.characterSlug));
+  assert.ok(!all.includes('deejay'));assert.ok(all.includes('dee-jay'));
+});
