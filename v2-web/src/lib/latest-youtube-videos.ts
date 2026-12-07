@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { searchYouTubeResearch } from "@/lib/youtube-research";
 import { listVideosResult } from "@/lib/event-media";
 import curatedChannelData from "@/data/curated-channels.json";
-import { adoptedChannels, curatedChannelShelfEnabled, mergeChannelHits, parsePlaylistItems, playlistItemsUrl } from "@/lib/curated-channels-core";
+import { adoptedChannels, applyVideoStatus, curatedChannelShelfEnabled, mergeChannelHits, parsePlaylistItems, playlistItemsUrl, videosStatusUrl } from "@/lib/curated-channels-core";
 import {
   LATEST_VIDEO_CACHE_SECONDS, LATEST_VIDEO_CATEGORIES, LATEST_VIDEO_LABELS, LATEST_VIDEO_MAX_PER_CATEGORY, LATEST_VIDEO_QUERIES,
   createQuotaGuard, latestVideoEnabled, normalizeLatestHits, publishedAfter, youtubeIdFromUrl,
@@ -33,9 +33,15 @@ async function fetchChannels(): Promise<{ fetchedAt: number; items: LatestVideoH
       if (!url) return [];
       const res = await fetch(`${url}&key=${encodeURIComponent(key)}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`CHANNEL_FETCH_${res.status}`);
-      return parsePlaylistItems(await res.json(), channel.channelId);
+      return parsePlaylistItems(await res.json(), channel.channelId, channel.kind === "official" ? "official" : "personal");
     }));
-    return { fetchedAt: Date.now(), items: mergeChannelHits(groups) };
+    const merged = mergeChannelHits(groups);
+    // videos.list status (1 unit): drop anything not public, processed and embeddable. A failure fails closed (error is not cached).
+    const statusUrl = videosStatusUrl(merged.map((h) => h.videoId));
+    if (!statusUrl) return { fetchedAt: Date.now(), items: [] };
+    const statusRes = await fetch(`${statusUrl}&key=${encodeURIComponent(key)}`, { cache: "no-store" });
+    if (!statusRes.ok) throw new Error(`CHANNEL_STATUS_${statusRes.status}`);
+    return { fetchedAt: Date.now(), items: applyVideoStatus(merged, await statusRes.json()) };
   } catch (error) { quota.noteFailure(); throw error; }
 }
 const cachedChannels = unstable_cache(fetchChannels, ["sf6dna-curated-channels-v1"], { revalidate: LATEST_VIDEO_CACHE_SECONDS, tags: [LATEST_VIDEO_CACHE_TAG] });

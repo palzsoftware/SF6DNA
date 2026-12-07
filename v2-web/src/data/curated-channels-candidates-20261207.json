@@ -1,0 +1,84 @@
+{
+  "generated": "2026-12-07",
+  "note": "Integration candidates only. NOT loaded by the app (curated-channels.json is the only fetched allowlist). Stage-1 personal channels become fetchable only after the owner moves them to curated-channels.json with status adopted. Condition: individual channelId + official-link match.",
+  "channels": [
+    {
+      "channelId": "UCu2Fxqf37DAZ0ZhIsd1FZwA",
+      "name": "Capcom Fighters JP",
+      "tier": "S",
+      "status": "adopted",
+      "kind": "official",
+      "evidence": "CAPCOM official channel (owner final confirmation recorded in approval ledger)"
+    },
+    {
+      "channelId": "UCPGuorlvarThSlwJpyTHOmQ",
+      "name": "Capcom Fighters",
+      "tier": "S",
+      "status": "adopted",
+      "kind": "official",
+      "evidence": "CAPCOM official channel (owner final confirmation recorded in approval ledger)"
+    },
+    {
+      "channelId": "UCVg9nCmmfIyP4QcGOnZZ9Qg",
+      "name": "Street Fighter",
+      "tier": "S",
+      "status": "adopted",
+      "kind": "official",
+      "evidence": "CAPCOM official channel (owner final confirmation recorded in approval ledger)"
+    },
+    {
+      "channelId": "UCIG27RighMGSjxvTPJgSzcQ",
+      "name": "ぷげら pugera",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "pugera"
+    },
+    {
+      "channelId": "UCzRzPAT-AjlPyec5yXG974g",
+      "name": "カワノKawano",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "kawano"
+    },
+    {
+      "channelId": "UCp_dcjCih34lTPNycKBSw7Q",
+      "name": "ガチくん /Gachikun",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "gachikun"
+    },
+    {
+      "channelId": "UCPB5UJ70KDnL_hy0TyT79NA",
+      "name": "ももち / Momochi",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "momochi/fujimura"
+    },
+    {
+      "channelId": "UCIEF_HU8Bx116tgJ0jHc1jw",
+      "name": "cosazekuのケンは是空",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "cosa"
+    },
+    {
+      "channelId": "UC-udqjj0_jxbrdqpf-fJDDA",
+      "name": "竹内ジョンチャンネル",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "john-takeuchi"
+    }
+  ]
+}

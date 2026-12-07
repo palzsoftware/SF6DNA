@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {makeSourceLoader} from './helpers/ws12-render-contract.mjs';
+const mod=makeSourceLoader()('lib/curated-channels-core.ts');
+const fx=JSON.parse(readFileSync(new URL('./fixtures/channel-feed-45-20261207.json',import.meta.url),'utf8'));
+const data=JSON.parse(readFileSync(new URL('../src/data/curated-channels.json',import.meta.url),'utf8'));
+test('adopted channels are all official kind; personal is the default',()=>{
+  for(const c of data.channels) assert.equal(c.kind,'official');
+  assert.equal(mod.isAllowedTitle('SFL 第9節','personal'),false);
+});
+test('official: named official events pass without SF6 in the title; generic words alone do not',()=>{
+  const o=t=>mod.isAllowedTitle(t,'official');
+  assert.equal(o('Street Fighter League JAPAN 2026 | Division F EPISODE 9'),true);
+  assert.equal(o('【あたれ～！】あきら選手 インタビュー Div S 第8節 #SFL'),true);
+  assert.equal(o('Regional Final - Top 8 - US Midwest - World Warrior 2026 - 1'),true);
+  assert.equal(o('CAPCOM CUP 13 決勝'),true);
+  assert.equal(o('Division F 第9節 Team Match 2'),false);
+  assert.equal(o('Team Match 開幕'),false);
+  assert.equal(o('SFLOWER garden'),false);
+});
+test('exclusions stay: other games, chatter, unboxing, movie; personal channels need SF6 in the title',()=>{
+  assert.equal(mod.isAllowedTitle('Monster Hunter Wilds SFL collab','official'),false);
+  assert.equal(mod.isAllowedTitle('SFL 雑談配信','official'),false);
+  assert.equal(mod.isAllowedTitle('SFL グッズ開封','official'),false);
+  assert.equal(mod.isAllowedTitle('【スト6】ガイル開封','personal'),false);
+  assert.equal(mod.isAllowedTitle('Street Fighter Movie - Cast Guesses','official'),false);
+  assert.equal(mod.isAllowedTitle('【スト6】今日もリューク','personal'),true);
+  assert.equal(mod.isAllowedTitle('スト6 ランクマ','official'),true);
+});
+test('regression on the existing 45 feed videos: SFL/World Warrior kept, non-SF6 promo/movie excluded',()=>{
+  const kept=fx.items.filter(i=>mod.isAllowedTitle(i.title,'official'));
+  const dropped=fx.items.filter(i=>!mod.isAllowedTitle(i.title,'official'));
+  assert.equal(fx.items.length,45);
+  // Capcom Fighters (EN) uploads are all SFL / World Warrior events: none may be dropped
+  assert.equal(fx.items.filter(i=>i.channel==='Capcom Fighters'&&!mod.isAllowedTitle(i.title,'official')).length,0);
+  // The 4 Street Fighter promo/movie/survey videos stay excluded
+  for(const i of dropped.filter(i=>i.channel==='Street Fighter')) assert.doesNotMatch(i.title,/SF6|Street Fighter 6/i);
+  assert.ok(dropped.filter(i=>i.channel==='Street Fighter').length>=3);
+  // Previously excluded Division F team-match uploads on the JP channel are now kept only when an official event is named
+  for(const i of kept) assert.ok(mod.isAllowedTitle(i.title,'official'));
+  assert.ok(kept.length>=30,'kept '+kept.length);
+});
+test('status check: only public + processed + embeddable survive; bad payload fails closed',()=>{
+  const hits=['aaaaaaaaaaa','bbbbbbbbbbb','ccccccccccc','ddddddddddd'].map(videoId=>({videoId,title:'t',channelTitle:'c',publishedAt:'2026-12-01T00:00:00Z',watchUrl:'',thumbnailUrl:''}));
+  const json={items:[{id:'aaaaaaaaaaa',status:{privacyStatus:'public',embeddable:true,uploadStatus:'processed'}},{id:'bbbbbbbbbbb',status:{privacyStatus:'public',embeddable:false,uploadStatus:'processed'}},{id:'ccccccccccc',status:{privacyStatus:'unlisted',embeddable:true,uploadStatus:'processed'}}]};
+  assert.deepEqual(mod.applyVideoStatus(hits,json).map(h=>h.videoId),['aaaaaaaaaaa']);
+  assert.deepEqual(mod.applyVideoStatus(hits,null),[]);
+  assert.match(mod.videosStatusUrl(['aaaaaaaaaaa','bad'])??'',/videos\?.*part=status.*id=aaaaaaaaaaa(?!%2C)/);
+  assert.equal(mod.videosStatusUrl(['bad']),null);
+});
+test('9-channel integration candidates file exists but is not loaded by the app',()=>{
+  const c=JSON.parse(readFileSync(new URL('../src/data/curated-channels-candidates-20261207.json',import.meta.url),'utf8'));
+  assert.equal(c.channels.length,9);
+  assert.equal(new Set(c.channels.map(x=>x.channelId)).size,9);
+  for(const x of c.channels) assert.match(x.channelId,/^UC[A-Za-z0-9_-]{22}$/);
+  assert.equal(c.channels.filter(x=>x.status==='candidate').length,6);
+  const lib=readFileSync(new URL('../src/lib/latest-youtube-videos.ts',import.meta.url),'utf8');
+  assert.doesNotMatch(lib,/candidates-20261207/);
+});

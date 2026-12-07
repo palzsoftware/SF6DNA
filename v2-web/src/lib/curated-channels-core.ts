@@ -4,7 +4,8 @@
  */
 import { normalizeLatestHits, type LatestVideoHit } from "@/lib/latest-youtube-core";
 
-export type CuratedChannel = { channelId: string; name: string; tier: string; status: string };
+export type ChannelKind = "official" | "personal";
+export type CuratedChannel = { channelId: string; name: string; tier: string; status: string; kind?: string };
 const CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
 
 export function adoptedChannels(data: { channels: readonly CuratedChannel[] }): CuratedChannel[] {
@@ -33,20 +34,46 @@ const SF6_TITLE = /(?:SF\s?6|SFVI|スト\s?6|ストリートファイター\s?6|
 export function isSf6Title(title: string | null | undefined): boolean {
   return typeof title === "string" && SF6_TITLE.test(title.normalize("NFKC"));
 }
+/**
+ * Official channels only: SF6 league/tournament uploads often omit "SF6" from the title. A generic word such as "Division" or
+ * "Team Match" never qualifies by itself; only a named official event does.
+ */
+const OFFICIAL_EVENT_TITLE = /(?:(?<![A-Za-z])SFL(?![A-Za-z])|street\s*fighter\s*league|ストリートファイターリーグ|world\s*warrior|capcom\s*cup|CAPCOM\s*Pro\s*Tour|ストリートファイター\s*リーグ)/i;
+/** Other games, chatter and unboxing/merch content stay excluded even on official channels. */
+const NON_SF6_CONTENT = /(?:monster\s*hunter|モンスターハンター|モンハン|resident\s*evil|バイオハザード|devil\s*may\s*cry|onimusha|鬼武者|dragon'?s\s*dogma|pragmata|ぷらぐまた|開封|unboxing|雑談|movie|映画|trailer\s*for\s*the\s*movie|figure|フィギュア|amiibo)/i;
+export function isAllowedTitle(title: string | null | undefined, kind: ChannelKind = "personal"): boolean {
+  if (typeof title !== "string") return false;
+  const t = title.normalize("NFKC");
+  if (NON_SF6_CONTENT.test(t) && !SF6_TITLE.test(t)) return false;
+  if (SF6_TITLE.test(t)) return !/(?:開封|unboxing)/i.test(t);
+  return kind === "official" && OFFICIAL_EVENT_TITLE.test(t);
+}
 
 type PlaylistItem = { snippet?: { title?: string; videoOwnerChannelTitle?: string; videoOwnerChannelId?: string; resourceId?: { videoId?: string } }; contentDetails?: { videoId?: string; videoPublishedAt?: string }; status?: { privacyStatus?: string } };
 
 /** Keeps only public items whose owner channel is the requested channel. Never reads anything user-specific. */
-export function parsePlaylistItems(json: unknown, channelId: string): LatestVideoHit[] {
+export function parsePlaylistItems(json: unknown, channelId: string, kind: ChannelKind = "personal"): LatestVideoHit[] {
   const items = (json as { items?: PlaylistItem[] } | null)?.items;
   if (!Array.isArray(items)) return [];
   return normalizeLatestHits(items.flatMap((item) => {
     const videoId = item.contentDetails?.videoId ?? item.snippet?.resourceId?.videoId ?? "";
     const owner = item.snippet?.videoOwnerChannelId;
     if (owner && owner !== channelId) return [];
-    if (!isSf6Title(item.snippet?.title)) return [];
+    if (!isAllowedTitle(item.snippet?.title, kind)) return [];
     return [{ videoId, title: item.snippet?.title ?? null, channelTitle: item.snippet?.videoOwnerChannelTitle ?? null, publishedAt: item.contentDetails?.videoPublishedAt ?? null, availability: item.status?.privacyStatus === "public" ? "PUBLIC" : "NOT_PUBLIC" }];
   }), new Set(), 50);
+}
+
+/** videos.list status check (1 unit per call, up to 50 ids): keep only public, processed, embeddable videos. */
+export function videosStatusUrl(ids: readonly string[]): string | null {
+  const list = ids.filter((id) => /^[A-Za-z0-9_-]{11}$/.test(id)).slice(0, 50);
+  return list.length ? `https://www.googleapis.com/youtube/v3/videos?${new URLSearchParams({ part: "status", id: list.join(","), maxResults: "50" }).toString()}` : null;
+}
+export function applyVideoStatus(hits: readonly LatestVideoHit[], json: unknown): LatestVideoHit[] {
+  const items = (json as { items?: { id?: string; status?: { privacyStatus?: string; embeddable?: boolean; uploadStatus?: string } }[] } | null)?.items;
+  if (!Array.isArray(items)) return [];
+  const ok = new Set(items.filter((i) => i.id && i.status?.privacyStatus === "public" && i.status.embeddable === true && (i.status.uploadStatus ?? "processed") === "processed").map((i) => i.id as string));
+  return hits.filter((h) => ok.has(h.videoId));
 }
 
 /** Merge several channels' hits, de-duplicated, newest first. */
