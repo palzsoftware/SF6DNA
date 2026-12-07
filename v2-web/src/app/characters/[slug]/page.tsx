@@ -19,6 +19,8 @@ import { getPlayerBySlug } from "@/lib/players";
 import { getCharacterDetailV21Profile } from "@/lib/character-detail-v21";
 import { resolveCharacterDetailData, resolveCharacterRelatedVideos } from "@/lib/character-detail-data";
 import { getReleaseConfirmedMedia } from "@/lib/release-confirmed-media";
+import { gifCandidateMedia, type GifCandidateRow } from "@/lib/gif-candidate-media";
+import gifCandidates from "@/data/GIF_CARD_CONNECTION_CANDIDATES_20261207.json";
 import { isCharacterDetailV2Route } from "@/lib/character-detail-route";
 import { adaptCharacterDetailV2Profile } from "@/lib/character-detail-v2-profile-adapter";
 import { getWs5TxtPreviewCandidate } from "@/lib/official-txt-preview-snapshot";
@@ -114,12 +116,13 @@ export default async function CharacterPage({
   if (bundle) {
     const mediaByMove = new Map(moveMedia.map(media => [media.moveId, media]));
     const confirmed = production ? new Map() : needMoveMedia ? await getReleaseConfirmedMedia(character.slug, bundle.moves) : new Map();
+    const candidateMedia = production || !needMoveMedia ? new Map() : gifCandidateMedia((gifCandidates as { rows: GifCandidateRow[] }).rows, character.slug, bundle.moves, process.env);
     const generatedCandidate = data.source === "fixture" &&
       ["c-viper", "elena", "sagat"].includes(character.slug);
     bundle.moves = bundle.moves.map(original => {
       const move = character.slug === "jp" ? projectJpSafeMoveCard(original, process.env.VERCEL_ENV) : original;
       return { ...move, media: production ? null : character.slug === "alex" ? move.media ?? null :
-        confirmed.get(move.id) ?? (generatedCandidate ? null : mediaByMove.get(move.id) ?? move.media ?? null) };
+        confirmed.get(move.id) ?? (generatedCandidate ? null : mediaByMove.get(move.id) ?? move.media ?? null) ?? candidateMedia.get(move.id) ?? null };
     });
   }
   const players = (await Promise.all(relatedPlayers.map(item =>
