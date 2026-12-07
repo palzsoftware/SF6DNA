@@ -5,6 +5,7 @@ import styles from "@/app/players/players.module.css";
 const groups = [
   { title: "メイン", roles: ["main"] },
   { title: "サブ", roles: ["secondary", "sub"] },
+  { title: "SFL登録（開幕前・現在のメインとは別）", roles: ["sfl_registered"] },
   { title: "過去の使用", roles: ["historical", "former"] },
   { title: "大会での使用", roles: ["tournament"] },
 ] as const;

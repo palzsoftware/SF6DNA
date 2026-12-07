@@ -7,6 +7,13 @@ const normalizeSearch = (value: string) => value
   .replace(/[\s_-]+/g, "")
   .trim();
 
+/** Official English team names, search-only aliases (the displayed name stays the official Japanese one). */
+const TEAM_SEARCH_ALIASES: Readonly<Record<string, string>> = {
+  "Saishunkan Sol 熊本": "Saishunkan Sol KUMAMOTO",
+  "広島 TEAM iXA": "HIROSHIMA TEAM iXA",
+  "名古屋NTPOJA": "NAGOYA NTPOJA",
+};
+
 export function playerMatchesQuery(player: PlayerSummary, query: string) {
   const needle = normalizeSearch(query);
   if (!needle) return true;
@@ -14,6 +21,8 @@ export function playerMatchesQuery(player: PlayerSummary, query: string) {
     player.displayName,
     ...player.aliases,
     player.teamName,
+    player.teamName ? TEAM_SEARCH_ALIASES[player.teamName] : null,
+    player.slug,
     player.region,
     player.countryCode,
     playerTypeLabel(player.playerType),

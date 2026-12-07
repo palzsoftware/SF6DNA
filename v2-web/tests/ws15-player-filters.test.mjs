@@ -34,3 +34,9 @@ test('search and filters never mutate roles or received data',()=>{
  filters.playerMatchesQuery(player,'JP');filters.playerMatchesFilters(player,{...empty,characters:['jp']});
  assert.equal(JSON.stringify(player),before);assert.equal(player.characters[0].role,'historical');
 });
+
+test('search matches slug (romaji) and official English team aliases; displayed team stays Japanese', () => {
+  const p = { slug: 'ryukichi', displayName: 'りゅうきち', aliases: [], teamName: '広島 TEAM iXA', region: null, countryCode: null, playerType: 'pro', characters: [] };
+  for (const q of ['ryukichi', 'HIROSHIMA TEAM iXA', 'hiroshima', '広島']) assert.equal(filters.playerMatchesQuery(p, q), true, q);
+  assert.equal(filters.playerMatchesQuery({ ...p, teamName: 'REJECT' }, 'hiroshima'), false);
+});
