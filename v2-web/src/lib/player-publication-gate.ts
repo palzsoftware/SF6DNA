@@ -130,6 +130,28 @@ export const SFL2026_DEVELOPMENT_APPROVED_PLAYERS: readonly PlayerPublicationRow
   { environment: "development", playerId: "42057adf-9dc1-422d-b991-867f140009f3", playerSlug: "yas", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
 ];
 
+/**
+ * A-class (13) players, Development only: owner approval of 2026-12-07 ("A区分13名の一括反映", V175). Only the display name, reference characters
+ * and approved related videos are public; team/region/bio/SNS/real name/image are held (NULL in the DB). Production already has its own LEGACY rows.
+ * Ledger V176; ID map: MASTER/PLAYER54_CLASSIFICATION_20261207.csv; SQL: MASTER/PLAYER13A_DEV_BULK_CHANGE_CANDIDATE_20261207.sql.
+ */
+const A13_DEV_APPROVAL = "Owner bulk approval 2026-12-07 (V175, A-class 13 players); ID map MASTER/PLAYER54_CLASSIFICATION_20261207.csv";
+export const A13_DEVELOPMENT_APPROVED_PLAYERS: readonly PlayerPublicationRow[] = [
+  { environment: "development", playerId: "830621f4-38aa-49e3-a320-31621e983fb5", playerSlug: "blaz", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "15778fa3-31cb-4567-851f-5d443cd2e0ac", playerSlug: "chris-wong", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "e3cb3bf2-9ec9-4b40-a89a-e33361211cf4", playerSlug: "craime", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "e5afe19f-e311-4e6f-ab33-781e0263efdf", playerSlug: "crossoverrd", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "d3277581-4bd8-41a2-8f95-9eac22b10c53", playerSlug: "endingwalker", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "210a2651-87f7-436f-ae88-fdee5df4868a", playerSlug: "go1", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "626062e4-4300-43ee-a20d-10d4c7672364", playerSlug: "kilzyou", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "2c6c27df-f35f-4b40-b32a-47ff0e36842f", playerSlug: "lexx", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "99addbae-9429-4128-9242-b8f2b89365c2", playerSlug: "micky", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "f219456a-9a27-4fae-a874-f52b12c9160d", playerSlug: "nemo", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "dca72b60-2ab0-4685-a87e-1b68bbdd17ba", playerSlug: "noahtheprodigy", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "fa32345b-a9a5-4113-b584-49009f54639d", playerSlug: "ryusei", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+  { environment: "development", playerId: "952f2765-bafc-47d0-8be6-af76179a8bfa", playerSlug: "tantanmen", basis: "INDIVIDUAL_APPROVAL", evidence: A13_DEV_APPROVAL },
+];
+
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PROJECT_ENVIRONMENTS: Readonly<Record<string, PlayerPublicationRow["environment"]>> = {
   wnuxaxbrpudyypzdbdho: "production",
@@ -148,7 +170,7 @@ export function playerPublicationEnvironment(supabaseUrl: string | undefined = p
 }
 
 const ALL_ROWS: readonly PlayerPublicationRow[] = [
-  ...LEGACY_PRODUCTION_PUBLIC_PLAYERS, ...LEGACY_DEVELOPMENT_MIRROR_PLAYERS, ...INDIVIDUALLY_APPROVED_PLAYERS, ...SFL2026_DEVELOPMENT_APPROVED_PLAYERS,
+  ...LEGACY_PRODUCTION_PUBLIC_PLAYERS, ...LEGACY_DEVELOPMENT_MIRROR_PLAYERS, ...INDIVIDUALLY_APPROVED_PLAYERS, ...SFL2026_DEVELOPMENT_APPROVED_PLAYERS, ...A13_DEVELOPMENT_APPROVED_PLAYERS,
 ];
 
 /** Rows of one environment only; approvals never cross environments. */

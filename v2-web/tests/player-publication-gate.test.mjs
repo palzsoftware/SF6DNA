@@ -58,7 +58,8 @@ test('environment is resolved only from the exact known Supabase project URL', (
 
 test('approvals never cross environments', () => {
   assert.equal(gate.isPublicPlayerIdentity(BLAZ.id, BLAZ.slug, prodKeys()), true);
-  assert.equal(gate.isPublicPlayerIdentity(BLAZ.id, BLAZ.slug, devKeys()), false, 'Production-only legacy row is not a Development approval');
+  assert.equal(gate.isPublicPlayerIdentity(BLAZ.id, BLAZ.slug, devKeys()), true, 'blaz has its own explicit Development row since the A13 approval (2026-12-07)');
+  assert.equal(gate.isPublicPlayerIdentity('66f1e8db-358c-4cd6-9e00-005162fec7eb', 'ryusei', devKeys()), false, 'Production UUID of ryusei is not a Development approval');
   assert.equal(gate.isPublicPlayerIdentity(TOKIDO.id, TOKIDO.slug, devKeys()), true, 'explicit Development mirror');
   const devOnly = gate.publicPlayerIdentityKeys('production', [
     { environment: 'development', playerId: RYUKICHI_DEV.id, playerSlug: RYUKICHI_DEV.slug, basis: 'INDIVIDUAL_APPROVAL', evidence: 'approval-ref' }]);
@@ -76,7 +77,7 @@ test('legacy players stay visible; SFL2026 players are visible only in Developme
 });
 
 test('ID mismatch never falls back to slug, ID or name', () => {
-  assert.equal(gate.isPublicPlayerIdentity(RYUSEI_DEV.id, RYUSEI_DEV.slug, devKeys()), false, 'Development UUID needs its own row');
+  assert.equal(gate.isPublicPlayerIdentity(RYUSEI_DEV.id, RYUSEI_DEV.slug, devKeys()), true, 'Development UUID has its own A13 row');
   assert.equal(gate.isPublicPlayerIdentity(RYUSEI_DEV.id, RYUSEI_DEV.slug, prodKeys()), false);
   assert.equal(gate.isPublicPlayerIdentity(TOKIDO.id, 'tokido-alt', prodKeys()), false);
   assert.equal(gate.isPublicPlayerIdentity('00000000-0000-4000-8000-000000000000', TOKIDO.slug, prodKeys()), false);
@@ -192,8 +193,8 @@ test('Development connection shows only explicit Development rows', async () => 
   process.env.NEXT_PUBLIC_SUPABASE_URL = DEV_URL;
   try {
     const api = playersApi(client({ players }), []);
-    assert.deepEqual((await api.listDirectoryPlayers()).map(p => p.slug), ['tokido', 'ryukichi']);
-    assert.equal(await api.getPlayerBySlug('blaz'), null);
+    assert.deepEqual((await api.listDirectoryPlayers()).map(p => p.slug).sort(), ['blaz', 'ryukichi', 'tokido']);
+    assert.equal(await api.getPlayerBySlug('caba'), null);
   } finally { process.env.NEXT_PUBLIC_SUPABASE_URL = saved; }
 });
 test('SFL2026 Development rows are effective (owner bulk approval recorded), Development only, Production untouched',()=>{
@@ -202,8 +203,19 @@ test('SFL2026 Development rows are effective (owner bulk approval recorded), Dev
   assert.ok(g.SFL2026_DEVELOPMENT_APPROVED_PLAYERS.every(r=>r.environment==='development'&&r.basis==='INDIVIDUAL_APPROVAL'&&/Owner bulk approval 2026-12-07/.test(r.evidence)));
   const dev=g.publicPlayerIdentityKeys('development');
   for(const r of g.SFL2026_DEVELOPMENT_APPROVED_PLAYERS) assert.equal(dev.has(`${r.playerId}:${r.playerSlug}`),true,r.playerSlug);
-  assert.equal(dev.size,48);
+  assert.equal(dev.size,61);
   assert.equal(g.publicPlayerIdentityKeys('production').size,41);
   const prod=g.publicPlayerIdentityKeys('production');
   for(const r of g.SFL2026_DEVELOPMENT_APPROVED_PLAYERS) assert.equal(prod.has(`${r.playerId}:${r.playerSlug}`),false,r.playerSlug);
+});
+
+test('A13 Development rows are effective in Development only; ryusei keeps its own Development UUID',()=>{
+  const g=gate;
+  assert.equal(g.A13_DEVELOPMENT_APPROVED_PLAYERS.length,13);
+  assert.ok(g.A13_DEVELOPMENT_APPROVED_PLAYERS.every(r=>r.environment==='development'&&/Owner bulk approval 2026-12-07/.test(r.evidence)));
+  const dev=g.publicPlayerIdentityKeys('development'), prod=g.publicPlayerIdentityKeys('production');
+  assert.equal(dev.has('fa32345b-a9a5-4113-b584-49009f54639d:ryusei'),true);
+  assert.equal(dev.has('66f1e8db-358c-4cd6-9e00-005162fec7eb:ryusei'),false,'Production UUID must not open Development');
+  assert.equal(prod.has('fa32345b-a9a5-4113-b584-49009f54639d:ryusei'),false);
+  assert.equal(prod.size,41);
 });
