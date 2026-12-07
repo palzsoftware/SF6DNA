@@ -21,8 +21,8 @@ test("承認フラグ・DB・RLSを変更せず、現在のメインは表示し
   assert.doesNotMatch(page, /currentMain|現在のメインキャラ\s*</);
   assert.match(page, /現在のメイン・サブとは別/);
 });
-test("候補ファイルを読む製品コードはこの確認ページだけ", () => {
+test("候補ファイルを読む製品コードは確認ページと、管理者限定プレビュー用アダプタだけ", () => {
   const walk = d => readdirSync(d).flatMap(n => { const f = join(d, n); return statSync(f).isDirectory() ? walk(f) : [f]; });
   const hits = walk(join(here, "../src")).filter(f => /\.(ts|tsx)$/.test(f) && readFileSync(f, "utf8").includes("profile-publication-candidates")).map(f => f.replaceAll("\\", "/").split("/src/")[1]);
-  assert.deepEqual(hits, ["app/tools/player-candidates/page.tsx"]);
+  assert.deepEqual(hits.sort(), ["app/tools/player-candidates/page.tsx", "lib/player-candidates-directory.ts"]);
 });

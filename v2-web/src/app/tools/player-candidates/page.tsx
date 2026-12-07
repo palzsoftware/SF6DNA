@@ -40,7 +40,7 @@ export default async function PlayerCandidatesPage() {
       {candidates.map((c) => {
         const facts = factsBySlug.get(c.playerSlug) ?? [];
         return (
-          <section key={c.playerSlug} className="info-panel" data-player-candidate={c.playerSlug}>
+          <section key={c.playerSlug} className="info-panel" data-player-candidate={c.playerSlug} id={c.playerSlug}>
             <h2>{c.displayName}</h2>
             <dl>
               {ROWS.map(([key, label, field]) => {
