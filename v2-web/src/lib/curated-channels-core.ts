@@ -87,10 +87,24 @@ export function applyVideoStatus(hits: readonly LatestVideoHit[], json: unknown)
   return hits.filter((h) => ok.has(h.videoId));
 }
 
-/** Merge several channels' hits, de-duplicated, newest first. */
+/**
+ * Merge several channels' hits, de-duplicated, newest first. Each channel is guaranteed a minimum share of the shelf
+ * (floor(limit / channels), at least 1) so a prolific channel cannot push every other channel off the list; the rest is filled newest-first.
+ */
 export function mergeChannelHits(groups: readonly (readonly LatestVideoHit[])[], limit = 24): LatestVideoHit[] {
+  const byDate = (a: LatestVideoHit, b: LatestVideoHit) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
   const seen = new Set<string>();
-  return groups.flat().filter((h) => !seen.has(h.videoId) && seen.add(h.videoId)).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, limit);
+  const sorted = groups.map((g) => [...g].sort(byDate));
+  const active = sorted.filter((g) => g.length > 0).length;
+  const quota = Math.max(1, Math.floor(limit / Math.max(1, active)));
+  const picked: LatestVideoHit[] = [];
+  for (const g of sorted) {
+    let n = 0;
+    for (const h of g) { if (n >= quota) break; if (seen.has(h.videoId)) continue; seen.add(h.videoId); picked.push(h); n += 1; }
+  }
+  const rest = sorted.flat().filter((h) => !seen.has(h.videoId)).sort(byDate);
+  for (const h of rest) { if (picked.length >= limit) break; if (seen.has(h.videoId)) continue; seen.add(h.videoId); picked.push(h); }
+  return picked.sort(byDate).slice(0, limit);
 }
 
 export function curatedChannelShelfEnabled(env: Record<string, string | undefined>): boolean {

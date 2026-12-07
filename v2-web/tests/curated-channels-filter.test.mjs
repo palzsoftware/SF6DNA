@@ -88,3 +88,13 @@ test('channel cache key depends on the allowlist and a rules version (no stale 2
   assert.match(lib,/CHANNEL_RULES_VERSION/);assert.match(lib,/adoptedChannels\(curatedChannelData\)\.map\(\(c\) => c\.channelId\.slice\(2, 8\)\)/);
   assert.doesNotMatch(lib,/\["sf6dna-curated-channels-v1"\]/);
 });
+test('mergeChannelHits gives every channel a minimum share so a prolific channel cannot crowd out the others',()=>{
+  const mk=(ch,n,base)=>Array.from({length:n},(_,i)=>({videoId:`${ch}${String(i).padStart(10,'0')}`.slice(0,11),title:'t',channelTitle:ch,publishedAt:new Date(base-i*3600e3).toISOString(),watchUrl:'',thumbnailUrl:''}));
+  const m=makeSourceLoader()('lib/curated-channels-core.ts');
+  const groups=[mk('A',15,Date.parse('2026-12-07')),mk('B',15,Date.parse('2026-11-01')),mk('C',15,Date.parse('2026-10-01'))];
+  const out=m.mergeChannelHits(groups,24);
+  assert.equal(out.length,24);
+  for(const c of ['A','B','C']) assert.ok(out.filter(h=>h.channelTitle===c).length>=8,c);
+  assert.deepEqual(out.map(h=>h.publishedAt),[...out.map(h=>h.publishedAt)].sort().reverse());
+  assert.equal(new Set(out.map(h=>h.videoId)).size,out.length);
+});
