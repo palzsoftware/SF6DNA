@@ -4,10 +4,13 @@ import {readFileSync} from 'node:fs';
 const data=JSON.parse(readFileSync(new URL('../src/data/curated-channels.json',import.meta.url),'utf8'));
 const src=readFileSync(new URL('../src/lib/curated-channels-core.ts',import.meta.url),'utf8');
 const ledger=readFileSync(new URL('../src/lib/latest-youtube-videos.ts',import.meta.url),'utf8');
-test('allowlist contains only the 3 adopted S channels, valid ids, no duplicates',()=>{
-  assert.equal(data.channels.length,3);
-  for(const c of data.channels){assert.match(c.channelId,/^UC[A-Za-z0-9_-]{22}$/);assert.equal(c.status,'adopted');assert.equal(c.tier,'S')}
-  assert.equal(new Set(data.channels.map(c=>c.channelId)).size,3);
+test('allowlist = 3 official S + 6 player-owned A (individually matched to SFL official links), valid ids, no duplicates',()=>{
+  assert.equal(data.channels.length,9);
+  for(const c of data.channels){assert.match(c.channelId,/^UC[A-Za-z0-9_-]{22}$/);assert.equal(c.status,'adopted')}
+  assert.equal(data.channels.filter(c=>c.tier==='S'&&c.kind==='official').length,3);
+  assert.equal(data.channels.filter(c=>c.tier==='A'&&c.kind==='personal').length,6);
+  assert.equal(data.channels.filter(c=>c.kind==='third-party-replay').length,0);
+  assert.equal(new Set(data.channels.map(c=>c.channelId)).size,9);
 });
 test('uses uploads playlist (UU) via playlistItems, not search; flag is off unless CURATED_CHANNEL_SHELF=1',()=>{
   assert.match(src,/UU\$\{channelId\.slice\(2\)\}/);assert.match(src,/playlistItems/);assert.doesNotMatch(src,/search\?/);

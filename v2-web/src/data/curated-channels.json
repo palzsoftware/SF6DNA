@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-05",
-  "note": "チャンネル承認は取得元の承認であり、動画の掲載承認とは別。adoptedのみ取得対象。A/B/HOLDは含めない（個別のchannelIdと運営者根拠の確認後に本人承認で追加）。",
+  "note": "チャンネル承認は取得元の承認であり、動画の掲載承認とは別。adoptedのみ取得対象。S=公式3件、A=選手本人6件(SFL公式選手データのSNSリンク(YouTube)とchannelIdの個別一致を条件に2026-12-07承認)。第三者リプレイ・A保留・B・HOLDは含めない。",
   "channels": [
     {
       "channelId": "UCu2Fxqf37DAZ0ZhIsd1FZwA",
@@ -22,6 +22,48 @@
       "tier": "S",
       "status": "adopted",
       "kind": "official"
+    },
+    {
+      "channelId": "UCIG27RighMGSjxvTPJgSzcQ",
+      "name": "ぷげら pugera",
+      "tier": "A",
+      "status": "adopted",
+      "kind": "personal"
+    },
+    {
+      "channelId": "UCzRzPAT-AjlPyec5yXG974g",
+      "name": "カワノKawano",
+      "tier": "A",
+      "status": "adopted",
+      "kind": "personal"
+    },
+    {
+      "channelId": "UCp_dcjCih34lTPNycKBSw7Q",
+      "name": "ガチくん /Gachikun",
+      "tier": "A",
+      "status": "adopted",
+      "kind": "personal"
+    },
+    {
+      "channelId": "UCPB5UJ70KDnL_hy0TyT79NA",
+      "name": "ももち / Momochi",
+      "tier": "A",
+      "status": "adopted",
+      "kind": "personal"
+    },
+    {
+      "channelId": "UCIEF_HU8Bx116tgJ0jHc1jw",
+      "name": "cosazekuのケンは是空",
+      "tier": "A",
+      "status": "adopted",
+      "kind": "personal"
+    },
+    {
+      "channelId": "UC-udqjj0_jxbrdqpf-fJDDA",
+      "name": "竹内ジョンチャンネル",
+      "tier": "A",
+      "status": "adopted",
+      "kind": "personal"
     }
   ]
 }

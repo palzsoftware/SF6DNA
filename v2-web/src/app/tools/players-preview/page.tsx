@@ -26,9 +26,9 @@ export default async function PlayersPreviewPage() {
       <section className="info-panel">
         <p className="eyebrow">PLAYER DIRECTORY PREVIEW</p>
         <h1>プレイヤー図鑑（48名・非公開プレビュー）</h1>
-        <p><strong>管理者のみ・承認前の確認用です。</strong>公開の /players には接続していません。使用キャラは「SFL登録（開幕前の公式登録）」で、現在のメイン・サブとは別です。カードの詳細リンクは出典付きの確認ページへ移動します。</p>
+        <p><strong>管理者のみ・承認前の確認用です。</strong>公開の /players には接続していません。使用キャラは「SFL登録（開幕前の公式登録）」で、現在のメイン・サブとは別です。カードの詳細では、承認済みの関連動画と公式対戦候補（PENDING）を確認できます。</p>
       </section>
-      <PlayerDirectory players={players} detailAnchorBase="/tools/player-candidates" />
+      <PlayerDirectory players={players} detailAnchorBase="/tools/players-preview" />
     </div>
   );
 }

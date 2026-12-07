@@ -6,7 +6,7 @@ const mod=makeSourceLoader()('lib/curated-channels-core.ts');
 const fx=JSON.parse(readFileSync(new URL('./fixtures/channel-feed-45-20261207.json',import.meta.url),'utf8'));
 const data=JSON.parse(readFileSync(new URL('../src/data/curated-channels.json',import.meta.url),'utf8'));
 test('adopted channels are all official kind; personal is the default',()=>{
-  for(const c of data.channels) assert.equal(c.kind,'official');
+  for(const c of data.channels) assert.equal(c.kind,c.tier==='S'?'official':'personal');
   assert.equal(mod.isAllowedTitle('SFL 第9節','personal'),false);
 });
 test('official: named official events pass without SF6 in the title; generic words alone do not',()=>{
@@ -76,4 +76,10 @@ test('earlier-title uploads posted after the SF6 launch are excluded even with a
   // SF6 wording still passes, including titles that mention SFVI/Street Fighter VI
   for(const t of ['SFVI World Warrior Regional','Street Fighter VI - SFL JAPAN 2026','【スト6】SFL 第9節','SF6 vs SFV 違い']) assert.equal(o(t),true,t);
   assert.equal(o('Street Fighter League JAPAN 2026 Division S'),true);
+});
+test('every adopted personal channel is individually backed by a stage-1 candidate row (same channelId) and never by a third-party replay channel',()=>{
+  const cand=JSON.parse(readFileSync(new URL('../src/data/curated-channels-candidates-17-20261207.json',import.meta.url),'utf8')).channels;
+  for(const c of data.channels.filter(x=>x.tier==='A')){const m=cand.find(x=>x.channelId===c.channelId);assert.ok(m,c.name);assert.equal(m.kind,'personal');assert.match(m.evidence,/SFL official player data/)}
+  const third=new Set(cand.filter(x=>x.kind==='third-party-replay').map(x=>x.channelId));
+  for(const c of data.channels) assert.equal(third.has(c.channelId),false);
 });
