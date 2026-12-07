@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { searchYouTubeResearch } from "@/lib/youtube-research";
 import { listVideosResult } from "@/lib/event-media";
 import curatedChannelData from "@/data/curated-channels.json";
-import { adoptedChannels, applyVideoStatus, curatedChannelShelfEnabled, mergeChannelHits, parsePlaylistItems, playlistItemsUrl, videosStatusUrl } from "@/lib/curated-channels-core";
+import { adoptedChannels, applyVideoStatus, curatedChannelShelfEnabled, mergeChannelHits, parsePlaylistItems, playlistItemsUrl, videosStatusUrls } from "@/lib/curated-channels-core";
 import {
   LATEST_VIDEO_CACHE_SECONDS, LATEST_VIDEO_CATEGORIES, LATEST_VIDEO_LABELS, LATEST_VIDEO_MAX_PER_CATEGORY, LATEST_VIDEO_QUERIES,
   createQuotaGuard, latestVideoEnabled, normalizeLatestHits, publishedAfter, youtubeIdFromUrl,
@@ -35,17 +35,22 @@ async function fetchChannels(): Promise<{ fetchedAt: number; items: LatestVideoH
       if (!res.ok) throw new Error(`CHANNEL_FETCH_${res.status}`);
       return parsePlaylistItems(await res.json(), channel.channelId, channel.kind === "official" ? "official" : "personal");
     }));
-    const merged = mergeChannelHits(groups);
-    // videos.list status (1 unit): drop anything not public, processed and embeddable. A failure fails closed (error is not cached).
-    const statusUrl = videosStatusUrl(merged.map((h) => h.videoId));
-    if (!statusUrl) return { fetchedAt: Date.now(), items: [] };
-    const statusRes = await fetch(`${statusUrl}&key=${encodeURIComponent(key)}`, { cache: "no-store" });
-    if (!statusRes.ok) throw new Error(`CHANNEL_STATUS_${statusRes.status}`);
-    return { fetchedAt: Date.now(), items: applyVideoStatus(merged, await statusRes.json()) };
+    // Public + embeddable + processed is decided BEFORE the display slots are allocated (all candidates, chunks of 50 ids, 1 unit each);
+    // a failure fails closed (not cached). Slots are then chosen from the survivors, de-duplicated across channels.
+    const candidates = groups.flat();
+    const statusUrls = videosStatusUrls(candidates.map((h) => h.videoId));
+    if (!statusUrls.length) return { fetchedAt: Date.now(), items: [] };
+    const statusJson = await Promise.all(statusUrls.map(async (u) => {
+      const r = await fetch(`${u}&key=${encodeURIComponent(key)}`, { cache: "no-store" });
+      if (!r.ok) throw new Error(`CHANNEL_STATUS_${r.status}`);
+      return r.json() as Promise<{ items?: unknown[] }>;
+    }));
+    const statusAll = { items: statusJson.flatMap((j) => j.items ?? []) };
+    return { fetchedAt: Date.now(), items: mergeChannelHits(groups.map((g) => applyVideoStatus(g, statusAll))) };
   } catch (error) { quota.noteFailure(); throw error; }
 }
 /** The cache key carries the allowlist and a rules version, so changing channels or title/status rules never serves a stale 24h entry. */
-const CHANNEL_RULES_VERSION = "r3";
+const CHANNEL_RULES_VERSION = "r4";
 const channelCacheKey = `sf6dna-curated-channels-${CHANNEL_RULES_VERSION}-${adoptedChannels(curatedChannelData).map((c) => c.channelId.slice(2, 8)).join("")}`;
 const cachedChannels = unstable_cache(fetchChannels, [channelCacheKey], { revalidate: LATEST_VIDEO_CACHE_SECONDS, tags: [LATEST_VIDEO_CACHE_TAG] });
 const cachedCategory = unstable_cache(fetchCategory, ["sf6dna-latest-youtube-v1"], { revalidate: LATEST_VIDEO_CACHE_SECONDS, tags: [LATEST_VIDEO_CACHE_TAG] });

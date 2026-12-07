@@ -76,6 +76,13 @@ export function parsePlaylistItems(json: unknown, channelId: string, kind: Chann
 }
 
 /** videos.list status check (1 unit per call, up to 50 ids): keep only public, processed, embeddable videos. */
+/** videos.list takes at most 50 ids per call; returns one URL per chunk (1 unit each). */
+export function videosStatusUrls(ids: readonly string[]): string[] {
+  const valid = [...new Set(ids.filter((id) => /^[A-Za-z0-9_-]{11}$/.test(id)))];
+  const urls: string[] = [];
+  for (let i = 0; i < valid.length; i += 50) { const u = videosStatusUrl(valid.slice(i, i + 50)); if (u) urls.push(u); }
+  return urls;
+}
 export function videosStatusUrl(ids: readonly string[]): string | null {
   const list = ids.filter((id) => /^[A-Za-z0-9_-]{11}$/.test(id)).slice(0, 50);
   return list.length ? `https://www.googleapis.com/youtube/v3/videos?${new URLSearchParams({ part: "status", id: list.join(","), maxResults: "50" }).toString()}` : null;
@@ -91,16 +98,21 @@ export function applyVideoStatus(hits: readonly LatestVideoHit[], json: unknown)
  * Merge several channels' hits, de-duplicated, newest first. Each channel is guaranteed a minimum share of the shelf
  * (floor(limit / channels), at least 1) so a prolific channel cannot push every other channel off the list; the rest is filled newest-first.
  */
-export function mergeChannelHits(groups: readonly (readonly LatestVideoHit[])[], limit = 24): LatestVideoHit[] {
+export const CHANNEL_FRESH_DAYS = 30;
+export const CHANNEL_SHELF_LIMIT = 12; // equals what the page renders, so the cached selection is exactly what is shown
+export function mergeChannelHits(groups: readonly (readonly LatestVideoHit[])[], limit = CHANNEL_SHELF_LIMIT, now: number = Date.now()): LatestVideoHit[] {
   const byDate = (a: LatestVideoHit, b: LatestVideoHit) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
   const seen = new Set<string>();
   const sorted = groups.map((g) => [...g].sort(byDate));
-  const active = sorted.filter((g) => g.length > 0).length;
+  const freshSince = now - CHANNEL_FRESH_DAYS * 86400000;
+  const isFresh = (h: LatestVideoHit) => Date.parse(h.publishedAt) >= freshSince;
+  // The guaranteed share applies to fresh uploads only: a channel with nothing new is never padded with its old videos.
+  const active = sorted.filter((g) => g.some(isFresh)).length;
   const quota = Math.max(1, Math.floor(limit / Math.max(1, active)));
   const picked: LatestVideoHit[] = [];
   for (const g of sorted) {
     let n = 0;
-    for (const h of g) { if (n >= quota) break; if (seen.has(h.videoId)) continue; seen.add(h.videoId); picked.push(h); n += 1; }
+    for (const h of g) { if (n >= quota || !isFresh(h)) break; if (seen.has(h.videoId)) continue; seen.add(h.videoId); picked.push(h); n += 1; }
   }
   const rest = sorted.flat().filter((h) => !seen.has(h.videoId)).sort(byDate);
   for (const h of rest) { if (picked.length >= limit) break; if (seen.has(h.videoId)) continue; seen.add(h.videoId); picked.push(h); }

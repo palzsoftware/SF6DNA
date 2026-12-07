@@ -91,10 +91,20 @@ test('channel cache key depends on the allowlist and a rules version (no stale 2
 test('mergeChannelHits gives every channel a minimum share so a prolific channel cannot crowd out the others',()=>{
   const mk=(ch,n,base)=>Array.from({length:n},(_,i)=>({videoId:`${ch}${String(i).padStart(10,'0')}`.slice(0,11),title:'t',channelTitle:ch,publishedAt:new Date(base-i*3600e3).toISOString(),watchUrl:'',thumbnailUrl:''}));
   const m=makeSourceLoader()('lib/curated-channels-core.ts');
-  const groups=[mk('A',15,Date.parse('2026-12-07')),mk('B',15,Date.parse('2026-11-01')),mk('C',15,Date.parse('2026-10-01'))];
-  const out=m.mergeChannelHits(groups,24);
-  assert.equal(out.length,24);
-  for(const c of ['A','B','C']) assert.ok(out.filter(h=>h.channelTitle===c).length>=8,c);
+  const groups=[mk('A',15,Date.parse('2026-12-07')),mk('B',15,Date.parse('2026-12-01')),mk('C',15,Date.parse('2026-11-20'))];
+  const out=m.mergeChannelHits(groups,12,Date.parse('2026-12-08'));
+  assert.equal(out.length,12);
+  for(const c of ['B','C']) assert.ok(out.filter(h=>h.channelTitle===c).length>=4,c);
   assert.deepEqual(out.map(h=>h.publishedAt),[...out.map(h=>h.publishedAt)].sort().reverse());
   assert.equal(new Set(out.map(h=>h.videoId)).size,out.length);
+});
+test('screen-sized selection: every channel with fresh uploads is represented; channels with only old videos are not padded in',()=>{
+  const m=makeSourceLoader()('lib/curated-channels-core.ts');
+  const now=Date.parse('2026-12-08');const mk=(ch,n,base)=>Array.from({length:n},(_,i)=>({videoId:`${ch}${String(i).padStart(10,'0')}`.slice(0,11),title:'t',channelTitle:ch,publishedAt:new Date(base-i*3600e3).toISOString(),watchUrl:'',thumbnailUrl:''}));
+  const groups=[mk('A',15,now-3600e3),mk('B',15,now-5*86400e3),mk('C',15,now-10*86400e3),mk('D',15,now-90*86400e3)];
+  const out=m.mergeChannelHits(groups,12,now);
+  assert.equal(out.length,12);
+  for(const c of ['A','B','C']) assert.ok(out.some(h=>h.channelTitle===c),c);
+  assert.ok(out.filter(h=>h.channelTitle==='D').length===0,'old-only channel is not forced in');
+  assert.deepEqual(m.videosStatusUrls(Array.from({length:120},(_,i)=>`v${String(i).padStart(10,'0')}`)).length,3);
 });
