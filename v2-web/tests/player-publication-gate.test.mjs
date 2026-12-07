@@ -65,12 +65,13 @@ test('approvals never cross environments', () => {
   assert.equal(devOnly.size, 0);
 });
 
-test('legacy players stay visible; new SFL2026 / Top8 players stay hidden until approved', () => {
+test('legacy players stay visible; SFL2026 players are visible only in Development (approved 2026-12-07); unapproved players stay hidden', () => {
   for (const keys of [prodKeys(), devKeys()]) {
     assert.equal(gate.isPublicPlayerIdentity(TOKIDO.id, TOKIDO.slug, keys), true);
-    assert.equal(gate.isPublicPlayerIdentity(RYUKICHI_DEV.id, RYUKICHI_DEV.slug, keys), false);
     assert.equal(gate.isPublicPlayerIdentity(KAKERU_DEV.id, KAKERU_DEV.slug, keys), false);
   }
+  assert.equal(gate.isPublicPlayerIdentity(RYUKICHI_DEV.id, RYUKICHI_DEV.slug, devKeys()), true);
+  assert.equal(gate.isPublicPlayerIdentity(RYUKICHI_DEV.id, RYUKICHI_DEV.slug, prodKeys()), false, 'approval never crosses to Production');
   assert.equal(gate.isPublicPlayerIdentity(BLAZ.id, BLAZ.slug, prodKeys()), true);
 });
 
@@ -191,18 +192,18 @@ test('Development connection shows only explicit Development rows', async () => 
   process.env.NEXT_PUBLIC_SUPABASE_URL = DEV_URL;
   try {
     const api = playersApi(client({ players }), []);
-    assert.deepEqual((await api.listDirectoryPlayers()).map(p => p.slug), ['tokido']);
+    assert.deepEqual((await api.listDirectoryPlayers()).map(p => p.slug), ['tokido', 'ryukichi']);
     assert.equal(await api.getPlayerBySlug('blaz'), null);
   } finally { process.env.NEXT_PUBLIC_SUPABASE_URL = saved; }
 });
-test('SFL2026 Development rows are prepared but NOT effective until the owner approves (no invented approval evidence)',()=>{
+test('SFL2026 Development rows are effective (owner bulk approval recorded), Development only, Production untouched',()=>{
   const g=gate;
-  assert.equal(g.PENDING_SFL2026_DEVELOPMENT_PLAYERS.length,39);
-  assert.ok(g.PENDING_SFL2026_DEVELOPMENT_PLAYERS.every(r=>r.environment==='development'&&/^PENDING_OWNER_APPROVAL/.test(r.evidence)));
+  assert.equal(g.SFL2026_DEVELOPMENT_APPROVED_PLAYERS.length,39);
+  assert.ok(g.SFL2026_DEVELOPMENT_APPROVED_PLAYERS.every(r=>r.environment==='development'&&r.basis==='INDIVIDUAL_APPROVAL'&&/Owner bulk approval 2026-12-07/.test(r.evidence)));
   const dev=g.publicPlayerIdentityKeys('development');
-  for(const r of g.PENDING_SFL2026_DEVELOPMENT_PLAYERS) assert.equal(dev.has(`${r.playerId}:${r.playerSlug}`),false,r.playerSlug);
+  for(const r of g.SFL2026_DEVELOPMENT_APPROVED_PLAYERS) assert.equal(dev.has(`${r.playerId}:${r.playerSlug}`),true,r.playerSlug);
+  assert.equal(dev.size,48);
   assert.equal(g.publicPlayerIdentityKeys('production').size,41);
-  // prepared (39) + legacy mirror (9, tokido already public) covers all 48 SFL players on Development
-  const ids=new Set([...g.PENDING_SFL2026_DEVELOPMENT_PLAYERS,...g.LEGACY_DEVELOPMENT_MIRROR_PLAYERS].map(r=>r.playerSlug));
-  assert.equal(ids.size,48);
+  const prod=g.publicPlayerIdentityKeys('production');
+  for(const r of g.SFL2026_DEVELOPMENT_APPROVED_PLAYERS) assert.equal(prod.has(`${r.playerId}:${r.playerSlug}`),false,r.playerSlug);
 });

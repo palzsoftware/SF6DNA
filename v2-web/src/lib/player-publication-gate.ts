@@ -83,51 +83,51 @@ export const LEGACY_DEVELOPMENT_MIRROR_PLAYERS: readonly PlayerPublicationRow[] 
 export const INDIVIDUALLY_APPROVED_PLAYERS: readonly PlayerPublicationRow[] = [];
 
 /**
- * Development rows PREPARED for the SFL2026 players, NOT effective: they are deliberately not part of ALL_ROWS.
- * Move them into INDIVIDUALLY_APPROVED_PLAYERS only after the owner's recorded approval (replace the evidence with that reference),
- * together with the approved Development DB update (MASTER/PLAYER48_DEV_BULK_CHANGE_CANDIDATE_20261207.sql). Never copy to Production (UUIDs differ).
+ * SFL2026 players (Development only), individually approved by the owner in the V171/V172 bulk approval of 2026-12-07
+ * (Development DB update + Development gate rows + Push to cand/v63-release-preview). Production UUIDs differ for 24 of 48 players:
+ * never copy these rows to Production. Ledger: MASTER/SF6DNA_MASTER_LEDGER.md V172, ID map: MASTER/PLAYER48_ID_GATE_MAP_20261207.csv.
  */
-const PENDING_OWNER_APPROVAL = "PENDING_OWNER_APPROVAL: no approval recorded yet (MASTER/PLAYER48_ID_GATE_MAP_20261207.csv)";
-export const PENDING_SFL2026_DEVELOPMENT_PLAYERS: readonly PlayerPublicationRow[] = [
-  { environment: "development", playerId: "0b1001f0-8f5b-413c-b466-455273239867", playerSlug: "2bassa", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "0f15ca45-13d9-48c4-aec1-48f53b9ebec0", playerSlug: "acqua", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "ebbdd60b-d733-486f-b6e2-e61d35f19f17", playerSlug: "adelie", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "dca58064-9f76-4fee-982d-f624698db658", playerSlug: "akira-cammy", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "78d2c3bf-8074-4098-b152-607229b7aaac", playerSlug: "bonchan", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "8ee95472-918e-4e26-973f-229d013428bc", playerSlug: "cosa", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "beb71f4d-8a13-4a75-8a76-d4b3dd869e87", playerSlug: "daigo", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "7a90ef97-9573-40e9-b2ad-10dbfcfc62af", playerSlug: "fujimura", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "6c068ce4-7bb9-4c2e-ad2c-37159e9f7623", playerSlug: "fuudo", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "747b1ec4-1a50-4248-ab49-961ed880e003", playerSlug: "gachikun", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "013ddba8-c557-4162-8f9f-636ae67568ff", playerSlug: "hibiki", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "002a208f-3804-4a01-908a-72d713390998", playerSlug: "hikaru-aki", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "942d66dd-0840-433d-be18-81f867799116", playerSlug: "itabashi-zangief", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "53b40fa8-2fe7-4f68-8e81-6f60c61850f4", playerSlug: "johnny", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "fe1a20d8-4341-408b-b02a-1308c1cafe6f", playerSlug: "jr", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "cba12da5-5ffe-41c6-8b06-d159f7366c64", playerSlug: "kawano", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "b8123b68-73ab-47cd-8e96-66a19b742430", playerSlug: "kazunoko", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "8b2973ca-8f44-405e-b283-f18ebe8eb2af", playerSlug: "keib", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "9f875c6c-f62a-40fb-a377-704c96bf4e0c", playerSlug: "kincho-terry", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "1417f9b3-60a4-4837-919f-d0f9fc2e5415", playerSlug: "kobayan", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "a7c857d1-688b-420d-bfa2-5182d3b7d007", playerSlug: "machabo", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "ae0979da-221d-4103-a359-ab77e07e425c", playerSlug: "mago", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "b2aa9518-06eb-45d1-bf37-e39147173072", playerSlug: "menard", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "e55d5abe-c01b-4f34-b4a6-6a68875b10f9", playerSlug: "mizuha", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "d04a2537-3071-4ee5-944b-6241d8422b8a", playerSlug: "mocchi", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "383d3822-4380-4a7e-abb0-dd2e1107e970", playerSlug: "moke", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "4398b674-1d5d-4725-a322-ecf5a61fef29", playerSlug: "momochi", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "50e69eec-324e-4a14-ab05-d4a17153d499", playerSlug: "nauman", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "94514ef4-6035-4d16-8b7d-5b0b0e800efa", playerSlug: "otani", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "aad1fb9f-1890-4822-8959-32937215f949", playerSlug: "pugera", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "35f872d6-5217-4ac5-8f5f-6cacfbd08671", playerSlug: "raoyamu", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "b3f67376-cb75-4b44-8b2d-ef50058a1b98", playerSlug: "ryukichi", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "98d27414-aaae-4367-95a6-54bb1897d0cb", playerSlug: "sahara-ed", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "a9168dfc-4134-46fc-b133-5ba6c8c229c8", playerSlug: "seiya", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "b179dd80-e897-40a9-855f-5af4f3ac97ee", playerSlug: "takagi", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "b8639b00-f40b-4273-afea-7a6afe797cc3", playerSlug: "torimeshi", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "b873fd7a-8989-4012-af27-5048b973f880", playerSlug: "wabiichi", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "7764028a-a2a1-4521-9d71-f767cb23522d", playerSlug: "yanai", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
-  { environment: "development", playerId: "42057adf-9dc1-422d-b991-867f140009f3", playerSlug: "yas", basis: "INDIVIDUAL_APPROVAL", evidence: PENDING_OWNER_APPROVAL },
+const SFL2026_DEV_APPROVAL = "Owner bulk approval 2026-12-07 (V171 request; Development DB update + gate rows); ID map MASTER/PLAYER48_ID_GATE_MAP_20261207.csv";
+export const SFL2026_DEVELOPMENT_APPROVED_PLAYERS: readonly PlayerPublicationRow[] = [
+  { environment: "development", playerId: "0b1001f0-8f5b-413c-b466-455273239867", playerSlug: "2bassa", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "0f15ca45-13d9-48c4-aec1-48f53b9ebec0", playerSlug: "acqua", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "ebbdd60b-d733-486f-b6e2-e61d35f19f17", playerSlug: "adelie", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "dca58064-9f76-4fee-982d-f624698db658", playerSlug: "akira-cammy", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "78d2c3bf-8074-4098-b152-607229b7aaac", playerSlug: "bonchan", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "8ee95472-918e-4e26-973f-229d013428bc", playerSlug: "cosa", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "beb71f4d-8a13-4a75-8a76-d4b3dd869e87", playerSlug: "daigo", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "7a90ef97-9573-40e9-b2ad-10dbfcfc62af", playerSlug: "fujimura", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "6c068ce4-7bb9-4c2e-ad2c-37159e9f7623", playerSlug: "fuudo", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "747b1ec4-1a50-4248-ab49-961ed880e003", playerSlug: "gachikun", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "013ddba8-c557-4162-8f9f-636ae67568ff", playerSlug: "hibiki", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "002a208f-3804-4a01-908a-72d713390998", playerSlug: "hikaru-aki", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "942d66dd-0840-433d-be18-81f867799116", playerSlug: "itabashi-zangief", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "53b40fa8-2fe7-4f68-8e81-6f60c61850f4", playerSlug: "johnny", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "fe1a20d8-4341-408b-b02a-1308c1cafe6f", playerSlug: "jr", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "cba12da5-5ffe-41c6-8b06-d159f7366c64", playerSlug: "kawano", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "b8123b68-73ab-47cd-8e96-66a19b742430", playerSlug: "kazunoko", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "8b2973ca-8f44-405e-b283-f18ebe8eb2af", playerSlug: "keib", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "9f875c6c-f62a-40fb-a377-704c96bf4e0c", playerSlug: "kincho-terry", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "1417f9b3-60a4-4837-919f-d0f9fc2e5415", playerSlug: "kobayan", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "a7c857d1-688b-420d-bfa2-5182d3b7d007", playerSlug: "machabo", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "ae0979da-221d-4103-a359-ab77e07e425c", playerSlug: "mago", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "b2aa9518-06eb-45d1-bf37-e39147173072", playerSlug: "menard", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "e55d5abe-c01b-4f34-b4a6-6a68875b10f9", playerSlug: "mizuha", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "d04a2537-3071-4ee5-944b-6241d8422b8a", playerSlug: "mocchi", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "383d3822-4380-4a7e-abb0-dd2e1107e970", playerSlug: "moke", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "4398b674-1d5d-4725-a322-ecf5a61fef29", playerSlug: "momochi", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "50e69eec-324e-4a14-ab05-d4a17153d499", playerSlug: "nauman", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "94514ef4-6035-4d16-8b7d-5b0b0e800efa", playerSlug: "otani", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "aad1fb9f-1890-4822-8959-32937215f949", playerSlug: "pugera", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "35f872d6-5217-4ac5-8f5f-6cacfbd08671", playerSlug: "raoyamu", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "b3f67376-cb75-4b44-8b2d-ef50058a1b98", playerSlug: "ryukichi", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "98d27414-aaae-4367-95a6-54bb1897d0cb", playerSlug: "sahara-ed", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "a9168dfc-4134-46fc-b133-5ba6c8c229c8", playerSlug: "seiya", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "b179dd80-e897-40a9-855f-5af4f3ac97ee", playerSlug: "takagi", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "b8639b00-f40b-4273-afea-7a6afe797cc3", playerSlug: "torimeshi", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "b873fd7a-8989-4012-af27-5048b973f880", playerSlug: "wabiichi", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "7764028a-a2a1-4521-9d71-f767cb23522d", playerSlug: "yanai", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
+  { environment: "development", playerId: "42057adf-9dc1-422d-b991-867f140009f3", playerSlug: "yas", basis: "INDIVIDUAL_APPROVAL", evidence: SFL2026_DEV_APPROVAL },
 ];
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -148,7 +148,7 @@ export function playerPublicationEnvironment(supabaseUrl: string | undefined = p
 }
 
 const ALL_ROWS: readonly PlayerPublicationRow[] = [
-  ...LEGACY_PRODUCTION_PUBLIC_PLAYERS, ...LEGACY_DEVELOPMENT_MIRROR_PLAYERS, ...INDIVIDUALLY_APPROVED_PLAYERS,
+  ...LEGACY_PRODUCTION_PUBLIC_PLAYERS, ...LEGACY_DEVELOPMENT_MIRROR_PLAYERS, ...INDIVIDUALLY_APPROVED_PLAYERS, ...SFL2026_DEVELOPMENT_APPROVED_PLAYERS,
 ];
 
 /** Rows of one environment only; approvals never cross environments. */
