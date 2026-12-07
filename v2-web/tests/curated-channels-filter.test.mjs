@@ -68,3 +68,12 @@ test('pre-SF6 event videos are blocked: event-only titles need a date on/after 2
     it('ddddddddddd','Street Fighter 6 Reveal Trailer','2022-02-01T00:00:00Z')]};
   assert.deepEqual(mod.parsePlaylistItems(json,id,'official').map(h=>h.videoId).sort(),['bbbbbbbbbbb','ddddddddddd']);
 });
+test('earlier-title uploads posted after the SF6 launch are excluded even with an official event word',()=>{
+  const o=t=>mod.isAllowedTitle(t,'official'), p=t=>mod.isAllowedTitle(t,'personal');
+  for(const t of ['SFV Street Fighter League Pro-US Week 3','Street Fighter V - Capcom Cup 2019 Finals','【スト5】CAPCOM CUP 2018','USF4 Evo Moment 37 World Warrior','Street Fighter IV World Warrior','ストリートファイターV SFL','SF4 SFL 2012','3rd Strike Capcom Cup','Street Fighter League SFV'])
+    assert.equal(o(t),false,t);
+  for(const t of ['【スト5】ガイル','SFV ranked','Street Fighter V combo']) assert.equal(p(t),false,t);
+  // SF6 wording still passes, including titles that mention SFVI/Street Fighter VI
+  for(const t of ['SFVI World Warrior Regional','Street Fighter VI - SFL JAPAN 2026','【スト6】SFL 第9節','SF6 vs SFV 違い']) assert.equal(o(t),true,t);
+  assert.equal(o('Street Fighter League JAPAN 2026 Division S'),true);
+});

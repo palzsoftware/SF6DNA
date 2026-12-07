@@ -41,10 +41,13 @@ export function isSf6Title(title: string | null | undefined): boolean {
 const OFFICIAL_EVENT_TITLE = /(?:(?<![A-Za-z])SFL(?![A-Za-z])|street\s*fighter\s*league|ストリートファイターリーグ|world\s*warrior|capcom\s*cup|CAPCOM\s*Pro\s*Tour|ストリートファイター\s*リーグ)/i;
 /** Other games, chatter and unboxing/merch content stay excluded even on official channels. */
 const NON_SF6_CONTENT = /(?:monster\s*hunter|モンスターハンター|モンハン|resident\s*evil|バイオハザード|devil\s*may\s*cry|onimusha|鬼武者|dragon'?s\s*dogma|pragmata|ぷらぐまた|開封|unboxing|雑談|movie|映画|trailer\s*for\s*the\s*movie|figure|フィギュア|amiibo)/i;
+/** Explicit earlier-title markers (SFV/SF5/SFIV/SFIII/SF2/Alpha/ストV...). Re-uploads dated after the SF6 launch must not pass on an event word alone. */
+const OLD_GAME_TITLE = /(?:(?<![A-Za-z0-9])SF\s?(?:5|V|4|IV|3|III|2|II)(?![A-Za-z0-9])|street\s*fighter\s*(?:5|v|4|iv|3|iii|2|ii|alpha|zero|x\s*tekken)(?![A-Za-z0-9])|ストリートファイター\s*(?:5|v|4|iv|3|iii|2|ii|zero|ゼロ|alpha|アルファ)(?![A-Za-z0-9])|スト\s?(?:5|v|4|iv|3|iii|2|ii)(?![A-Za-z0-9])|ultra\s*street\s*fighter|3rd\s*strike|サードストライク|(?<![A-Za-z])(?:ssf2|usf4|sfv|sfiv|sf5|sf4)(?![A-Za-z0-9]))/i;
 export function isAllowedTitle(title: string | null | undefined, kind: ChannelKind = "personal"): boolean {
   if (typeof title !== "string") return false;
   const t = title.normalize("NFKC");
   if (NON_SF6_CONTENT.test(t) && !SF6_TITLE.test(t)) return false;
+  if (OLD_GAME_TITLE.test(t) && !SF6_TITLE.test(t)) return false;
   if (SF6_TITLE.test(t)) return !/(?:開封|unboxing)/i.test(t);
   return kind === "official" && OFFICIAL_EVENT_TITLE.test(t);
 }
