@@ -1,5 +1,21 @@
 import type { NextConfig } from "next";
 
+// Report-Only CSP (observation first; nothing is blocked). 'unsafe-inline' remains for the theme bootstrap and Next.js
+// inline flight scripts until a nonce/hash strategy is audited. Tighten only after Preview console reports are clean.
+const cspReportOnly = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://i.ytimg.com https://raw.githubusercontent.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+  "media-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -14,6 +30,7 @@ const nextConfig: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
         { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
       ],
     }];
   },

@@ -9,6 +9,9 @@ const page = readFileSync(join(here, "../src/app/tools/player-candidates/page.ts
 test("確認ページは本番では404、未ログインはログインへ、noindex、動的描画", () => {
   assert.ok(page.indexOf("assertAnalysisPreview()") < page.indexOf("auth.getUser()"));
   assert.ok(page.indexOf("auth.getUser()") < page.indexOf("candidates.map"));
+  assert.match(page, /\.from\("profiles"\)\.select\("role"\)/);
+  assert.match(page, /profile\?\.role !== "admin"\) notFound\(\)/);
+  assert.ok(page.indexOf('role !== "admin"') < page.indexOf("candidates.map"));
   assert.match(page, /redirect\("\/auth\?next=\/tools\/player-candidates"\)/);
   assert.match(page, /index: false, follow: false/);
   assert.match(page, /force-dynamic/);

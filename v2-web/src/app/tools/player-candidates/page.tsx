@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { getSupabaseAuthServerClient } from "@/lib/supabase/auth-server";
 import { safeExternalUrl } from "@/lib/safe-external-url";
@@ -19,7 +19,7 @@ const ROWS = [
 
 /**
  * Non-public verification view of the 48 publication candidates.
- * Only on Vercel Preview/Development (404 in production) and only for a signed-in user.
+ * Only on Vercel Preview/Development (404 in production) and only for a signed-in administrator.
  * It does not change approval flags, DB rows, RLS or any public player page.
  */
 export default async function PlayerCandidatesPage() {
@@ -27,6 +27,9 @@ export default async function PlayerCandidatesPage() {
   const supabase = await getSupabaseAuthServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/auth?next=/tools/player-candidates");
+  // Administrators only (profiles.role = "admin"); everyone else sees a 404, so the page does not reveal itself.
+  const { data: profile, error } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  if (error || profile?.role !== "admin") notFound();
   return (
     <div className="site-shell page-stack">
       <section className="info-panel">
