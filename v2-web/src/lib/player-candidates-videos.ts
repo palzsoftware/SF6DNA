@@ -35,3 +35,30 @@ export function officialMatchupsForPlayer(slug: string, source: readonly RawFact
   return out;
 }
 export const watchUrl = (youtubeId: string) => (YT_ID.test(youtubeId) ? `https://www.youtube.com/watch?v=${youtubeId}` : null);
+
+export type MatchupSearchRow = { youtubeId: string; title: string; a: { name: string; slug: string | null; character: string }; b: { name: string; slug: string | null; character: string }; tournament: string; format: string; approval: "PENDING" };
+export type MatchupSearchQuery = { player?: string; character?: string; opponentCharacter?: string };
+const MAX_Q = 60;
+
+/**
+ * Preview 対面検索 over the 34 official-metadata match candidates (side-agnostic, PENDING only).
+ * player: name/slug substring on either side. character: that character appears on either side.
+ * character + opponentCharacter: the pair appears in either order (A vs B == B vs A). Bounded input, no DB, read-only.
+ */
+export function searchOfficialMatchups(query: MatchupSearchQuery = {}, source: readonly RawFact[] = (officialFacts as unknown as { candidates: RawFact[] }).candidates): MatchupSearchRow[] {
+  const clean = (v?: string) => norm((v ?? "").slice(0, MAX_Q));
+  const p = clean(query.player), c = clean(query.character), o = clean(query.opponentCharacter);
+  const rows: MatchupSearchRow[] = [];
+  for (const f of source) {
+    if (!YT_ID.test(f.youtubeId)) continue;
+    const a = { name: f.playerName, slug: f.playerSlug || null, character: f.playerCharacterSlug };
+    const b = { name: f.opponentName, slug: slugByName.get(norm(f.opponentName)) ?? null, character: f.opponentCharacterSlug };
+    if (p && ![a, b].some((s) => norm(s.name).includes(p) || norm(s.slug ?? "").includes(p))) continue;
+    const ca = norm(a.character), cb = norm(b.character);
+    if (c && o && !((ca === c && cb === o) || (ca === o && cb === c))) continue;
+    if (c && !o && ca !== c && cb !== c) continue;
+    if (!c && o && ca !== o && cb !== o) continue;
+    rows.push({ youtubeId: f.youtubeId, title: f.titleEvidence, a, b, tournament: f.tournament, format: f.format, approval: "PENDING" });
+  }
+  return rows;
+}

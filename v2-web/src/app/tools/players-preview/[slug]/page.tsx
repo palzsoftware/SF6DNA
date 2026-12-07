@@ -33,7 +33,7 @@ export default async function PlayersPreviewDetail({ params }: { params: Promise
           <div><dt>出身地</dt><dd>{player.region}</dd></div>
           <div><dt>SFL登録キャラ（開幕前の公式登録・現在のメインとは別）</dt><dd>{characterRoleLabels(player.characters).join(" / ")}</dd></div>
         </dl>
-        <p><Link href={`/tools/player-candidates#${slug}`}>出典と確認日を見る</Link>　<Link href="/tools/players-preview">一覧へ戻る</Link></p>
+        <p><Link href={`/tools/player-candidates#${slug}`}>出典と確認日を見る</Link>　<Link href="/tools/players-preview/matchups">対面検索</Link>　<Link href="/tools/players-preview">一覧へ戻る</Link></p>
       </section>
       <section className="info-panel" data-section="official-matchups">
         <h2>公式の対戦動画（PENDING・{matchups.length}件）</h2>

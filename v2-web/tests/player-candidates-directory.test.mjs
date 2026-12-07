@@ -58,3 +58,22 @@ test('detail page: preview-only, login+admin, read-only, links use validated You
   assert.doesNotMatch(p,/\.(insert|update|upsert|delete)\(/);assert.match(p,/robots: \{ index: false/);
   assert.match(read('../src/lib/player-candidates-videos.ts'),/YT_ID\.test/);
 });
+test('対面検索: 34 official matches searchable by player / character / character pair, side-agnostic, bounded input',()=>{
+  const vid=makeSourceLoader()('lib/player-candidates-videos.ts');
+  const all=vid.searchOfficialMatchups({});
+  assert.equal(all.length,34);assert.ok(all.every(r=>r.approval==='PENDING'&&/^[A-Za-z0-9_-]{11}$/.test(r.youtubeId)));
+  const r0=all[0];
+  const byPair=vid.searchOfficialMatchups({character:r0.a.character,opponentCharacter:r0.b.character});
+  assert.ok(byPair.some(r=>r.youtubeId===r0.youtubeId));
+  const swapped=vid.searchOfficialMatchups({character:r0.b.character,opponentCharacter:r0.a.character});
+  assert.deepEqual(swapped.map(r=>r.youtubeId).sort(),byPair.map(r=>r.youtubeId).sort());
+  assert.ok(vid.searchOfficialMatchups({player:r0.a.name}).some(r=>r.youtubeId===r0.youtubeId));
+  assert.ok(vid.searchOfficialMatchups({player:r0.b.name}).some(r=>r.youtubeId===r0.youtubeId));
+  assert.equal(vid.searchOfficialMatchups({player:'zzzz-no-such'}).length,0);
+  assert.equal(vid.searchOfficialMatchups({player:'x'.repeat(5000)}).length,0);
+});
+test('対面検索 page is admin-only Preview: guard order, noindex, read-only GET form',()=>{
+  const s=read('../src/app/tools/players-preview/matchups/page.tsx');
+  assert.ok(s.indexOf('assertAnalysisPreview()')<s.indexOf('auth.getUser()')&&s.indexOf('auth.getUser()')<s.indexOf('role !== "admin"'));
+  assert.match(s,/notFound\(\)/);assert.match(s,/noindex|index: false/);assert.match(s,/method="get"/);assert.doesNotMatch(s,/\.(insert|update|delete|upsert|rpc)\(/);
+});
