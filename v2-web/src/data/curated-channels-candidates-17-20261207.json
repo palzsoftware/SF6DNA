@@ -1,0 +1,279 @@
+{
+  "generated": "2026-12-07",
+  "note": "17 initial candidates (3 official adopted + 6 player-owned stage-1 + 8 third-party replay). NOT loaded by the app. Third-party replay channels and player-owned channels are distinguished by kind.",
+  "quota": {
+    "perChannelPlaylistItems": 1,
+    "channels": 17,
+    "playlistItemsUnitsPerDay": 17,
+    "videosListIdsMax": 50,
+    "videosListCallsIfAllFetched": 6,
+    "unitsPerDayIfAllFetched": 23,
+    "unitsPerDayCurrentTop24": 18,
+    "otherBucketLimit": 10000,
+    "searchBucketUntouched": true
+  },
+  "channels": [
+    {
+      "channelId": "UCu2Fxqf37DAZ0ZhIsd1FZwA",
+      "name": "Capcom Fighters JP",
+      "tier": "S",
+      "status": "adopted",
+      "kind": "official",
+      "evidence": "CAPCOM official channel (owner final confirmation recorded in approval ledger)"
+    },
+    {
+      "channelId": "UCPGuorlvarThSlwJpyTHOmQ",
+      "name": "Capcom Fighters",
+      "tier": "S",
+      "status": "adopted",
+      "kind": "official",
+      "evidence": "CAPCOM official channel (owner final confirmation recorded in approval ledger)"
+    },
+    {
+      "channelId": "UCVg9nCmmfIyP4QcGOnZZ9Qg",
+      "name": "Street Fighter",
+      "tier": "S",
+      "status": "adopted",
+      "kind": "official",
+      "evidence": "CAPCOM official channel (owner final confirmation recorded in approval ledger)"
+    },
+    {
+      "channelId": "UCIG27RighMGSjxvTPJgSzcQ",
+      "name": "ぷげら pugera",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "pugera"
+    },
+    {
+      "channelId": "UCzRzPAT-AjlPyec5yXG974g",
+      "name": "カワノKawano",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "kawano"
+    },
+    {
+      "channelId": "UCp_dcjCih34lTPNycKBSw7Q",
+      "name": "ガチくん /Gachikun",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "gachikun"
+    },
+    {
+      "channelId": "UCPB5UJ70KDnL_hy0TyT79NA",
+      "name": "ももち / Momochi",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "momochi/fujimura"
+    },
+    {
+      "channelId": "UCIEF_HU8Bx116tgJ0jHc1jw",
+      "name": "cosazekuのケンは是空",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "cosa"
+    },
+    {
+      "channelId": "UC-udqjj0_jxbrdqpf-fJDDA",
+      "name": "竹内ジョンチャンネル",
+      "tier": "A",
+      "status": "candidate",
+      "kind": "personal",
+      "evidence": "SFL official player data YouTube link equals this channelId (ledger 2026-12-04)",
+      "relatedPlayer": "john-takeuchi"
+    },
+    {
+      "channelId": "UCMSWrtLpEP6u7ikNcOQc41A",
+      "name": "昇龍拳",
+      "handle": "@shoryuken0",
+      "tier": "C",
+      "status": "candidate",
+      "kind": "third-party-replay",
+      "evidence": "channelId resolved from the owner-provided handle (public page). Operator/owner NOT verified; third-party re-poster, not the player.",
+      "content": "日本語タイトルで世界ランク上位プレイヤーのランクマ試合(プレイヤー名・キャラ明記)",
+      "matchesPerVideo": "1試合1動画(推定)",
+      "feedSample": {
+        "count": 15,
+        "from": "2026-12-04",
+        "to": "2026-12-07",
+        "perWeekEstimate": 52.5
+      },
+      "identifiable": {
+        "players": "title",
+        "characters": "title"
+      },
+      "rights": "UNCONFIRMED: source of footage (player/Capcom/tournament) and uploader permission unknown. Use API metadata + embed only; no download/re-hosting.",
+      "publicStatus": "public (RSS-visible); embeddable not yet checked per video"
+    },
+    {
+      "channelId": "UCIU-3euWxRAOD0Z2NW8HJGw",
+      "name": "SF6 Best Legend Replays",
+      "handle": "@sf6bestlegendreplays",
+      "tier": "C",
+      "status": "candidate",
+      "kind": "third-party-replay",
+      "evidence": "channelId resolved from the owner-provided handle (public page). Operator/owner NOT verified; third-party re-poster, not the player.",
+      "content": "ランクマ試合の切り抜き/ショート(選手名+キャラが多くのタイトルにある)",
+      "matchesPerVideo": "1試合1動画+ショート",
+      "feedSample": {
+        "count": 15,
+        "from": "2026-12-04",
+        "to": "2026-12-06",
+        "perWeekEstimate": 52.5
+      },
+      "identifiable": {
+        "players": "title",
+        "characters": "title"
+      },
+      "rights": "UNCONFIRMED: source of footage (player/Capcom/tournament) and uploader permission unknown. Use API metadata + embed only; no download/re-hosting.",
+      "publicStatus": "public (RSS-visible); embeddable not yet checked per video"
+    },
+    {
+      "channelId": "UC5AkBWKB-fnlEfwH8Geua_Q",
+      "name": "SF6 DOJO REPLAYS",
+      "handle": "@sf6dojoreplays",
+      "tier": "C",
+      "status": "candidate",
+      "kind": "third-party-replay",
+      "evidence": "channelId resolved from the owner-provided handle (public page). Operator/owner NOT verified; third-party re-poster, not the player.",
+      "content": "プレイヤー名(キャラ)付きの試合ハイライト",
+      "matchesPerVideo": "1試合1動画",
+      "feedSample": {
+        "count": 15,
+        "from": "2026-12-04",
+        "to": "2026-12-06",
+        "perWeekEstimate": 52.5
+      },
+      "identifiable": {
+        "players": "title",
+        "characters": "title"
+      },
+      "rights": "UNCONFIRMED: source of footage (player/Capcom/tournament) and uploader permission unknown. Use API metadata + embed only; no download/re-hosting.",
+      "publicStatus": "public (RSS-visible); embeddable not yet checked per video"
+    },
+    {
+      "channelId": "UCNYL3vmcSxh2TGNBRnhABVA",
+      "name": "SF6 Pro Players Replays",
+      "handle": "@sf6proplayersreplays",
+      "tier": "C",
+      "status": "candidate",
+      "kind": "third-party-replay",
+      "evidence": "channelId resolved from the owner-provided handle (public page). Operator/owner NOT verified; third-party re-poster, not the player.",
+      "content": "英語表記で「A (Char) vs B (Char)」+大会名/FULL GAMEPLAY(対戦者・キャラ両方がタイトルに明記)",
+      "matchesPerVideo": "1試合1動画",
+      "feedSample": {
+        "count": 15,
+        "from": "2026-11-28",
+        "to": "2026-12-07",
+        "perWeekEstimate": 13.1
+      },
+      "identifiable": {
+        "players": "title",
+        "characters": "title"
+      },
+      "rights": "UNCONFIRMED: source of footage (player/Capcom/tournament) and uploader permission unknown. Use API metadata + embed only; no download/re-hosting.",
+      "publicStatus": "public (RSS-visible); embeddable not yet checked per video"
+    },
+    {
+      "channelId": "UCfyayQ4D0EF3dX7ewM6PlNQ",
+      "name": "DBR - Database Replays",
+      "handle": "@databasereplays",
+      "tier": "C",
+      "status": "candidate",
+      "kind": "third-party-replay",
+      "evidence": "channelId resolved from the owner-provided handle (public page). Operator/owner NOT verified; third-party re-poster, not the player.",
+      "content": "「A (Char) vs B (Char)」形式(両者・両キャラ明記)",
+      "matchesPerVideo": "1試合1動画",
+      "feedSample": {
+        "count": 15,
+        "from": "2026-11-12",
+        "to": "2026-12-05",
+        "perWeekEstimate": 4.6
+      },
+      "identifiable": {
+        "players": "title",
+        "characters": "title"
+      },
+      "rights": "UNCONFIRMED: source of footage (player/Capcom/tournament) and uploader permission unknown. Use API metadata + embed only; no download/re-hosting.",
+      "publicStatus": "public (RSS-visible); embeddable not yet checked per video"
+    },
+    {
+      "channelId": "UC0_i-NEaRzCM2AgV3F1GOGw",
+      "name": "World Replays 4K",
+      "handle": "@worldreplays4k",
+      "tier": "C",
+      "status": "candidate",
+      "kind": "third-party-replay",
+      "evidence": "channelId resolved from the owner-provided handle (public page). Operator/owner NOT verified; third-party re-poster, not the player.",
+      "content": "「A (Char) vs B (Char)」形式(両者・両キャラ明記)",
+      "matchesPerVideo": "1試合1動画",
+      "feedSample": {
+        "count": 15,
+        "from": "2026-11-22",
+        "to": "2026-12-06",
+        "perWeekEstimate": 7.5
+      },
+      "identifiable": {
+        "players": "title",
+        "characters": "title"
+      },
+      "rights": "UNCONFIRMED: source of footage (player/Capcom/tournament) and uploader permission unknown. Use API metadata + embed only; no download/re-hosting.",
+      "publicStatus": "public (RSS-visible); embeddable not yet checked per video"
+    },
+    {
+      "channelId": "UCjCRmpVXnOENLO3J9h-ec6w",
+      "name": "SF6-MODERN",
+      "handle": "@sf6-modern",
+      "tier": "C",
+      "status": "candidate",
+      "kind": "third-party-replay",
+      "evidence": "channelId resolved from the owner-provided handle (public page). Operator/owner NOT verified; third-party re-poster, not the player.",
+      "content": "モダン操作のランクマ。プレイヤー名:キャラ(自キャラのみ。相手不明)",
+      "matchesPerVideo": "1試合1動画(推定)",
+      "feedSample": {
+        "count": 15,
+        "from": "2026-12-01",
+        "to": "2026-12-06",
+        "perWeekEstimate": 21.0
+      },
+      "identifiable": {
+        "players": "title",
+        "characters": "title"
+      },
+      "rights": "UNCONFIRMED: source of footage (player/Capcom/tournament) and uploader permission unknown. Use API metadata + embed only; no download/re-hosting.",
+      "publicStatus": "public (RSS-visible); embeddable not yet checked per video"
+    },
+    {
+      "channelId": "UC6N0CE-p_AWTG76ynEh3zcg",
+      "name": "SF6 Battlers Archive",
+      "handle": "@sf6_battlers_archive",
+      "tier": "C",
+      "status": "candidate",
+      "kind": "third-party-replay",
+      "evidence": "channelId resolved from the owner-provided handle (public page). Operator/owner NOT verified; third-party re-poster, not the player.",
+      "content": "1動画に複数試合(「A (Char) vs 相手キャラ1, 2, 3」形式)。選手名は自分のみ、相手キャラのみ判別",
+      "matchesPerVideo": "複数試合収録・相手名不明",
+      "feedSample": {
+        "count": 15,
+        "from": "2026-12-04",
+        "to": "2026-12-06",
+        "perWeekEstimate": 52.5
+      },
+      "identifiable": {
+        "players": "title",
+        "characters": "title"
+      },
+      "rights": "UNCONFIRMED: source of footage (player/Capcom/tournament) and uploader permission unknown. Use API metadata + embed only; no download/re-hosting.",
+      "publicStatus": "public (RSS-visible); embeddable not yet checked per video"
+    }
+  ]
+}
