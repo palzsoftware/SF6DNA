@@ -44,7 +44,10 @@ async function fetchChannels(): Promise<{ fetchedAt: number; items: LatestVideoH
     return { fetchedAt: Date.now(), items: applyVideoStatus(merged, await statusRes.json()) };
   } catch (error) { quota.noteFailure(); throw error; }
 }
-const cachedChannels = unstable_cache(fetchChannels, ["sf6dna-curated-channels-v1"], { revalidate: LATEST_VIDEO_CACHE_SECONDS, tags: [LATEST_VIDEO_CACHE_TAG] });
+/** The cache key carries the allowlist and a rules version, so changing channels or title/status rules never serves a stale 24h entry. */
+const CHANNEL_RULES_VERSION = "r3";
+const channelCacheKey = `sf6dna-curated-channels-${CHANNEL_RULES_VERSION}-${adoptedChannels(curatedChannelData).map((c) => c.channelId.slice(2, 8)).join("")}`;
+const cachedChannels = unstable_cache(fetchChannels, [channelCacheKey], { revalidate: LATEST_VIDEO_CACHE_SECONDS, tags: [LATEST_VIDEO_CACHE_TAG] });
 const cachedCategory = unstable_cache(fetchCategory, ["sf6dna-latest-youtube-v1"], { revalidate: LATEST_VIDEO_CACHE_SECONDS, tags: [LATEST_VIDEO_CACHE_TAG] });
 
 /** Registered DB videos (curated), newest first. Never mixed with auto-fetched hits. */

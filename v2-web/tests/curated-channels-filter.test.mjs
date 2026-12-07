@@ -83,3 +83,8 @@ test('every adopted personal channel is individually backed by a stage-1 candida
   const third=new Set(cand.filter(x=>x.kind==='third-party-replay').map(x=>x.channelId));
   for(const c of data.channels) assert.equal(third.has(c.channelId),false);
 });
+test('channel cache key depends on the allowlist and a rules version (no stale 24h entry after changing channels)',()=>{
+  const lib=readFileSync(new URL('../src/lib/latest-youtube-videos.ts',import.meta.url),'utf8');
+  assert.match(lib,/CHANNEL_RULES_VERSION/);assert.match(lib,/adoptedChannels\(curatedChannelData\)\.map\(\(c\) => c\.channelId\.slice\(2, 8\)\)/);
+  assert.doesNotMatch(lib,/\["sf6dna-curated-channels-v1"\]/);
+});
