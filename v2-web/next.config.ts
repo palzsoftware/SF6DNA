@@ -30,7 +30,8 @@ const nextConfig: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
         { key: "Strict-Transport-Security", value: "max-age=31536000" },
-        { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
+        // Preview/Development only: Production headers stay unchanged until the policy is reviewed and approved.
+        ...(process.env.VERCEL_ENV === "production" ? [] : [{ key: "Content-Security-Policy-Report-Only", value: cspReportOnly }]),
       ],
     }];
   },

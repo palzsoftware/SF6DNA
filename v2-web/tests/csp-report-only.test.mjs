@@ -16,3 +16,8 @@ test("CSP方針: 外部オリジンは画像(YouTubeサムネ・GitHub raw)とSu
 test("既存のセキュリティヘッダーを維持", () => {
   for (const k of ["X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy", "Strict-Transport-Security"]) assert.ok(src.includes(k), k);
 });
+
+test("CSP Report-OnlyはProductionでは付与せず、外部の報告収集先(report-uri/report-to)を持たない", () => {
+  assert.match(src, /process\.env\.VERCEL_ENV === "production" \? \[\]/);
+  assert.doesNotMatch(src, /report-uri|report-to|Reporting-Endpoints/i);
+});
