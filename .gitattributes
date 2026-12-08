@@ -1,0 +1,3 @@
+# Migrations contain text-replacement steps (e.g. 20260902085538) that only match LF line endings.
+# Keep them LF on every checkout, including Windows.
+supabase/migrations/*.sql text eol=lf
