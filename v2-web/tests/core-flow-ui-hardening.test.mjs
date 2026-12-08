@@ -24,6 +24,7 @@ function auth(action, clientThrows = false) {
   const { AuthForm } = load('auth-form.tsx', {
     react: h.react, 'react/jsx-runtime': jsx,
     'next/navigation': { useRouter: () => ({ replace: path => routes.push(path), refresh: () => calls.push('refresh') }) },
+    '@/lib/auth-error-message': load('../lib/auth-error-message.ts', {}),
     '@/lib/supabase/client': { getSupabaseBrowserClient: () => {
       if (clientThrows) throw Error('private configuration');
       return { auth: { signInWithPassword: action, signUp: action } };
