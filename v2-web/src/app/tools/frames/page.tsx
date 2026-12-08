@@ -73,7 +73,7 @@ export default async function FramesPage({ searchParams }: { searchParams: Promi
             <table><thead><tr><th>キャラ</th><th>技</th><th>入力</th><th>発生</th><th>持続</th><th>硬直</th><th>ガード時</th><th>比較</th><th>保存</th></tr></thead><tbody>
               {slice.map((r: any) => (
                 <tr key={r.id}><td>{r.charName}</td><td>{r.name}</td><td>{r.command}</td><td>{r.raw.startup ?? "—"}</td><td>{r.raw.active ?? "—"}</td><td>{r.raw.recovery ?? "—"}</td><td>{r.raw.block ?? "—"}</td>
-                  <td><Link href={href({ page: String(page) }, toggleCompare(compare, r.id, byId))}>{compare.includes(r.id) ? "外す" : "追加"}</Link></td><td><AddToCollectionButton kind="move" refId={r.id} label={`${r.charName} ${r.name}`} /></td></tr>
+                  <td><Link className="tool-row-action" href={href({ page: String(page) }, toggleCompare(compare, r.id, byId))}>{compare.includes(r.id) ? "外す" : "追加"}</Link></td><td><AddToCollectionButton kind="move" refId={r.id} label={`${r.charName} ${r.name}`} /></td></tr>
               ))}
             </tbody></table>
           </div>

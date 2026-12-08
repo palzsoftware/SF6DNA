@@ -58,3 +58,6 @@
 /* Forms inside .info-panel (analysis tools etc.): grid items may shrink, so a long <option> never widens the page on phones; fields are 44px touch targets. */
 form.info-panel[method="get"] > * { min-width: 0; }
 form.info-panel[method="get"] select, form.info-panel[method="get"] input:not([type="checkbox"]):not([type="radio"]) { box-sizing: border-box; width: 100%; max-width: 100%; min-height: 44px; }
+
+/* Row actions inside analysis tables (e.g. frame-table 追加/外す) are real touch targets. */
+.tool-row-action { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 8px; }
