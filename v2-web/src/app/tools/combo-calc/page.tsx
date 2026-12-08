@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { toolReturnLinks } from "@/lib/character-analysis-links";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { characterOptions, getFrameIndex } from "@/lib/analysis/punish-data";
 import { calculateCombo, parseComboString } from "@/lib/analysis/combo-calc.mjs";
@@ -60,6 +62,7 @@ export default async function ComboCalcPage({ searchParams }: { searchParams: Pr
           <Notes items={result.officialCorrectionNotes.map((n: any) => `${n.step}手目 ${n.move}: ${n.text}`)} title="公式の補正の記載" />
           <Notes items={result.unverified} title="未確認の事項" />
           <Notes items={result.warnings} />
+          {character ? <p>{toolReturnLinks("combo", character).map((l, n) => <span key={l.href}>{n ? "　" : ""}<Link href={l.href}>{l.label} →</Link></span>)}</p> : null}
         </section>
       ) : null}
     </div>

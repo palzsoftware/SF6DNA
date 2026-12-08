@@ -1,6 +1,8 @@
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { AdZone } from "@/components/ad-zone";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { toolReturnLinks } from "@/lib/character-analysis-links";
 import { getFrameIndex } from "@/lib/analysis/punish-data";
 import { DISTANCES, DISTANCE_LABEL, findPunishes, listUnsafeMoves } from "@/lib/analysis/punish-finder.mjs";
 
@@ -67,6 +69,7 @@ export default async function PunishFinderPage({ searchParams }: { searchParams:
           <ol>{result.results.map((r: any) => (
             <li key={r.key}><strong>{r.name}</strong> {controlType === "modern" ? (r.commandModern ?? "") : (r.command ?? "")} — 発生{r.startup}F・余裕{r.margin}F・ダメージ{r.damage ?? "?"}<br />{r.tierLabel}（参考。実機での確認が必要）</li>
           ))}</ol>
+          {defender && index.characters[defender] ? <p>{toolReturnLinks("punish", defender).map((l, n) => <span key={l.href}>{n ? "　" : ""}<Link href={l.href}>{l.label} →</Link></span>)}</p> : null}
         </section>
       ) : null}
       <AdZone page="analysis-tools" slot="tools-bottom" />

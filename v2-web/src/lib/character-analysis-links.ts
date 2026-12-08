@@ -16,3 +16,17 @@ export function characterAnalysisLink(tab: CharacterDetailTab, slug: string, pre
   if (tab === "combos") return { href: `/tools/combo-calc?character=${s}`, label: "このキャラのコンボダメージを計算（プレビュー）", note: "公式表の基礎ダメージの合計を出します。補正率は未検証の参考値です。" };
   return null;
 }
+
+export type ToolReturnLink = { href: string; label: string };
+
+/**
+ * Links shown under an analysis-tool result: back to the character tab the result relates to, and on to the 15-minute practice.
+ * Navigation only: no data is added. The tool pages themselves are Preview/Development only, so these links never appear in Production.
+ */
+export function toolReturnLinks(kind: "punish" | "combo", slug: string): ToolReturnLink[] {
+  if (!SLUG.test(slug)) return [];
+  const s = encodeURIComponent(slug);
+  const tab = kind === "punish" ? "counters" : "combos";
+  const tabLabel = kind === "punish" ? "このキャラの対策ページを見る" : "このキャラのコンボページを見る";
+  return [{ href: `/characters/${s}?tab=${tab}`, label: tabLabel }, { href: "/me/training", label: "15分練習で試す" }];
+}
