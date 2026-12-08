@@ -35,3 +35,21 @@ test('too many score keys and malformed JSON are rejected before the recommender
   assert.equal((await POST(req({ scores: [] }))).status, 400);
   assert.equal(seen.length, 0);
 });
+test('invalid UTF-8 bodies return 400 invalid_json, not 500, and never reach the recommender', async () => {
+  seen = [];
+  const bad = [
+    new Uint8Array([0x7b, 0x22, 0x73, 0x63, 0x6f, 0x72, 0x65, 0x73, 0x22, 0x3a, 0xff, 0xfe, 0x7d]), // {"scores":\xff\xfe}
+    new Uint8Array([0xc0, 0xaf]), // overlong
+    new Uint8Array([0xed, 0xa0, 0x80]), // lone surrogate
+    new Uint8Array([0x7b, 0x22, 0x73, 0x63, 0x6f, 0x72, 0x65, 0x73, 0x22, 0x3a, 0x7b, 0x22, 0x61, 0x5f, 0x31, 0x22, 0x3a, 0x35, 0x30, 0x7d, 0x2c, 0x22, 0x78, 0x22, 0x3a, 0x22, 0x80, 0x22, 0x7d]), // valid shape + stray continuation byte
+  ];
+  for (const raw of bad) {
+    const res = await POST(req(null, raw));
+    assert.equal(res.status, 400);
+    assert.equal((await res.json()).error, 'invalid_json');
+  }
+  assert.equal(seen.length, 0);
+  // limits unchanged: still 413 above 8192 bytes, valid UTF-8 (incl. multibyte) still accepted
+  assert.equal((await POST(req(null, new Uint8Array(9000).fill(0x20)))).status, 413);
+  assert.equal((await POST(req({ scores: { a_1: 50 }, note: 'テスト' }))).status, 200);
+});

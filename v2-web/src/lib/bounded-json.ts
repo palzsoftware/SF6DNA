@@ -29,5 +29,12 @@ export async function readBoundedJson(request: Request, maxBytes: number): Promi
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
-  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    // Invalid UTF-8 is a client input error (callers map SyntaxError to 400), not a server failure.
+    throw new SyntaxError("Invalid UTF-8 in JSON body");
+  }
+  return JSON.parse(text);
 }
