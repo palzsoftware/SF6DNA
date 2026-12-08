@@ -77,3 +77,7 @@
   .site-footer__nav > div { gap: 0; }
   .site-footer__nav a { display: flex; align-items: center; min-height: 40px; }
 }
+
+/* Long unbroken names/titles (player names, video titles, saved items) wrap instead of widening the phone layout. */
+main h1, main h2, main h3, main li, main li a, main dd, main figcaption, main article p { overflow-wrap: anywhere; }
+main li, main article, main section { min-width: 0; }
