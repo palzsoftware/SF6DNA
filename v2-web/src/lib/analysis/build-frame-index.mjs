@@ -18,7 +18,7 @@ export function buildFrameIndex(canon, idsFile) {
     if (!ch) { skipped++; continue; }
     const skill = String(r.skill ?? "");
     const cost = parseCost(skill, r.command);
-    const body = skill.replace(/^\[[^\]]+\]/, "").trim();
+    const body = skill.replace(/^(?:\[[^\]]+\]|【[^】]+】)/, "").trim();
     const strength = (STRENGTH.exec(body) || [])[1] ?? (cost.od ? "OD" : null);
     const startup = parseFrameValue(r.startup_frame);
     const block = parseFrameValue(r.block_frame);

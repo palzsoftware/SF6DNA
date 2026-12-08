@@ -194,3 +194,12 @@ test("defaults are frozen so callers cannot mutate shared assumptions", () => {
   assert.throws(() => { "use strict"; DEFAULT_ASSUMPTIONS.odDriveBars = 9; });
   assert.equal(exclusionReason(mv({ type: "PARRY" })), "移動・パリィ系は確反の対象外");
 });
+
+test("parseCost reads 【形態】 prefixes like [形態]: state, OD and SA cost are not lost", () => {
+  assert.deepEqual(parseCost("【ライトニングビースト】 SA1 シャウトオブアース", "23626 | 26236 + LP | MP | HP"), { sa: 1, od: false, ca: false, form: "ライトニングビースト", conditional: null });
+  const od = parseCost("【気流強化】 OD スピニング・ミキサー", "214 ＋ KK");
+  assert.equal(od.od, true); assert.equal(od.form, "気流強化");
+  assert.equal(parseCost("【ライトニングビースト】OD エレクトリックサンダー", "x").od, true, "no space after the bracket");
+  assert.deepEqual(parseCost("[強化] 波動拳", "236 ＋ P"), { sa: 0, od: false, ca: false, form: "強化", conditional: null }, "existing [ ] form unchanged");
+  assert.deepEqual(parseCost("立ち中P （ビーストチョップ）", "MP"), { sa: 0, od: false, ca: false, form: null, conditional: null }, "a move without a prefix is unchanged");
+});

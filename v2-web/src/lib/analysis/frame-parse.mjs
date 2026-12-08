@@ -63,9 +63,10 @@ export function parseCorrections(list) {
 export function parseCost(skill, command) {
   const name = String(skill ?? "");
   const cost = { sa: 0, od: false, ca: false, form: null, conditional: null };
-  const form = /^\[([^\]]+)\]/.exec(name);
-  if (form) cost.form = form[1];
-  const body = name.replace(/^\[[^\]]+\]/, "").trim();
+  // A leading [形態] or 【形態】 marks a state the move needs; both spellings appear in the official table.
+  const form = /^(?:\[([^\]]+)\]|【([^】]+)】)/.exec(name);
+  if (form) cost.form = form[1] ?? form[2];
+  const body = name.replace(/^(?:\[[^\]]+\]|【[^】]+】)/, "").trim();
   const sa = /^SA([123])\b/.exec(body);
   if (sa) cost.sa = Number(sa[1]);
   if (/^CA\b/.test(body)) { cost.ca = true; cost.sa = 3; }
