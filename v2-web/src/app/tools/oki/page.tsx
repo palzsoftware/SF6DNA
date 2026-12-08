@@ -33,6 +33,7 @@ export default async function OkiPage({ searchParams }: { searchParams: Promise<
       {result ? (
         <section className="info-panel" aria-live="polite">
           <h2>候補 {result.results.length} 件（入力: 起き上がり {result.wakeFrame}F）</h2>
+          {result.results.length === 0 ? <p>この条件で重ねられる技は見つかりませんでした。起き上がりフレーム・待つフレームの上限・「必殺技も含める」を変えて試してください。</p> : null}
           <ol>{result.results.map((r: any) => (
             <li key={r.key}><strong>{r.name}</strong> {r.command ?? ""} — 発生{r.startup}F・持続{r.active.a1}〜{r.active.a2}<br />
               待つフレーム {r.delayRange.min}〜{r.delayRange.max}F ／ 重なる深さ {r.depthRange.min}〜{r.depthRange.max}

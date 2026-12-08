@@ -34,5 +34,5 @@ test('chunked oversized input cancels before reading remaining chunks', async ()
 });
 test('malformed JSON and invalid UTF-8 fail safely', async () => {
   await assert.rejects(readBoundedJson(new Request('https://example.com', {method:'POST',body:'{'}), 100), SyntaxError);
-  await assert.rejects(readBoundedJson(new Request('https://example.com', {method:'POST',body:new Uint8Array([255])}), 100), TypeError);
+  await assert.rejects(readBoundedJson(new Request('https://example.com', {method:'POST',body:new Uint8Array([255])}), 100), SyntaxError); // SEC-UTF8-001: invalid UTF-8 is a client input error (SyntaxError -> 400), not a TypeError (-> 500)
 });

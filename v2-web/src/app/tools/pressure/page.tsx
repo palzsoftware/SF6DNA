@@ -39,6 +39,7 @@ export default async function PressurePage({ searchParams }: { searchParams: Pro
         <button type="submit" className="inline-button">検索</button>
       </form>
       {error ? <p role="alert" className="info-panel">入力エラー: {error}</p> : null}
+      {attacker && defender && index.characters[defender] && steps.length < 2 ? <p className="info-panel" role="status">技を2手以上選んで「検索」を押してください（現在 {steps.length} 手）。</p> : null}
       {result ? (
         <section className="info-panel" aria-live="polite">
           <h2>判定: {VERDICT[result.verdict] ?? result.verdict}</h2>
