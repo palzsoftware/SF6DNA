@@ -5,6 +5,8 @@ import Image from "next/image";
 import { DnaKeyVisual } from "@/components/brand-graphics";
 import { CharacterDetailTabs } from "@/components/character-detail-tabs";
 import type { CharacterDetailTab } from "@/lib/character-detail-tabs";
+import { characterAnalysisLink } from "@/lib/character-analysis-links";
+import { isAnalysisPreviewAllowed } from "@/lib/analysis/preview-guard";
 import Link from "next/link";
 import { CharacterMoveExplorer } from "./character-move-explorer";
 import { Sf6CommandInput } from "./sf6-command-input";
@@ -299,11 +301,20 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
       <Link className={styles.relatedLink} href={videoDirectoryUrl}>動画一覧を見る →</Link>
     </section> : null}
     {show("combos") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="combo" characterSlug={character.slug} previewContent={character.slug === "luke" ? localReferences : null} /> : null}
+    {show("combos") ? <AnalysisToolLink tab="combos" slug={character.slug} /> : null}
     {show("setplay") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="setplay" characterSlug={character.slug} /> : null}
     {show("sequences") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="sequence" characterSlug={character.slug} /> : null}
     {show("counters") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="counter" characterSlug={character.slug} /> : null}
+    {show("counters") ? <AnalysisToolLink tab="counters" slug={character.slug} /> : null}
     <AdZone page="character" slot="character-lower" />
     {show("overview") ? <section id="sources" tabIndex={-1} className={styles.section}><h2>情報源</h2><SourceLinks sources={character.sources} /></section> : null}
     {/* Strategy reference media is retained in source, hidden for Ver.1.0. */}
   </div>;
+}
+
+/** Preview-only link to the matching analysis tool (hidden in Production). */
+function AnalysisToolLink({ tab, slug }: { tab: CharacterDetailTab; slug: string }) {
+  const link = characterAnalysisLink(tab, slug, isAnalysisPreviewAllowed());
+  if (!link) return null;
+  return <p><Link className={styles.relatedLink} href={link.href}>{link.label} →</Link><br /><small>{link.note}</small></p>;
 }
