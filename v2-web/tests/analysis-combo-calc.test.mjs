@@ -125,3 +125,13 @@ test("real data: Ryu normals and specials resolve; official minimum-guarantee no
   assert.equal(withCurve.steps[3].floored, true);
   assert.equal(withCurve.gauge.ok, true);
 });
+
+test("hostile character keys are unknown characters, not inherited properties; steps must be an array", () => {
+  const index = buildFrameIndex({}, { characters: { me: { name: "自分", id: 1 } } });
+  for (const bad of ["constructor", "__proto__", "toString", "hasOwnProperty"]) {
+    assert.equal(index.characters[bad], undefined, bad);
+    assert.throws(() => calculateCombo(index, { character: bad, steps: [{ damage: 100 }] }), /unknown character/, bad);
+  }
+  assert.throws(() => calculateCombo(index, { character: "me" }), /steps must be an array/);
+  assert.equal(calculateCombo(index, { character: "me", steps: [{ damage: 100 }] }).status, "UNSCALED_ONLY");
+});

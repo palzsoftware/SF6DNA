@@ -6,7 +6,8 @@ const SLUG = { deejay: "dee-jay" }; // official TXT uses "deejay"; product slug 
 
 export function buildFrameIndex(canon, idsFile) {
   const ids = idsFile.characters;
-  const characters = {};
+  // No prototype: user-supplied slugs such as "constructor" / "__proto__" must be "unknown character", never an inherited property.
+  const characters = Object.create(null);
   for (const [slug, v] of Object.entries(ids)) characters[slug] = { slug, name: v.name, id: v.id, moves: [] };
   const STRENGTH = /^(弱|中|強|OD)\s/;
   let skipped = 0;

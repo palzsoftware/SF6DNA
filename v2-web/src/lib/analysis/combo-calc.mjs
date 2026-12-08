@@ -125,6 +125,7 @@ function applyRounding(x, mode) { return mode === "ceil" ? Math.ceil(x) : mode =
  */
 export function calculateCombo(index, input, ruleset = null, assumptions = DEFAULT_GAUGE_ASSUMPTIONS, trusted = TRUSTED_APPROVALS) {
   const { ch } = buildLookup(index, input.character);
+  if (!Array.isArray(input.steps)) throw new Error("コンボの手順が不正です（invalid: steps must be an array）");
   const warnings = [];
   const steps = [];
   let saNeeded = 0, driveNeeded = 0, needsCaHealth = false, odMoves = 0, odUnknown = 0;
