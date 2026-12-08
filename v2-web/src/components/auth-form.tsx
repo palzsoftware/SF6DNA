@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { loginErrorMessage, signupErrorMessage } from "@/lib/auth-error-message";
 
 export function AuthForm({ nextPath = "/" }: { nextPath?: string }) {
   const router = useRouter();
@@ -18,7 +19,7 @@ export function AuthForm({ nextPath = "/" }: { nextPath?: string }) {
       const supabase = getSupabaseBrowserClient();
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) {
-        setMessage("ログインできませんでした。メールアドレスとパスワードを確認してください。");
+        setMessage(loginErrorMessage(error));
         return;
       }
       router.replace(nextPath);
@@ -36,7 +37,7 @@ export function AuthForm({ nextPath = "/" }: { nextPath?: string }) {
     try {
       const supabase = getSupabaseBrowserClient();
       const { error } = await supabase.auth.signUp({ email, password });
-      setMessage(error ? "アカウントを作成できませんでした。" : "登録処理を受け付けました。確認メールが必要な場合はメールを確認してください。");
+      setMessage(error ? signupErrorMessage(error) : "登録処理を受け付けました。確認メールが必要な場合はメールを確認してください。");
     } catch {
       setMessage("アカウントを作成できませんでした。接続を確認して、もう一度お試しください。");
     } finally {
