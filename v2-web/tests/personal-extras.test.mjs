@@ -60,3 +60,13 @@ test("pages are Preview-gated and no network/DB in the module", () => {
   assert.doesNotMatch(src, /fetch\(|supabase|XMLHttpRequest/);
   assert.match(readFileSync(new URL("../src/app/me/collection/page.tsx", import.meta.url), "utf8"), /assertAnalysisPreview\(\)/);
 });
+
+test("collection button: reports every outcome, never renders silently on identity error, storage contract untouched", () => {
+  const btn = readFileSync(new URL("../src/components/add-to-collection-button.tsx", import.meta.url), "utf8");
+  assert.match(btn, /role="status"/);
+  assert.match(btn, /aria-live="polite"/);
+  assert.match(btn, /state\.status === "error"/, "identity error must be surfaced, not hidden");
+  for (const m of ["追加しました", "外しました", "保存できませんでした"]) assert.ok(btn.includes(m), m);
+  assert.match(btn, /toggleCollectionItem\(owner, \{ kind, ref: refId, label \}\)/, "same toggle call and arguments as before");
+  assert.doesNotMatch(btn, /fetch\(|supabase|localStorage/, "button must not touch storage or network directly");
+});
