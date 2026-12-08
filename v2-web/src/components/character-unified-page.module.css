@@ -76,7 +76,7 @@
 .frames dd { margin-top: 2px; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .frameVariant { margin-block: 4px; }
 .moveDetails { margin-top: 8px; padding-top: 6px; }
-.moveDetails summary { padding: 4px 0; font-size: .85rem; }
+.moveDetails summary { display: flex; align-items: center; min-height: 44px; padding: 4px 0; font-size: .85rem; }
 @media (max-width: 640px) { .mediaSlot { height: 144px; } }
 
 /* Full source frame: never constrain a taller video inside an undersized slot. */

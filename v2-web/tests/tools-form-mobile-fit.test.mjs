@@ -20,3 +20,8 @@ test("the rule is scoped to GET forms so POST/admin forms keep their layout", ()
   assert.doesNotMatch(css, /^form\.info-panel (select|input)/m);
   assert.doesNotMatch(css, /^form\.info-panel > \*/m);
 });
+
+test("move card detail toggle is a 44px touch target on phones", () => {
+  const moduleCss = readFileSync(new URL("../src/components/character-unified-page.module.css", import.meta.url), "utf8");
+  assert.match(moduleCss, /\.moveDetails summary \{[^}]*min-height: 44px/);
+});
