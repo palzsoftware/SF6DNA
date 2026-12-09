@@ -39,7 +39,7 @@ export default async function FramesPage({ searchParams }: { searchParams: Promi
   const hiddenCmp = compare.length ? <input type="hidden" name="cmp" value={compare.join(",")} /> : null;
   return (
     <div className="site-shell page-stack">
-      <AnalysisHero tag="FRAME SEARCH" title="フレームデータ検索">
+      <AnalysisHero tag="FRAME SEARCH" title="フレームデータ検索" held={getFrameIndex().held.length}>
         公式フレーム表（全キャラ）を、キャラ・技種別・発生・ガード時有利不利・持続で絞り込み、最大4技を並べて比較できます。数値として読めない値（注記・不明）は範囲指定の結果から外し、その件数を表示します。{PATCH_NOTE}
       </AnalysisHero>
       <form method="get" className="info-panel" style={{ display: "grid", gap: 12 }}>

@@ -3,6 +3,7 @@ import { AdZone } from "@/components/ad-zone";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { toolReturnLinks } from "@/lib/character-analysis-links";
+import { HeldNote } from "../_components/analysis";
 import { getFrameIndex } from "@/lib/analysis/punish-data";
 import { DISTANCES, DISTANCE_LABEL, findPunishes, listUnsafeMoves } from "@/lib/analysis/punish-finder.mjs";
 
@@ -46,6 +47,7 @@ export default async function PunishFinderPage({ searchParams }: { searchParams:
         <p className="eyebrow">PUNISH FINDER · PREVIEW</p>
         <h1>確反検索</h1>
         <p>公式フレーム表（2026-10-23取得）の発生・ガード時フレームから、間に合う反撃候補を比較します。<strong>資料の対応パッチは未確認</strong>のため、結果は参考タイミングです。</p>
+        <HeldNote count={index.held.length} />
       </section>
       <form method="get" className="info-panel" style={{ display: "grid", gap: 12 }}>
         <label>自分のキャラ<select name="attacker" defaultValue={attacker}><option value="">選択</option>{chars.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label>

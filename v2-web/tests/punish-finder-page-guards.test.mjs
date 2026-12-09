@@ -15,7 +15,7 @@ test("index built from product data has 32 characters (Arjun excluded -> 31 at p
   const { buildFrameIndex } = await import("../src/lib/analysis/build-frame-index.mjs");
   const idx = buildFrameIndex(JSON.parse(read("src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json")), JSON.parse(read("src/data/character-videos/character-ids.json")));
   assert.equal(Object.keys(idx.characters).length, 32);
-  assert.equal(idx.moveCount, 2673);
+  assert.equal(idx.moveCount + idx.held.length, 2673);
 });
 
 test("all analysis pages call the Preview guard and are noindex", () => {

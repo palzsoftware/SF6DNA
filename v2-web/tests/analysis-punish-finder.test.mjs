@@ -153,7 +153,7 @@ import { buildFrameIndex } from "../src/lib/analysis/build-frame-index.mjs";
 const real = buildFrameIndex(JSON.parse(fs.readFileSync(new URL("../src/data/SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json", import.meta.url), "utf8")), JSON.parse(fs.readFileSync(new URL("../src/data/character-videos/character-ids.json", import.meta.url), "utf8")));
 test("real data: all 32 characters are present and key numbers match the official table", { skip: !real }, () => {
   assert.equal(Object.keys(real.characters).length, 32);
-  assert.equal(real.moveCount, 2673);
+  assert.equal(real.moveCount + real.held.length, 2673); // 8 evidence-based conflicting supplementary rows are held, never deleted
   const ryu = real.characters.ryu.moves;
   const get = (k) => ryu.find((m) => m.key === k);
   assert.equal(get("ryu:web:302").name, "強 波動拳"); assert.deepEqual(get("ryu:web:302").block, { min: -9, max: -9 });

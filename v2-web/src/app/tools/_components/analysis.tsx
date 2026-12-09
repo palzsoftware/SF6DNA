@@ -5,12 +5,18 @@ export type SP = Record<string, string | string[] | undefined>;
 export const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() ?? "";
 export const num = (v: string) => (v === "" ? undefined : Number(v));
 
-export function AnalysisHero({ tag, title, children }: { tag: string; title: string; children: ReactNode }) {
+/** Shown when supplementary official rows were held back because their numbers disagree with the official web row. */
+export function HeldNote({ count }: { count: number }) {
+  return count > 0 ? <p role="note" data-held-rows={count}><small>公式データの補助行{count}件は、公式の同名の行と数値が一致しないため、照合が終わるまでこの結果に使っていません。</small></p> : null;
+}
+
+export function AnalysisHero({ tag, title, children, held = 0 }: { tag: string; title: string; children: ReactNode; held?: number }) {
   return (
     <section className="hero">
       <p className="eyebrow">{tag} · PREVIEW</p>
       <h1>{title}</h1>
       <p>{children}</p>
+      <HeldNote count={held} />
       <p><Link href="/tools/analysis">分析ツール一覧へ</Link></p>
     </section>
   );

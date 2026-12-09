@@ -24,7 +24,7 @@ export default async function PressurePage({ searchParams }: { searchParams: Pro
   const chars = characterOptions();
   return (
     <div className="site-shell page-stack">
-      <AnalysisHero tag="PRESSURE CHECKER" title="連携の隙チェック">
+      <AnalysisHero tag="PRESSURE CHECKER" title="連携の隙チェック" held={index.held.length}>
         相手（攻撃側）の連携をガードしたとき、技の間に割り込める隙があるかをフレーム表で比較します。{PATCH_NOTE}
       </AnalysisHero>
       <form method="get" className="info-panel" style={{ display: "grid", gap: 12 }}>

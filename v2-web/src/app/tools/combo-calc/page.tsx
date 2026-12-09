@@ -34,7 +34,7 @@ export default async function ComboCalcPage({ searchParams }: { searchParams: Pr
   }
   return (
     <div className="site-shell page-stack">
-      <AnalysisHero tag="COMBO CALCULATOR" title="コンボダメージ計算">
+      <AnalysisHero tag="COMBO CALCULATOR" title="コンボダメージ計算" held={index.held.length}>
         技を「→」でつないで入力すると、公式表の基礎ダメージの合計とゲージの必要量を表示します。補正率は公式データにないため、補正表を入力した場合も未検証の参考値です。{PATCH_NOTE}
       </AnalysisHero>
       <form method="get" className="info-panel" style={{ display: "grid", gap: 12 }}>

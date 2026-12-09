@@ -4,11 +4,42 @@ import { parseFrameValue, parseHitFrame, parseWindows, parseCorrections, parseCo
 
 const SLUG = { deejay: "dee-jay" }; // official TXT uses "deejay"; product slug is "dee-jay"
 
+
+// Supplementary rows (":sha:" keys, embedded frame JSON) whose numbers disagree with a same-name official web row
+// are NOT used for analysis until each one is checked against the official pages (owner decision 2026-12-09, option C).
+// Only evidence-based conflicts are held (never all supplementary rows). A held row never removes a move: the web row
+// with the same name stays. Add a key to HELD_RESOLVED once it has been verified, and it returns to the index.
+export const HELD_RESOLVED = new Set();
+const norm = (v) => String(v ?? "").replace(/\s+/g, "");
+const sig = (r) => [r.startup_frame, r.block_frame, r.hit_frame, r.damage].map(norm);
+export function findHeldSupplementaryKeys(canon) {
+  const web = new Map();
+  for (const [k, rec] of Object.entries(canon)) {
+    if (k.includes(":sha:")) continue;
+    const id = `${rec.characterSlug}|${norm(rec.raw.skill)}`;
+    if (!web.has(id)) web.set(id, []);
+    web.get(id).push(sig(rec.raw));
+  }
+  const held = new Map();
+  for (const [k, rec] of Object.entries(canon)) {
+    if (!k.includes(":sha:") || HELD_RESOLVED.has(k)) continue;
+    const a = sig(rec.raw);
+    if (a[0] === "") continue; // no startup: cannot enter any analysis result anyway
+    const candidates = web.get(`${rec.characterSlug}|${norm(rec.raw.skill)}`);
+    if (!candidates) continue; // no same-name web row: nothing to compare against, kept
+    const agrees = candidates.some((b) => a.every((x, i) => x === "" || x === b[i]));
+    if (!agrees) held.set(k, "公式の同名の行と数値が一致しないため、照合が終わるまで分析結果に使いません");
+  }
+  return held;
+}
+
 export function buildFrameIndex(canon, idsFile) {
   const ids = idsFile.characters;
   // No prototype: user-supplied slugs such as "constructor" / "__proto__" must be "unknown character", never an inherited property.
   const characters = Object.create(null);
   for (const [slug, v] of Object.entries(ids)) characters[slug] = { slug, name: v.name, id: v.id, moves: [] };
+  const heldKeys = findHeldSupplementaryKeys(canon);
+  const held = [];
   const STRENGTH = /^(弱|中|強|OD)\s/;
   let skipped = 0;
   for (const [key, rec] of Object.entries(canon)) {
@@ -24,7 +55,7 @@ export function buildFrameIndex(canon, idsFile) {
     const block = parseFrameValue(r.block_frame);
     const damage = parseFrameValue(r.damage);
     const attribute = r.attribute ? String(r.attribute).replace(/\u3000/g, "").trim() : null;
-    ch.moves.push({
+    const move = {
       key,
       name: skill,
       command: r.command ?? null,
@@ -53,13 +84,16 @@ export function buildFrameIndex(canon, idsFile) {
         driveLoseGuard: r.drive_gauge_lose_dguard ?? null,
         driveLosePunish: r.drive_gauge_lose_punish ?? null,
       },
-    });
+    };
+    if (heldKeys.has(key)) held.push({ key, name: skill, reason: heldKeys.get(key) });
+    else ch.moves.push(move);
   }
-  
+
   return {
     source: "SF6DNA_WS5_OFFICIAL_TXT_CANONICAL_20261026.json (official TXT captured 2026-10-23)",
     patch: "UNCONFIRMED (official table does not state the game version)",
     moveCount: Object.values(characters).reduce((n, c) => n + c.moves.length, 0),
+    held,
     skipped,
     characters,
   };

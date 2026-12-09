@@ -19,7 +19,7 @@ export default async function OkiPage({ searchParams }: { searchParams: Promise<
   }
   return (
     <div className="site-shell page-stack">
-      <AnalysisHero tag="OKI FINDER" title="起き攻め検索">
+      <AnalysisHero tag="OKI FINDER" title="起き攻め検索" held={index.held.length}>
         相手の起き上がりフレームに持続を重ねられる技と、待つフレーム数の候補を探します。起き上がりのタイミング（W）は公式データにないため、トレーニングで測った値を自分で入力してください。{PATCH_NOTE}
       </AnalysisHero>
       <form method="get" className="info-panel" style={{ display: "grid", gap: 12 }}>

@@ -84,7 +84,7 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
   const q = (o: Record<string, string>) => `?${new URLSearchParams({ me, opp, view, ...(kind ? { kind } : {}), ...(minGuard ? { min: String(minGuard) } : {}), ...o }).toString()}`;
   return (
     <div className="site-shell page-stack mu">
-      <AnalysisHero tag="MATCHUP GUIDE" title="キャラ対策ガイド">
+      <AnalysisHero tag="MATCHUP GUIDE" title="キャラ対策ガイド" held={index.held.length}>
         自分と相手のキャラを選ぶと、公式フレーム表の数値から「ガードしたとき反撃の候補がある技」を並べます。成立を保証するものではありません。
       </AnalysisHero>
       <form method="get" className="mu-form">
