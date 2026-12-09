@@ -4,6 +4,8 @@ import { DnaGlyph } from "@/components/brand-graphics";
 import { SiteNav } from "@/components/site-nav";
 import { MobileDock } from "@/components/mobile-dock";
 import { MobileGlobalMenu } from "@/components/mobile-global-menu";
+import { AdConsentSettings } from "@/components/ad-consent-settings";
+import { isAdsEnabled } from "@/lib/ads-config";
 import { AppearanceSelector, ThemeSelector } from "@/components/theme-selector";
 import "./globals.css";
 import "./tools.css";
@@ -98,6 +100,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <div><strong>情報と方針</strong><Link href="/sources">情報源</Link><Link href="/privacy">プライバシー</Link><Link href="/terms">利用規約</Link><Link href="/disclaimer">免責事項</Link></div>
               <div><strong>その他</strong><Link href="/changelog">更新履歴</Link><Link href="/contact">お問い合わせ</Link><Link href="/auth">アカウント</Link></div>
             </nav>
+            {isAdsEnabled() ? <AdConsentSettings /> : null}
           </div>
         </footer>
         <MobileDock />

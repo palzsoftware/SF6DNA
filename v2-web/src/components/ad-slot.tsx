@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { isValidAdSlotId } from "@/lib/ads-config";
-
-const CONSENT_KEY = "sf6dna-ads-consent";
+import { ADS_CONSENT_EVENT, readAdsConsent, writeAdsConsent, type AdsConsent } from "@/lib/ads-consent";
 
 /**
  * Responsive ad unit. Renders NOTHING (no space, no script) unless the server decided ads are enabled
@@ -11,14 +10,15 @@ const CONSENT_KEY = "sf6dna-ads-consent";
  * Never place inside diagnosis forms, search boxes, move cards or practice controls.
  */
 export function AdSlot({ clientId, slotId, label = "広告" }: { clientId: string | null; slotId: string | undefined; label?: string }) {
-  const [consent, setConsent] = useState<"granted" | "denied" | "unset">("unset");
+  const [consent, setConsent] = useState<AdsConsent>("unset");
   const pushed = useRef(false);
   useEffect(() => {
-    try {
-      const v = window.localStorage.getItem(CONSENT_KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setConsent(v === "granted" ? "granted" : v === "denied" ? "denied" : "unset");
-    } catch { setConsent("denied"); }
+    const sync = () => {
+      try { setConsent(readAdsConsent(window.localStorage)); } catch { setConsent("denied"); }
+    };
+    sync();
+    window.addEventListener(ADS_CONSENT_EVENT, sync);
+    return () => window.removeEventListener(ADS_CONSENT_EVENT, sync);
   }, []);
   useEffect(() => {
     if (!clientId || !isValidAdSlotId(slotId) || consent !== "granted" || pushed.current) return;
@@ -36,8 +36,8 @@ export function AdSlot({ clientId, slotId, label = "広告" }: { clientId: strin
     return (
       <aside aria-label="広告の同意" className="info-panel">
         <p>広告の表示にCookie等を使います。広告を表示してよいですか？（診断・検索・練習機能はどちらでも同じように使えます）</p>
-        <button type="button" onClick={() => { try { localStorage.setItem(CONSENT_KEY, "granted"); } catch {} setConsent("granted"); }}>同意する</button>{" "}
-        <button type="button" onClick={() => { try { localStorage.setItem(CONSENT_KEY, "denied"); } catch {} setConsent("denied"); }}>同意しない</button>
+        <button type="button" onClick={() => { writeAdsConsent(window.localStorage, "granted"); window.dispatchEvent(new Event(ADS_CONSENT_EVENT)); }}>同意する</button>{" "}
+        <button type="button" onClick={() => { writeAdsConsent(window.localStorage, "denied"); window.dispatchEvent(new Event(ADS_CONSENT_EVENT)); }}>同意しない</button>
       </aside>
     );
   }
