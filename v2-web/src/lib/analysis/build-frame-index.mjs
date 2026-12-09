@@ -28,6 +28,11 @@ export const HELD_NOTES = {
   "c-viper:sha:2b722523e3947d58a291": "_HJの弱バーニングキック。発生23Fは公式と同じだが硬直8F・ガード+10（公式は硬直20F・-2）。別状態の可能性があるが未確認",
   "c-viper:sha:0e02fa8bfa6628204ce3": "_HJの中バーニングキック。発生25Fは公式と同じだが硬直8F・ガード+10（公式は硬直20F・-2）。別状態の可能性があるが未確認",
   "c-viper:sha:e8f364a606e933f2f59d": "_HJの強バーニングキック。発生27Fは公式と同じだが硬直8F・ガード+10（公式は硬直20F・-2）。別状態の可能性があるが未確認",
+  "alex:sha:4b47256350719fa6f267": "公式のSA2 スレッジクロスハンマー（13F・ガード-29・ダメージ3000）と発生・ガードは同じだが、ダメージ900が一致しません。表示名メテオリティスの対応は未確認",
+  "c-viper:sha:e0ff197dd5d43ed829c1": "_HJのセービングフォース（Lv3相当・発生69F）。公式Lv3はガード-10・ヒットDだが、この行はガード-13。別状態かどうかは未確認",
+  "c-viper:sha:70e3d2cf6b200625e9e7": "_HJのODセービングフォース（Lv3相当・発生67F）。公式はガード-10・ヒットDだが、この行はガード-11。別状態かどうかは未確認",
+  "c-viper:sha:5289a256e972b33503a4": "_HJのODセービングフォース（Lv3相当・発生67F）。公式はガード-10・ヒットDだが、この行はガード-11。別状態かどうかは未確認",
+  "c-viper:sha:b614513088c6b6042ad7": "_HJのODセービングフォース（Lv3相当・発生67F）。公式はガード-10・ヒットDだが、この行はガード-11。別状態かどうかは未確認",
   "mai:sha:54d3fe4f64dca35f5dfe": "公式の[ブースト]ムササビの舞（発生21・ダメージ1100）と一致する別状態の行ですが、表示名に状態がなくガード欄も空のため保留",
 };
 const norm = (v) => String(v ?? "").replace(/\s+/g, "");
@@ -37,6 +42,8 @@ const norm = (v) => String(v ?? "").replace(/\s+/g, "");
 const twinName = (slug, skill) => {
   let n = norm(skill).replace(/_HJ$/, "");
   if (slug === "c-viper") n = n.replace(/サンダー(?!スラップ)/, "サンダースラップ").replace(/セイスモ(?!ハンマー)/, "セイスモハンマー");
+  if (slug === "c-viper") n = n.replace(/^(OD)?セービングフォース$/, "$1セービングフォース(Lv3)"); // the _HJ rows carry Lv3 numbers (69F / 67F)
+  if (slug === "alex" && n === "SA2メテオリティス") n = "SA2スレッジクロスハンマー"; // same startup/block as the official SA2 row, display name differs
   return n;
 };
 const sig = (r) => [r.startup_frame, r.block_frame, r.hit_frame, r.damage].map(norm);
