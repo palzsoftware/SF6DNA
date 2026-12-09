@@ -98,3 +98,16 @@ test("real data: 96 combo cards over 32 characters; coverage numbers are what th
   assert.ok(r.results.every((x) => x.notice));
   assert.ok(r.coverage.withPatchDate >= 90);
 });
+
+import { normalizeFirstStepToken } from "../src/lib/analysis/combo-finder.mjs";
+test("normalizeFirstStepToken strips only hit-type / Drive Rush decoration and the 屈 spelling", () => {
+  const n = (x) => normalizeFirstStepToken(x);
+  assert.deepEqual(n("屈中P PC"), { token: "しゃがみ中P", flags: ["pc"], changed: true });
+  assert.deepEqual(n("(DR)しゃがみ弱P"), { token: "しゃがみ弱P", flags: ["drive-rush"], changed: true });
+  assert.deepEqual(n("ドライブラッシュ しゃがみ中P"), { token: "しゃがみ中P", flags: ["drive-rush"], changed: true });
+  assert.equal(n("OD無影蹴ヒット").token, "OD無影蹴");
+  assert.equal(n("立ち中P CH").token, "立ち中P");
+  // nothing else is touched or guessed
+  for (const x of ["しゃがみ強", "6強K", "SA3", "DI壁やられ", "強昇龍拳"]) assert.deepEqual(n(x), { token: x, flags: [], changed: false }, x);
+  assert.deepEqual(n(undefined), { token: "", flags: [], changed: false });
+});

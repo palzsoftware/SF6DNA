@@ -25,6 +25,7 @@ declare module "*/combo-calc.mjs" {
 declare module "*/combo-finder.mjs" {
   export function createComboFinder(product: any): { search(cards: any[], params?: Record<string, unknown>): any };
   export function toSearchSource(card: any): any;
+  export function normalizeFirstStepToken(raw: unknown): { token: string; flags: string[]; changed: boolean };
 }
 declare module "*/frame-search-core.mjs" {
   export const PAGE_SIZE: number;

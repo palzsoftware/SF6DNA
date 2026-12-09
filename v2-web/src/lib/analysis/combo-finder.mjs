@@ -41,6 +41,23 @@ export function difficultyHint(card) {
   return { level: words.length ? "needs-practice" : "unknown", words, note: words.length ? "原文に練習が必要な表記があります（難易度の数値ではありません）" : "難易度の記載なし" };
 }
 
+/**
+ * Conservative normaliser for the FIRST step of a free-text combo command, so it can be matched to an official move name.
+ * Only removes decoration that never changes which move is meant: a trailing hit-type word (PC / CH / ヒット), a leading
+ * Drive Rush marker ((DR) / DR / ドライブラッシュ ), and the short crouch spelling 屈 -> しゃがみ. Anything else is returned unchanged
+ * (and so stays unresolved). It never guesses a move; the result must still resolve to exactly one official name.
+ */
+export function normalizeFirstStepToken(raw) {
+  let t = norm(raw).trim();
+  const flags = [];
+  const lead = /^(?:\(DR\)|DR\s+|ドライブラッシュ\s+)/.exec(t);
+  if (lead) { t = t.slice(lead[0].length).trim(); flags.push("drive-rush"); }
+  const tail = /\s*(?:PC|CH|ヒット時?|カウンター)\s*$/.exec(t);
+  if (tail) { t = t.slice(0, tail.index).trim(); flags.push(/PC/.test(tail[0]) ? "pc" : /CH|カウンター/.test(tail[0]) ? "ch" : "hit"); }
+  t = t.replace(/^屈(?=[弱中強])/, "しゃがみ");
+  return { token: t, flags, changed: t !== norm(raw).trim() };
+}
+
 export function stepCount(card) {
   const s = norm(card.commandRaw);
   return s ? s.split(/→|>|＞|⇒/).filter((x) => x.trim()).length : 0;
