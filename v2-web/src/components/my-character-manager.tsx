@@ -103,7 +103,7 @@ export function CharacterBoardView({ characters, favorites, statuses, favoritesO
     {storageError ? <p role="alert" className={s.note}>端末への保存に失敗しました。ブラウザの空き容量や設定をご確認ください。</p> : null}
     <Section title="設定中のキャラクター" hint="メイン・サブ・練習中に設定したキャラクターです。">
       {set.length ? <ul className={`${s.grid} ${s.wide}`}>{set.map((c) => <li key={c.slug}><CharacterTile character={c} badges={<StatusBadge status={statuses[c.slug]} />} sub={c.archetypeLabel ?? undefined}
-        actions={<><Link className={s.small} style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }} href={`/characters/${c.slug}`}>詳細</Link>{controls(c)}</>} /></li>)}</ul>
+        actions={<><Link className={s.small} style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }} href={`/characters/${c.slug}`}>詳細</Link><Link className={s.small} style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }} href={`/characters/${c.slug}?tab=combos`}>コンボ</Link><Link className={s.small} style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }} href={`/characters/${c.slug}?tab=counters`}>対策</Link>{controls(c)}</>} /></li>)}</ul>
         : <Empty icon="character" title="まだ設定していません" body="下の一覧から、使うキャラクターを「メイン」「サブ」「練習中」に設定すると、ここに表示されます。" />}
     </Section>
     <Section title="キャラクターを選ぶ" hint={`${characters.length}キャラクター。名前で検索できます。`}>

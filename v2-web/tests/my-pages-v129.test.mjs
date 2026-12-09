@@ -92,3 +92,10 @@ test('saved frame-table moves open the comparison view; malformed move refs stay
   assert.equal(e('../x:web:1').href,null);
   assert.equal(e('ken:web:1"><script>').href,null);
 });
+
+test('my characters: set characters link to the dictionary page and its combos / counters tabs',()=>{
+  const src=read('components/my-character-manager.tsx');
+  assert.ok(src.includes('href={`/characters/${c.slug}`}>詳細'));
+  assert.ok(src.includes('href={`/characters/${c.slug}?tab=combos`}>コンボ'));
+  assert.ok(src.includes('href={`/characters/${c.slug}?tab=counters`}>対策'));
+});
