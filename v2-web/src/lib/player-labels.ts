@@ -39,6 +39,11 @@ export function uniqueCharacterNames(characters: CharacterRoleLike[]) {
   return Array.from(new Map(characters.map((item) => [item.characterSlug, item.characterName])).values());
 }
 
+/** Distinct characters (first name seen per slug) with the slug, so a page can link to the character dictionary. */
+export function uniqueCharacters(characters: CharacterRoleLike[]) {
+  return Array.from(new Map(characters.map((item) => [item.characterSlug, { slug: item.characterSlug, name: item.characterName }])).values());
+}
+
 /** One label per character; roles of the same character are merged: "ガイル（メイン・過去の使用）". */
 export function characterRoleLabels(characters: CharacterRoleLike[]) {
   const byCharacter = new Map<string, { name: string; roles: string[] }>();
