@@ -302,7 +302,9 @@ export function CharacterUnifiedPage({ character: dbCharacter, bundle, players, 
     </section> : null}
     {show("combos") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="combo" characterSlug={character.slug} previewContent={character.slug === "luke" ? localReferences : null} /> : null}
     {show("combos") ? <AnalysisToolLink tab="combos" slug={character.slug} /> : null}
+    {show("setplay") ? <AnalysisToolLink tab="setplay" slug={character.slug} /> : null}
     {show("setplay") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="setplay" characterSlug={character.slug} /> : null}
+    {show("sequences") ? <AnalysisToolLink tab="sequences" slug={character.slug} /> : null}
     {show("sequences") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="sequence" characterSlug={character.slug} /> : null}
     {show("counters") ? <CharacterStrategySlot moveLinks={strategyMoveLinks} reviewDescriptions={strategyReviewDescriptions} reviewedCards={reviewedStrategyCards} kind="counter" characterSlug={character.slug} /> : null}
     {show("counters") ? <AnalysisToolLink tab="counters" slug={character.slug} /> : null}

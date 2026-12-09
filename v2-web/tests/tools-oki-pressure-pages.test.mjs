@@ -125,3 +125,8 @@ test("all characters: pressure verdict is one of the known values for a represen
     assert.equal(r.gaps.length, 1);
   }
 });
+
+test("oki and pressure results end with a link back to the character page", async () => {
+  const o = await oki({ searchParams: Promise.resolve({ attacker: "ryu", wake: "30", special: "1" }) });
+  assert.ok(find(section(o), (n) => n.props?.href === "/characters/ryu?from=oki").length === 1);
+});

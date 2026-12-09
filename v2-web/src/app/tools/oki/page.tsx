@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { AdZone } from "@/components/ad-zone";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { characterOptions, getFrameIndex } from "@/lib/analysis/punish-data";
+import { toolReturnLinks } from "@/lib/character-analysis-links";
+import Link from "next/link";
 import { findOki } from "@/lib/analysis/oki-finder.mjs";
 import { AnalysisHero, CharSelect, Notes, PATCH_NOTE, num, one, type SP } from "../_components/analysis";
 
@@ -40,6 +42,7 @@ export default async function OkiPage({ searchParams }: { searchParams: Promise<
               {r.blockAdvantageApprox ? ` ／ ガード有利の近似 ${r.blockAdvantageApprox.min}〜${r.blockAdvantageApprox.max}F` : ""}（近似・要実機確認）<br />{r.note}</li>
           ))}</ol>
           <Notes items={result.warnings} />
+          <p>{toolReturnLinks("oki", attacker).map((l, n) => <span key={l.href}>{n ? "　" : ""}<Link href={l.href}>{l.label} →</Link></span>)}</p>
         </section>
       ) : null}
       <AdZone page="analysis-tools" slot="tools-bottom" />

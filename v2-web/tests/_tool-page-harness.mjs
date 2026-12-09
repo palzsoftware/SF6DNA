@@ -18,6 +18,8 @@ export function loadPage(rel, libs, guard = () => {}) {
   const stubs = {
     "react/jsx-runtime": jsx,
     "@/components/ad-zone": { AdZone: Marker("AdZone") },
+    "next/link": { default: Marker("Link") },
+    "@/lib/character-analysis-links": { toolReturnLinks: (kind, slug) => [{ href: `/characters/${slug}?from=${kind}`, label: kind }] },
     "@/lib/analysis/preview-guard": { assertAnalysisPreview: guard },
     "../_components/analysis": {
       AnalysisHero: Marker("AnalysisHero"), CharSelect: Marker("CharSelect"), Notes: Marker("Notes"), PATCH_NOTE: "PATCH",

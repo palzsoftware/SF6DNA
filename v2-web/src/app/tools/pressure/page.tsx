@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { toolReturnLinks } from "@/lib/character-analysis-links";
 import { AdZone } from "@/components/ad-zone";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { characterOptions, getFrameIndex } from "@/lib/analysis/punish-data";
@@ -53,6 +55,7 @@ export default async function PressurePage({ searchParams }: { searchParams: Pro
             </li>
           ))}</ol>
           <Notes items={result.warnings} />
+          <p>{toolReturnLinks("pressure", attacker).map((l, n) => <span key={l.href}>{n ? "　" : ""}<Link href={l.href}>{l.label} →</Link></span>)}</p>
         </section>
       ) : null}
       <AdZone page="analysis-tools" slot="tools-bottom" />

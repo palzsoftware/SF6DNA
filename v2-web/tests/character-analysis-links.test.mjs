@@ -29,3 +29,26 @@ test("the character page renders the link only through the guarded helper", () =
   assert.match(src, /show\("counters"\) \? <AnalysisToolLink tab="counters"/);
   assert.match(src, /show\("combos"\) \? <AnalysisToolLink tab="combos"/);
 });
+
+test("setplay and sequences tabs link to the oki and pressure tools pre-filled with the character (Preview only)", () => {
+  assert.equal(characterAnalysisLink("setplay", "luke", true).href, "/tools/oki?attacker=luke");
+  assert.equal(characterAnalysisLink("sequences", "dee-jay", true).href, "/tools/pressure?attacker=dee-jay");
+  for (const tab of ["setplay", "sequences"]) { assert.equal(characterAnalysisLink(tab, "luke", false), null); assert.equal(characterAnalysisLink(tab, "../x", true), null); }
+});
+
+test("oki and pressure results link back to the matching character tab and on to the 15-minute practice", () => {
+  const { toolReturnLinks } = mod.exports;
+  assert.deepEqual(toolReturnLinks("oki", "ken").map((l) => l.href), ["/characters/ken?tab=setplay", "/me/training"]);
+  assert.deepEqual(toolReturnLinks("pressure", "ken").map((l) => l.href), ["/characters/ken?tab=sequences", "/me/training"]);
+  assert.deepEqual(toolReturnLinks("oki", "../x"), []);
+});
+
+test("the character page and the oki/pressure pages render these links through the guarded helpers", () => {
+  const ch = readFileSync(new URL("../src/components/character-unified-page.tsx", import.meta.url), "utf8");
+  assert.match(ch, /show\("setplay"\) \? <AnalysisToolLink tab="setplay"/);
+  assert.match(ch, /show\("sequences"\) \? <AnalysisToolLink tab="sequences"/);
+  for (const [p, kind] of [["oki", "oki"], ["pressure", "pressure"]]) {
+    const src = readFileSync(new URL(`../src/app/tools/${p}/page.tsx`, import.meta.url), "utf8");
+    assert.ok(src.includes(`toolReturnLinks("${kind}", attacker)`), `${p} renders the return links`);
+  }
+});
