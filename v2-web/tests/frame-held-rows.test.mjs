@@ -12,14 +12,15 @@ const ids = read("../src/data/character-videos/character-ids.json");
 const idx = buildFrameIndex(canon, ids);
 const heldKeys = idx.held.map((h) => h.key);
 const norm = (s) => String(s ?? "").replace(/\s+/g, "");
+const twin = (n) => norm(n).replace(/_HJ$/, "").replace(/サンダー(?!スラップ)/, "サンダースラップ").replace(/セイスモ(?!ハンマー)/, "セイスモハンマー");
 
-test("exactly the evidence-based numeric conflicts are held (8 rows) - not all 143 supplementary rows", () => {
+test("exactly the evidence-based numeric conflicts are held (16 rows) - not all 143 supplementary rows", () => {
   const sha = Object.keys(canon).filter((k) => k.includes(":sha:"));
   assert.equal(sha.length, 143);
-  assert.equal(idx.held.length, 8);
+  assert.equal(idx.held.length, 16);
   assert.ok(heldKeys.every((k) => k.includes(":sha:")));
   const inIndex = Object.values(idx.characters).flatMap((c) => c.moves).filter((m) => m.key.includes(":sha:")).length;
-  assert.equal(inIndex, 143 - 8, "all other supplementary rows stay in use");
+  assert.equal(inIndex, 143 - 16, "all other supplementary rows stay in use");
   assert.equal(idx.moveCount + idx.held.length, 2673);
 });
 test("the three Sagat Tiger Shot rows from the official check are held; their matching siblings are kept", () => {
@@ -33,7 +34,7 @@ test("a held row never removes a move: a same-name official web row stays in the
   for (const h of idx.held) {
     const slug = canon[h.key].characterSlug;
     const chars = Object.values(idx.characters).find((c) => c.slug === (slug === "deejay" ? "dee-jay" : slug));
-    assert.ok(chars.moves.some((m) => m.key.includes(":web:") && norm(m.name) === norm(h.name)), `${h.key} keeps a web twin`);
+    assert.ok(chars.moves.some((m) => m.key.includes(":web:") && norm(m.name) === twin(h.name)), `${h.key} keeps a web twin`);
     assert.ok(h.reason.length > 10);
   }
 });
@@ -49,9 +50,9 @@ test("resolving a row (HELD_RESOLVED) returns it to use; the set starts empty", 
   HELD_RESOLVED.add(k);
   try {
     assert.ok(!findHeldSupplementaryKeys(canon).has(k));
-    assert.equal(buildFrameIndex(canon, ids).held.length, 7);
+    assert.equal(buildFrameIndex(canon, ids).held.length, 15);
   } finally { HELD_RESOLVED.delete(k); }
-  assert.equal(buildFrameIndex(canon, ids).held.length, 8);
+  assert.equal(buildFrameIndex(canon, ids).held.length, 16);
 });
 test("analysis pages receive the held count for their warning note", async () => {
   const data = { "@/lib/analysis/punish-data": { getFrameIndex: () => idx, characterOptions: () => [] } };
@@ -60,7 +61,7 @@ test("analysis pages receive the held count for their warning note", async () =>
   for (const page of [oki, pr]) {
     const tree = await page({ searchParams: Promise.resolve({}) });
     let held = null; walk(tree, (n) => { if (n.props && "held" in n.props) held = n.props.held; });
-    assert.equal(held, 8);
+    assert.equal(held, 16);
   }
 });
 test("the shared note renders only when something is held and names the count", () => {
@@ -77,4 +78,21 @@ test("every held row carries a classification note from the official-page check 
   for (const h of idx.held) assert.ok(HELD_NOTES[h.key], `${h.key} needs a note`);
   assert.deepEqual(Object.keys(HELD_NOTES).sort(), [...heldKeys].sort());
   assert.match(idx.held.find((h) => h.key.startsWith("mai:")).reason, /ブースト/);
+});
+
+test("FRAME-HOLD-002: the 8 C.Viper rows (_HJ / short-name) that disagree with the official twin are held; the 8 earlier holds stay", () => {
+  const earlier = ["sagat:sha:bf494af0473a9cf2d069", "sagat:sha:e393aae7f6112d51c034", "sagat:sha:8c684a349e9fd8b55af9", "ed:sha:48767800e65f8b4dfb1a", "c-viper:sha:4b0a1afb4f40a895e13c", "c-viper:sha:5a8984846dbd9cf973de", "c-viper:sha:b75efff92f78be96e952", "mai:sha:54d3fe4f64dca35f5dfe"];
+  for (const k of earlier) assert.ok(heldKeys.includes(k), k);
+  const added = heldKeys.filter((k) => !earlier.includes(k));
+  assert.equal(added.length, 8);
+  assert.ok(added.every((k) => k.startsWith("c-viper:sha:")));
+  assert.deepEqual(added.map((k) => canon[k].raw.skill).sort(), ["ODセイスモ", "ODセイスモ", "ODセイスモ", "中 バーニングキック_HJ", "弱 バーニングキック_HJ", "弱サンダー_HJ", "強 バーニングキック_HJ", "強サンダー_HJ"]);
+});
+test("FRAME-HOLD-002: _HJ rows that equal their official twin are kept (not a blanket exclusion of _HJ)", () => {
+  const kept = idx.characters["c-viper"].moves.map((m) => m.key);
+  const hjKept = Object.keys(canon).filter((k) => k.startsWith("c-viper:sha:") && /_HJ$/.test(canon[k].raw.skill)).filter((k) => !heldKeys.includes(k));
+  assert.ok(hjKept.length >= 7, `expected the matching _HJ rows to stay, got ${hjKept.length}`);
+  for (const k of hjKept) assert.ok(kept.includes(k), k);
+  const names = hjKept.map((k) => canon[k].raw.skill);
+  assert.ok(names.includes("ODサンダー_HJ") && names.includes("弱セイスモ_HJ"));
 });

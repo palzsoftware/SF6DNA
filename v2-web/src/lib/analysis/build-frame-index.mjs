@@ -20,15 +20,31 @@ export const HELD_NOTES = {
   "c-viper:sha:4b0a1afb4f40a895e13c": "OD バーニングキックのボタン別の行。ガード+8は公式の-4と一致しません",
   "c-viper:sha:5a8984846dbd9cf973de": "OD バーニングキックのボタン別の行。ガード+8は公式の-4と一致しません",
   "c-viper:sha:b75efff92f78be96e952": "OD バーニングキックのボタン別の行。ガード+8は公式の-4と一致しません",
+  "c-viper:sha:aa186db2aade09afea43": "公式ではOD セイスモハンマー（発生19F・ガード-6）。この行はガード-8で一致しません。同名の公式行が残るためそちらを使用",
+  "c-viper:sha:b5d16439bd8ae54961be": "公式ではOD セイスモハンマー（発生19F・ガード-6）。この行はガード-8で一致しません。同名の公式行が残るためそちらを使用",
+  "c-viper:sha:7d88168d1d24d19620fe": "公式ではOD セイスモハンマー（発生19F・ガード-6）。この行はガード-8で一致しません。同名の公式行が残るためそちらを使用",
+  "c-viper:sha:c783659a4c6724207dc2": "_HJ（ハイジャンプキャンセル後）の弱サンダー。公式の弱 サンダースラップ（17F/-4/900）とヒット欄だけ違い（行1・公式2）、別状態かどうかは未確認",
+  "c-viper:sha:c1dbef2a83247c26e56a": "_HJの強サンダー。公式の強 サンダースラップ（7F/-24/900）と、ガード-23・ダメージ1800が一致しません。別状態かどうかは未確認",
+  "c-viper:sha:2b722523e3947d58a291": "_HJの弱バーニングキック。発生23Fは公式と同じだが硬直8F・ガード+10（公式は硬直20F・-2）。別状態の可能性があるが未確認",
+  "c-viper:sha:0e02fa8bfa6628204ce3": "_HJの中バーニングキック。発生25Fは公式と同じだが硬直8F・ガード+10（公式は硬直20F・-2）。別状態の可能性があるが未確認",
+  "c-viper:sha:e8f364a606e933f2f59d": "_HJの強バーニングキック。発生27Fは公式と同じだが硬直8F・ガード+10（公式は硬直20F・-2）。別状態の可能性があるが未確認",
   "mai:sha:54d3fe4f64dca35f5dfe": "公式の[ブースト]ムササビの舞（発生21・ダメージ1100）と一致する別状態の行ですが、表示名に状態がなくガード欄も空のため保留",
 };
 const norm = (v) => String(v ?? "").replace(/\s+/g, "");
+// Official web rows are named in full ("弱 サンダースラップ"); supplementary rows use short names and a "_HJ" suffix
+// (the high-jump-cancel variant, which the official table marks as cancelable but lists no separate row for).
+// Only for looking up a comparison row: the move keeps its own name.
+const twinName = (slug, skill) => {
+  let n = norm(skill).replace(/_HJ$/, "");
+  if (slug === "c-viper") n = n.replace(/サンダー(?!スラップ)/, "サンダースラップ").replace(/セイスモ(?!ハンマー)/, "セイスモハンマー");
+  return n;
+};
 const sig = (r) => [r.startup_frame, r.block_frame, r.hit_frame, r.damage].map(norm);
 export function findHeldSupplementaryKeys(canon) {
   const web = new Map();
   for (const [k, rec] of Object.entries(canon)) {
     if (k.includes(":sha:")) continue;
-    const id = `${rec.characterSlug}|${norm(rec.raw.skill)}`;
+    const id = `${rec.characterSlug}|${twinName(rec.characterSlug, rec.raw.skill)}`;
     if (!web.has(id)) web.set(id, []);
     web.get(id).push(sig(rec.raw));
   }
@@ -37,7 +53,7 @@ export function findHeldSupplementaryKeys(canon) {
     if (!k.includes(":sha:") || HELD_RESOLVED.has(k)) continue;
     const a = sig(rec.raw);
     if (a[0] === "") continue; // no startup: cannot enter any analysis result anyway
-    const candidates = web.get(`${rec.characterSlug}|${norm(rec.raw.skill)}`);
+    const candidates = web.get(`${rec.characterSlug}|${twinName(rec.characterSlug, rec.raw.skill)}`);
     if (!candidates) continue; // no same-name web row: nothing to compare against, kept
     const agrees = candidates.some((b) => a.every((x, i) => x === "" || x === b[i]));
     if (!agrees) held.set(k, HELD_NOTES[k] ?? "公式の同名の行と数値が一致しないため、照合が終わるまで分析結果に使いません");
