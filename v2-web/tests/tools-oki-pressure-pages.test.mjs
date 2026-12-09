@@ -130,3 +130,10 @@ test("oki and pressure results end with a link back to the character page", asyn
   const o = await oki({ searchParams: Promise.resolve({ attacker: "ryu", wake: "30", special: "1" }) });
   assert.ok(find(section(o), (n) => n.props?.href === "/characters/ryu?from=oki").length === 1);
 });
+
+test("matchup page links to oki, pressure (with defender) and the generic 15-min plan", async () => {
+  const src = (await import("node:fs")).readFileSync(new URL("../src/app/tools/matchup/page.tsx", import.meta.url), "utf8");
+  assert.ok(src.includes("/tools/oki?attacker=${me}"));
+  assert.ok(src.includes("/tools/pressure?attacker=${me}&defender=${opp}"));
+  assert.ok(src.includes('href="/me/training"'));
+});

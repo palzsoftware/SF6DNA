@@ -133,6 +133,9 @@ export default async function MatchupGuidePage({ searchParams }: { searchParams:
             <ul>
               <li><Link href={`/characters/${opp}/matchups`}>{name(opp)}の対策（キャラ別）</Link></li>
               <li><Link href={`/tools/punish?attacker=${me}&defender=${opp}`}>確反検索で詳しく調べる</Link></li>
+              <li><Link href={`/tools/oki?attacker=${me}`}>{name(me)}の起き攻め検索</Link></li>
+              <li><Link href={`/tools/pressure?attacker=${me}&defender=${opp}`}>{name(me)}の連携の隙（{name(opp)}相手）</Link></li>
+              <li><Link href="/me/training">今日の15分練習を見る（診断にもとづく練習）</Link></li>
               <li><Link href="/matchup-card">対策カード</Link></li>
             </ul>
           </section>
