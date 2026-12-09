@@ -16,6 +16,7 @@ export type CollectionGroupKey = (typeof COLLECTION_GROUPS)[number]["key"];
 export type CollectionEntry = { item: CollectionItem; href: string | null; hint: string | null };
 
 const SLUG = /^[a-z0-9-]+$/;
+const MOVE_REF = /^[a-z0-9-]+:(web|sha):[a-z0-9]{1,40}$/;
 const ROUTE_ID = /^[A-Za-z0-9:_.-]{1,120}$/;
 export function entryFor(item: CollectionItem, index: StrategyIndex): { group: CollectionGroupKey; href: string | null; hint: string | null } {
   if (item.kind === "combo") {
@@ -28,6 +29,8 @@ export function entryFor(item: CollectionItem, index: StrategyIndex): { group: C
   if (item.kind === "character" && SLUG.test(item.ref)) return { group: "character", href: `/characters/${item.ref}`, hint: item.ref };
   if (item.kind === "player" && SLUG.test(item.ref)) return { group: "player", href: `/players/${item.ref}`, hint: null };
   if (item.kind === "video" && SLUG.test(item.ref)) return { group: "video", href: `/videos/${item.ref}`, hint: null };
+  // Saved from the Preview-only frame table: open that row in the comparison view (the page is 404 in Production, where such items cannot be created).
+  if (item.kind === "move" && MOVE_REF.test(item.ref)) return { group: "move", href: `/tools/frames?cmp=${encodeURIComponent(item.ref)}`, hint: item.ref.split(":")[0] };
   return { group: item.kind, href: null, hint: null };
 }
 

@@ -83,3 +83,12 @@ test('V136 15-min practice: the four non-drill items get a kind label that match
   assert.doesNotMatch(card, /localStorage|fetch\(|supabase/);
   assert.match(card, /onComplete\(\)/); assert.match(card, /resetTrainingTimer/);
 });
+
+test('saved frame-table moves open the comparison view; malformed move refs stay unlinked',()=>{
+  const e=ref=>view.entryFor(item('move',ref,'2026-12-09'),idx);
+  assert.equal(e('ken:web:321').href,'/tools/frames?cmp=ken%3Aweb%3A321');
+  assert.equal(e('ken:web:321').hint,'ken');
+  assert.equal(e('m1').href,null);
+  assert.equal(e('../x:web:1').href,null);
+  assert.equal(e('ken:web:1"><script>').href,null);
+});
