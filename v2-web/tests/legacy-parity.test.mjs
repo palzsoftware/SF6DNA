@@ -46,8 +46,8 @@ test("character detail exposes favorite and usage status controls", () => {
   assert.match(html,/使用状況/);
   for(const label of ['未設定','メイン','サブ','練習中'])assert.ok(html.includes(label));
   const controls=read('src/components/character-preference-actions.tsx');
-  assert.match(controls,/setFavoriteCharacter\(slug, next\)/);
-  assert.match(controls,/setCharacterStatus\(slug, normalized/);
+  assert.match(controls,/setFavoriteCharacter\(owner, slug, next\)/);assert.match(controls,/personalization-storage/);assert.doesNotMatch(controls,/local-user-tools/);
+  assert.match(controls,/setCharacterStatus\(owner, slug, normalized/);
   const storage=read('src/lib/local-user-tools.ts');assert.match(storage,/window.localStorage/);assert.doesNotMatch(storage,/getSupabase/);
 
 });
