@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { buildFrameIndex, findHeldSupplementaryKeys, HELD_RESOLVED } from "../src/lib/analysis/build-frame-index.mjs";
+import { buildFrameIndex, findHeldSupplementaryKeys, HELD_NOTES, HELD_RESOLVED } from "../src/lib/analysis/build-frame-index.mjs";
 import { findOki } from "../src/lib/analysis/oki-finder.mjs";
 import { analyzePressure, GAP_LABEL } from "../src/lib/analysis/pressure-checker.mjs";
 import { loadPage, walk } from "./_tool-page-harness.mjs";
@@ -34,7 +34,7 @@ test("a held row never removes a move: a same-name official web row stays in the
     const slug = canon[h.key].characterSlug;
     const chars = Object.values(idx.characters).find((c) => c.slug === (slug === "deejay" ? "dee-jay" : slug));
     assert.ok(chars.moves.some((m) => m.key.includes(":web:") && norm(m.name) === norm(h.name)), `${h.key} keeps a web twin`);
-    assert.match(h.reason, /照合が終わるまで/);
+    assert.ok(h.reason.length > 10);
   }
 });
 test("held rows are not offered by oki, pressure or any move list", () => {
@@ -71,4 +71,10 @@ test("the shared note renders only when something is held and names the count", 
     const page = fs.readFileSync(new URL(`../src/app/tools/${p}/page.tsx`, import.meta.url), "utf8");
     assert.match(page, /held=\{|<HeldNote count=\{/, `${p} shows the held note`);
   }
+});
+
+test("every held row carries a classification note from the official-page check (no unclassified holds)", () => {
+  for (const h of idx.held) assert.ok(HELD_NOTES[h.key], `${h.key} needs a note`);
+  assert.deepEqual(Object.keys(HELD_NOTES).sort(), [...heldKeys].sort());
+  assert.match(idx.held.find((h) => h.key.startsWith("mai:")).reason, /ブースト/);
 });

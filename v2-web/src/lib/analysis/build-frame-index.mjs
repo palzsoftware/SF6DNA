@@ -10,6 +10,18 @@ const SLUG = { deejay: "dee-jay" }; // official TXT uses "deejay"; product slug 
 // Only evidence-based conflicts are held (never all supplementary rows). A held row never removes a move: the web row
 // with the same name stays. Add a key to HELD_RESOLVED once it has been verified, and it returns to the index.
 export const HELD_RESOLVED = new Set();
+// Per-row classification from the official-page check of 2026-12-09 (live Frame Data tables, read in a browser).
+// Rows not listed here get the generic reason; the test suite requires every held row to be classified.
+export const HELD_NOTES = {
+  "sagat:sha:bf494af0473a9cf2d069": "同一技（中タイガーショット）だが、ガード+13・ヒット+13・ダメージ1400は公式の現行表（+3/+3/700）と一致しません",
+  "sagat:sha:e393aae7f6112d51c034": "内部名は強タイガーショット（発生12F）だが表示名はグランドタイガーショット。数値（+9/1400）はどちらの公式行とも一致しません",
+  "sagat:sha:8c684a349e9fd8b55af9": "内部名はOD グランドタイガーショット（発生12F）だが表示名はOD タイガーショット。ガード+9・ダメージ1200は公式（-1/800）と一致しません",
+  "ed:sha:48767800e65f8b4dfb1a": "SA3 サイコチェンバーと同一技。発生・ガード・ダメージは公式と一致し、ヒット欄だけ -64（公式はD）",
+  "c-viper:sha:4b0a1afb4f40a895e13c": "OD バーニングキックのボタン別の行。ガード+8は公式の-4と一致しません",
+  "c-viper:sha:5a8984846dbd9cf973de": "OD バーニングキックのボタン別の行。ガード+8は公式の-4と一致しません",
+  "c-viper:sha:b75efff92f78be96e952": "OD バーニングキックのボタン別の行。ガード+8は公式の-4と一致しません",
+  "mai:sha:54d3fe4f64dca35f5dfe": "公式の[ブースト]ムササビの舞（発生21・ダメージ1100）と一致する別状態の行ですが、表示名に状態がなくガード欄も空のため保留",
+};
 const norm = (v) => String(v ?? "").replace(/\s+/g, "");
 const sig = (r) => [r.startup_frame, r.block_frame, r.hit_frame, r.damage].map(norm);
 export function findHeldSupplementaryKeys(canon) {
@@ -28,7 +40,7 @@ export function findHeldSupplementaryKeys(canon) {
     const candidates = web.get(`${rec.characterSlug}|${norm(rec.raw.skill)}`);
     if (!candidates) continue; // no same-name web row: nothing to compare against, kept
     const agrees = candidates.some((b) => a.every((x, i) => x === "" || x === b[i]));
-    if (!agrees) held.set(k, "公式の同名の行と数値が一致しないため、照合が終わるまで分析結果に使いません");
+    if (!agrees) held.set(k, HELD_NOTES[k] ?? "公式の同名の行と数値が一致しないため、照合が終わるまで分析結果に使いません");
   }
   return held;
 }
