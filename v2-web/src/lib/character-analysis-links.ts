@@ -30,5 +30,5 @@ export function toolReturnLinks(kind: "punish" | "combo" | "oki" | "pressure", s
   const s = encodeURIComponent(slug);
   const TABS = { punish: ["counters", "このキャラの対策ページを見る"], combo: ["combos", "このキャラのコンボページを見る"], oki: ["setplay", "このキャラのセットプレイページを見る"], pressure: ["sequences", "このキャラの連携ページを見る"] } as const;
   const [tab, tabLabel] = TABS[kind];
-  return [{ href: `/characters/${s}?tab=${tab}`, label: tabLabel }, { href: "/me/training", label: "15分練習で試す" }];
+  return [{ href: `/characters/${s}?tab=${tab}`, label: tabLabel }, { href: "/me/training", label: "今日の15分練習を見る（診断にもとづく練習）" }];
 }

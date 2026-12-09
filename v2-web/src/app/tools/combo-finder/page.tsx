@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AddToCollectionButton } from "@/components/add-to-collection-button";
 import { AdZone } from "@/components/ad-zone";
 import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
 import { characterOptions } from "@/lib/analysis/punish-data";
-import { createComboFinder } from "@/lib/analysis/combo-finder.mjs";
-import { comboFacets, DEFAULT_COMBO_SEARCH, matchesComboSearch, parseComboSearchParams, sortComboResults } from "@/lib/combo-search";
+import { createComboFinder, toSearchSource } from "@/lib/analysis/combo-finder.mjs";
+import { comboFacets, DEFAULT_COMBO_SEARCH, matchesComboSearch, parseComboSearchParams, sortComboResults, starterLabel, starterOptions } from "@/lib/combo-search";
 import { listStrategyResearchCards } from "@/lib/strategy-research-contract";
 import { AnalysisHero, CharSelect, Notes, one, type SP } from "../_components/analysis";
 
@@ -18,8 +19,10 @@ export default async function ComboFinderPage({ searchParams }: { searchParams: 
   const character = one(sp.character);
   const params = parseComboSearchParams(sp);
   let out: any = null;
+  let starters: Array<{ value: string; count: number }> = [];
   if (character && chars.some((c) => c.slug === character)) {
     const cards = listStrategyResearchCards(character, "combo") as any[];
+    starters = starterOptions(cards.map((c) => comboFacets(toSearchSource(c))), 12);
     out = finder.search(cards, { ...params, character, requireNumbers: one(sp.numbers) === "1" });
   }
   return (
@@ -37,6 +40,12 @@ export default async function ComboFinderPage({ searchParams }: { searchParams: 
         <label><input name="numbers" type="checkbox" value="1" defaultChecked={one(sp.numbers) === "1"} /> ダメージ記載があるものだけ</label>
         <button type="submit" className="inline-button">検索</button>
       </form>
+      {out && starters.length ? (
+        <nav className="info-panel" aria-label="始動技の候補">
+          <p>このキャラで多い始動技（押すとその始動で絞り込みます。表記はカードの記載のままで、同じ技でも書き方が違うと別の候補になります）</p>
+          <p>{starters.map((o) => <span key={o.value}><Link href={`/tools/combo-finder?character=${encodeURIComponent(character)}&starter=${encodeURIComponent(o.value)}`}>{starterLabel(o.value)}（{o.count}）</Link>{"　"}</span>)}</p>
+        </nav>
+      ) : null}
       {out ? (
         <section className="info-panel" aria-live="polite">
           <h2>{out.count} / {out.total} 件</h2>
