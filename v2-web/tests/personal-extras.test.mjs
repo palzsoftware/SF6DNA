@@ -58,7 +58,7 @@ test("collection: toggle adds/removes, dedupes by kind:ref, separate from favori
 
 test("pages are Preview-gated and no network/DB in the module", () => {
   assert.doesNotMatch(src, /fetch\(|supabase|XMLHttpRequest/);
-  assert.match(readFileSync(new URL("../src/app/me/collection/page.tsx", import.meta.url), "utf8"), /assertAnalysisPreview\(\)/);
+  assert.match(readFileSync(new URL("../src/app/me/collection/page.tsx", import.meta.url), "utf8"), /assertMyPagesOpen\(\)/);
 });
 
 test("collection button: reports every outcome, never renders silently on identity error, storage contract untouched", () => {

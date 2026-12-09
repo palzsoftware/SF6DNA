@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { MyDashboardSummary } from "@/components/my-dashboard-summary";
 import { MyNav } from "@/components/my-ui";
-import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
+import { assertMyPagesOpen } from "@/lib/my-pages-gate";
 import { collectionStrategyIndex } from "@/lib/collection-strategy-index";
 import { listCharacters } from "@/lib/characters";
 
 export const metadata: Metadata = { title: "マイダッシュボード（プレビュー）", robots: { index: false, follow: false } };
 
 export default async function MyDashboardPage() {
-  assertAnalysisPreview();
+  assertMyPagesOpen();
   const characters = await listCharacters();
   return (
     <div className="site-shell page-stack">

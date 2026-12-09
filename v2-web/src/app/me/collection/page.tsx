@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { PersonalExtrasManager } from "@/components/personal-extras-manager";
 import { MyNav } from "@/components/my-ui";
-import { assertAnalysisPreview } from "@/lib/analysis/preview-guard";
+import { assertMyPagesOpen } from "@/lib/my-pages-gate";
 import { collectionStrategyIndex } from "@/lib/collection-strategy-index";
 import { listCharacters } from "@/lib/characters";
 
 export const metadata: Metadata = { title: "苦手キャラとコレクション（プレビュー）", robots: { index: false, follow: false } };
 
 export default async function CollectionPage() {
-  assertAnalysisPreview();
+  assertMyPagesOpen();
   const characters = await listCharacters();
   return (
     <div className="site-shell page-stack">

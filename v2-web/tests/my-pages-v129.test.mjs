@@ -40,14 +40,14 @@ test('practice summary never invents days: only saved sessions of that plan date
 });
 
 test('my navigation links to Preview-only pages only where they exist; /me is guarded and never opens Production',()=>{
-  const ui=makeSourceLoader({'next/image':{default:'img'},'next/link':{default:props=>React.createElement('a',props)}})('components/my-ui.tsx');
+  const ui=makeSourceLoader({'next/image':{default:'img'},'next/link':{default:props=>React.createElement('a',props)},'@/lib/my-pages-gate':{isMyPagesOpen:()=>false}})('components/my-ui.tsx');
   const html=(showMe)=>renderToStaticMarkup(React.createElement(ui.MyNav,{current:'/favorites',showMe}));
   assert.ok(!html(false).includes('/me/dashboard')&&!html(false).includes('/me/collection'));
   assert.ok(html(true).includes('href="/me/dashboard"')&&html(true).includes('href="/me/collection"'));
   for(const href of ['/my-characters','/favorites','/diagnosis/history','/me/training/history'])assert.ok(html(false).includes(`href="${href}"`),href);
   assert.match(html(false),/aria-current="page"/);
-  const me=read('app/me/page.tsx');assert.match(me,/assertAnalysisPreview\(\)/);assert.match(me,/redirect\("\/me\/dashboard"\)/);
-  assert.match(read('app/me/dashboard/page.tsx'),/assertAnalysisPreview\(\)/);assert.match(read('app/me/collection/page.tsx'),/assertAnalysisPreview\(\)/);
+  const me=read('app/me/page.tsx');assert.match(me,/assertMyPagesOpen\(\)/);assert.match(me,/redirect\("\/me\/dashboard"\)/);
+  assert.match(read('app/me/dashboard/page.tsx'),/assertMyPagesOpen\(\)/);assert.match(read('app/me/collection/page.tsx'),/assertMyPagesOpen\(\)/);
 });
 
 test('the redesign is display-only: no new storage, no DB, no network, and the storage keys are untouched',()=>{
@@ -98,4 +98,5 @@ test('my characters: set characters link to the dictionary page and its combos /
   assert.ok(src.includes('href={`/characters/${c.slug}`}>詳細'));
   assert.ok(src.includes('href={`/characters/${c.slug}?tab=combos`}>コンボ'));
   assert.ok(src.includes('href={`/characters/${c.slug}?tab=counters`}>対策'));
+  assert.match(src,/releaseFeatures\.publicStrategyContent \? <><Link[\s\S]*tab=combos[\s\S]*tab=counters[\s\S]*<\/> : null/,'tab links only while strategy content is public (hidden in Production until released)');
 });

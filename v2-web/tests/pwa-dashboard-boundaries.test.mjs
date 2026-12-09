@@ -12,7 +12,7 @@ test("PWA is manifest + icons only: no service worker, nothing cached offline", 
 });
 
 test("My Dashboard is Preview-gated and read-only (no writes, no new storage)", () => {
-  assert.match(read("src/app/me/dashboard/page.tsx"), /assertAnalysisPreview\(\)/);
+  assert.match(read("src/app/me/dashboard/page.tsx"), /assertMyPagesOpen\(\)/);
   const c = read("src/components/my-dashboard-summary.tsx");
   assert.doesNotMatch(c, /setItem|setFavoriteCharacter|setCharacterStatus|saveRankRecord|setLearningItemDone|fetch\(/);
 });
@@ -45,7 +45,7 @@ test("collection items link only to plain-slug pages and videos get a Preview-on
   const video = readFileSync(new URL("../src/app/videos/[slug]/page.tsx", import.meta.url), "utf8");
   assert.match(video, /<CollectionAdd kind="video"/);
   const add = readFileSync(new URL("../src/components/collection-add.tsx", import.meta.url), "utf8");
-  assert.match(add, /isAnalysisPreviewAllowed\(\)\) return null/);
+  assert.match(add, /isMyPagesOpen\(\)\) return null/);
 });
 
 test("combo finder results offer a Preview-only collection save for combo cards", () => {

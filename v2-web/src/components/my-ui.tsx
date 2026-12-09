@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { VisualIcon } from "@/components/visual-icon";
-import { isAnalysisPreviewAllowed } from "@/lib/analysis/preview-guard";
+import { isMyPagesOpen } from "@/lib/my-pages-gate";
 import styles from "./my-ui.module.css";
 
 type IconKind = Parameters<typeof VisualIcon>[0]["kind"];
@@ -12,7 +12,7 @@ export const MY_STYLES = styles;
  * Common entrance for the "my" screens. /me/* pages are Preview-only, so their links are shown only where they exist
  * (never an unconditional link to a page that is closed in Production).
  */
-export function MyNav({ current, showMe = isAnalysisPreviewAllowed() }: { current: string; showMe?: boolean }) {
+export function MyNav({ current, showMe = isMyPagesOpen() }: { current: string; showMe?: boolean }) {
   const items: { href: string; label: string; icon: IconKind; me?: boolean }[] = [
     { href: "/me/dashboard", label: "ダッシュボード", icon: "home", me: true },
     { href: "/my-characters", label: "マイキャラ", icon: "character" },
